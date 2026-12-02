@@ -5070,6 +5070,12 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
   #maSheet .vac-link{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:12px}
   #maSheet .vac-link span{flex:1 0 100%;font-weight:700;color:var(--tb-ink-3)}
   #maSheet .vac-link input{flex:1 1 200px;min-width:0;font:inherit;font-size:12px;padding:6px 8px;border:1px solid var(--tb-line);border-radius:8px;background:var(--tb-paper,#f3f6f8);color:inherit}
+  #maSheet .ro-opd{margin-top:10px;font-size:13px}#maSheet .ro-opd p{margin:0 0 6px;font-weight:700}#maSheet .ro-opd td{padding:2px 10px 2px 0}
+  #maSheet .ro-opdcard{margin-top:12px}#maSheet .ro-opdcard summary{cursor:pointer}#maSheet .ro-opdcard small{color:var(--tb-ink-3);font-weight:500}
+  #maSheet .ro-opdf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+  #maSheet .ro-opdf label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;font-weight:700;color:var(--tb-ink-3)}
+  #maSheet .ro-opdf label.w{grid-column:span 2}
+  #maSheet .ro-opdf input{font:inherit;font-size:14px;padding:7px 8px;border:1px solid var(--tb-line);border-radius:9px;background:var(--tb-card);color:inherit;min-width:0}
 </style>
 <script>/* Theatre Board layout tweaks: move KPI strip under the title, add an IST date block. */
 (function(){
@@ -5655,7 +5661,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
       if(keepEdits&&prev&&prev.ed&&prev.ed.unit)r.ed.unit=1;
       applyVac(r);turns[u]++;rows.push(r);
     }
-    R().months[m]={rows:rows,status:old&&keepEdits?old.status:'draft',updated:new Date().toISOString(),by:currentUser()};
+    R().months[m]={rows:rows,status:old&&keepEdits?old.status:'draft',updated:new Date().toISOString(),by:currentUser()};if(old&&old.opd)R().months[m].opd=old.opd;
     save();rosterPush('M'+m);
   }
   function refreshDrafts(){var M=R().months;Object.keys(M).forEach(function(m){if(M[m].status!=='final'&&m>=today().slice(0,7))genMonth(m,true);});}
@@ -5678,17 +5684,23 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
     return '<div class="ro-head"><div class="ro-i">Indira Gandhi Medical College &amp; Research Institute</div><div class="ro-d">Department of Surgery: '+MONTHS[mo-1]+' -'+y+'</div></div>'+
       '<table class="ro-t"><thead><tr><th>DATE</th><th>DAY</th><th>DUTY</th><th>JR/PG</th><th>SR/ FACULTY ON DUTY</th><th>SENIOR FACULTY ON CALL</th></tr></thead><tbody>'+
       rows.map(function(r,i){var wd=new Date(r.date+'T12:00:00').getDay(),h=(window.IGMCRI_HOLIDAYS||[]).some(function(x){return x.date===r.date;});
-        return '<tr class="'+(wd===0?'sun':'')+(h&&editable?' hol':'')+'"><td>'+ddmmyy(r.date)+'</td><td>'+WD[wd]+'</td>'+c(r,'unit',i)+c(r,'jr',i)+c(r,'duty',i)+c(r,'senior',i)+'</tr>';}).join('')+'</tbody></table>'+vacNote(rows);
+        return '<tr class="'+(wd===0?'sun':'')+(h&&editable?' hol':'')+'"><td>'+ddmmyy(r.date)+'</td><td>'+WD[wd]+'</td>'+c(r,'unit',i)+c(r,'jr',i)+c(r,'duty',i)+c(r,'senior',i)+'</tr>';}).join('')+'</tbody></table>'+(opdOf(m)?opdNote(opdOf(m)):vacNote(rows));
   }
+  /* OPD cover (e.g. senior residents covering each unit's OPD during the winter vacation) — stored on the month as opd:{from,to,units:{S1:'Dr. …'}} */
+  function opdOf(m){var mo=(R().months||{})[m];return (mo&&mo.opd&&mo.opd.units&&Object.keys(mo.opd.units).some(function(u){return mo.opd.units[u];}))?mo.opd:(PUBOPD[m]||null);}
+  function opdNote(o){var d=function(x){return x?x.slice(8)+'.'+x.slice(5,7)+'.'+x.slice(0,4):'';};
+    return '<div class="ro-opd"><p>The following Senior residents should cover OPD'+(o.label?' '+esc(o.label):'')+(o.from?' during '+d(o.from)+' to '+d(o.to||o.from):'')+'</p><table>'+UNITS.filter(function(u){return o.units[u];}).map(function(u){return '<tr><td>Surgery Unit '+u.slice(1)+'</td><td>:</td><td>'+esc(o.units[u])+'</td></tr>';}).join('')+'</table></div>';}
+  function opdOn(ds){var m=ds.slice(0,7),o=opdOf(m);if(!o||!o.from||ds<o.from||ds>(o.to||o.from))return null;return o.units;}
+  var PUBOPD={};
   function vacNote(rows){var g={v1:[],v2:[]};(rows||[]).forEach(function(r){var h=vacHalf(r.date);if(h&&r.vac)String(r.vac).split(',').forEach(function(n){n=n.trim();if(n&&g[h].indexOf(n)<0)g[h].push(n);});});
     if(!g.v1.length&&!g.v2.length)return '';
     var V=window.IGMCRI_VACATION||{periods:[]},per=function(k){var x=V.periods.filter(function(p){return p.kind===k;})[0];return x?ddmmyy(x.from)+' – '+ddmmyy(x.to):'';};
     return '<div class="ro-vac"><b>Faculty on winter vacation</b> (not on the unit days above): '+(g.v1.length?'I half '+per('v1')+': '+esc(g.v1.join(', '))+'. ':'')+(g.v2.length?'II half '+per('v2')+': '+esc(g.v2.join(', '))+'. ':'')+'22.12.26 is a common working day for all faculty.</div>';}
   var RSIGN='<div class="ro-sign"><b>Dr. Simon Dasiah</b><br>Professor &amp; Head<br>Department of Surgery<br>Indira Gandhi Medical College &amp; Research Institute<br>Pondicherry</div>';
-  var RO_CSS='.ro-vac{font-size:9.5pt;margin-top:6px;border:1px solid #000;padding:5px}.ro-head{border:1px solid #000;border-bottom:0;text-align:center}.ro-i{font-weight:bold;font-size:12pt;padding:5px;border-bottom:1px solid #000}.ro-d{font-size:11pt;padding:5px}.ro-t{width:100%;border-collapse:collapse;font-size:10.5pt}.ro-t th,.ro-t td{border:1px solid #000;padding:4px 6px;text-align:left}.ro-t th{font-weight:normal;text-align:center;font-size:9.5pt;letter-spacing:.03em}.ro-t td:nth-child(1),.ro-t td:nth-child(3){text-align:center;white-space:nowrap}.ro-sign{margin:40px 0 0 auto;width:300px;font-size:10.5pt;line-height:1.35}';
+  var RO_CSS='.ro-opd{margin-top:10px;font-size:10.5pt}.ro-opd p{margin:0 0 6px;font-weight:bold}.ro-opd table{border-collapse:collapse}.ro-opd td{padding:2px 8px 2px 0}.ro-vac{font-size:9.5pt;margin-top:6px;border:1px solid #000;padding:5px}.ro-head{border:1px solid #000;border-bottom:0;text-align:center}.ro-i{font-weight:bold;font-size:12pt;padding:5px;border-bottom:1px solid #000}.ro-d{font-size:11pt;padding:5px}.ro-t{width:100%;border-collapse:collapse;font-size:10.5pt}.ro-t th,.ro-t td{border:1px solid #000;padding:4px 6px;text-align:left}.ro-t th{font-weight:normal;text-align:center;font-size:9.5pt;letter-spacing:.03em}.ro-t td:nth-child(1),.ro-t td:nth-child(3){text-align:center;white-space:nowrap}.ro-sign{margin:40px 0 0 auto;width:300px;font-size:10.5pt;line-height:1.35}';
   var PUB={};
   function pubFetch(m,cb){var api=(window.IGMCRI_CONFIG&&window.IGMCRI_CONFIG.api)||'';if(!api||m in PUB||PUB['_'+m]){return;}PUB['_'+m]=1;
-    fetch(api+'?action=roster&m='+m).then(function(r){return r.json();}).then(function(j){PUB[m]=j&&j.ok?(j.rows||null):false;cb&&cb();}).catch(function(){PUB[m]=false;cb&&cb();});}
+    fetch(api+'?action=roster&m='+m).then(function(r){return r.json();}).then(function(j){PUB[m]=j&&j.ok?(j.rows||null):false;if(j&&j.opd)PUBOPD[m]=j.opd;cb&&cb();}).catch(function(){PUB[m]=false;cb&&cb();});}
   function rosterView(a){
     var n=new Date(),m=a.m||(n.getFullYear()+'-'+pad(n.getMonth()+1)),opts='';
     for(var k=-3;k<=3;k++){var dt=new Date(n.getFullYear(),n.getMonth()+k,1),v=dt.getFullYear()+'-'+pad(dt.getMonth()+1);opts+='<option value="'+v+'"'+(v===m?' selected':'')+'>'+dt.toLocaleDateString('en-IN',{month:'long',year:'numeric'})+'</option>';}
@@ -5823,6 +5835,11 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
         '<div class="sh-confirm" id="cf_rofresh" hidden><p>Start this month again from the units? All hand edits for this month will be lost.</p><button type="button" class="sh-btn danger" data-rofresh="'+m+'">Yes, start again</button> <button type="button" class="sh-btn" data-cancel="rofresh">Cancel</button></div>'+
         '<button type="button" class="sh-btn wide subtle" data-askdel="rofresh"><i class="fas fa-redo"></i> Start again (discard edits)</button>';
     }
+    if(mo){var od=mo.opd||{units:{}};var dflt=m==='2026-12'?{from:'2026-12-13',to:'2026-12-31',label:'during winter vacation'}:{};
+      body+='<details class="sh-card ro-opdcard"'+(mo.opd?' open':'')+'><summary><b>OPD cover</b> <small>'+(mo.opd&&Object.keys(od.units).some(function(u){return od.units[u];})?'set · printed below the roster':'none')+'</small></summary>'+
+        '<div class="ro-opdf"><label>From<input type="date" id="opdFrom" value="'+esc(od.from||dflt.from||'')+'"></label><label>To<input type="date" id="opdTo" value="'+esc(od.to||dflt.to||'')+'"></label><label class="w">Wording<input id="opdLabel" value="'+esc(od.label!=null?od.label:(dflt.label||''))+'" placeholder="e.g. during winter vacation"></label>'+
+        UNITS.map(function(u){return '<label>Surgery Unit '+u.slice(1)+'<input id="opd_'+u+'" value="'+esc(od.units[u]||'')+'" placeholder="Senior resident"></label>';}).join('')+'</div>'+
+        '<div class="sh-actions"><button type="button" class="sh-btn primary" data-roopd="'+m+'"><i class="fas fa-save"></i> Save OPD cover</button>'+(mo.opd?'<button type="button" class="sh-btn subtle" data-roopdclr="'+m+'">Remove</button>':'')+'</div></details>';}
     body+=diffBanner();
     if(m==='2026-12')body+='<button type="button" class="sh-btn wide" data-go="vacation" style="margin-top:14px"><i class="fas fa-umbrella-beach"></i> Winter vacation plan'+(R().setup.vacation?' · saved':' · not set yet')+'</button>';
     body+='<button type="button" class="sh-btn wide" data-go="rosterUnits" style="margin-top:14px"><i class="fas fa-people-arrows"></i> Units &amp; who is in them</button><div class="sh-msg" role="status"></div>';
@@ -6090,6 +6107,11 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
     if(b.dataset.rogen){genMonth(b.dataset.rogen,false);top.arg.m=b.dataset.rogen;rerender();msg('Roster generated. Check it, edit any cell, then mark it final.',true);return;}
     if(b.dataset.roregen){genMonth(b.dataset.roregen,true);rerender();msg('Refreshed from the current units. Your edits were kept.',true);return;}
     if(b.dataset.rofresh){genMonth(b.dataset.rofresh,false);rerender();msg('Started again from the units.',true);return;}
+    if(b.dataset.roopd||b.dataset.roopdclr){var om=b.dataset.roopd||b.dataset.roopdclr,mo2=R().months[om];if(!mo2)return;
+      if(b.dataset.roopdclr)delete mo2.opd;else{var g=function(i){return ((document.getElementById(i)||{}).value||'').trim();},U={};UNITS.forEach(function(u){var v=g('opd_'+u);if(v)U[u]=fullCell(v,u);});
+        if(g('opdFrom')&&g('opdTo')&&g('opdFrom')>g('opdTo')){msg('The From date is after the To date.');return;}
+        mo2.opd={from:g('opdFrom'),to:g('opdTo'),label:g('opdLabel'),units:U};}
+      mo2.updated=new Date().toISOString();mo2.by=currentUser();save();rosterPush('M'+om);logChange('Duty roster','OPD cover',om,'','','');rerender();msg(b.dataset.roopdclr?'OPD cover removed.':'OPD cover saved — it prints below the roster.',true);return;}
     if(b.dataset.rostat){var mo=R().months[b.dataset.m];mo.status=b.dataset.rostat;mo.updated=new Date().toISOString();mo.by=currentUser();logChange('Duty roster',b.dataset.rostat==='final'?'Finalise':'Reopen',b.dataset.m,'','','');save();rosterPush('M'+b.dataset.m);rerender();msg(b.dataset.rostat==='final'?(window.IGMCRI_USER?'Marked final. It now shows on the website.':'Marked final on this device. Sign in to publish it to the website.'):'Reopened as draft.',true);return;}
     if(b.dataset.rosync){var D=rosterDiffs();D.forEach(function(x){rosterFollow(x.p,x.p.unit,true);logChange('Duty roster','Move',dr(x.h.nm),x.h.u,x.p.unit,'From unit allocation');});save();rosterPush('setup');refreshDrafts();rerender();msg(D.length+' moved. Draft rosters updated.',true);return;}
     if(b.dataset.copy){var tx=(document.getElementById(b.dataset.copy)||{}).textContent||'';var ok=function(){msg('Link copied. Paste it into NFC Tools.',true);};
@@ -6239,6 +6261,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
     dutyOn:function(ds){var m=ds.slice(0,7),mo=load().roster&&load().roster.months&&load().roster.months[m],i=+ds.slice(8,10)-1,r;if(mo&&window.IGMCRI_USER)r=mo.rows[i];else{if(!(m in PUB))pubFetch(m,function(){if(window.MApp&&MApp.refresh)MApp.refresh();});r=PUB[m]&&PUB[m][i];}return r?{unit:r.unit,jr:r.jr,duty:r.duty,senior:r.senior}:null;},
     vacationOn:function(ds){return vacOff(ds);},
     fullName:function(v,u){return fullCell(v,u);},
+    opdOn:function(ds){return opdOn(ds);},
     leaveToday:function(){var t=today();return vacOff(t).map(function(n){return {name:n,until:'vacation',vac:1};}).concat(load().calendar.filter(function(e){return CAL_CATS[e.category]==='Leave'&&e.date<=t&&(e.endDate||e.date)>=t;}).map(function(e){return {name:pname(e.personId)||e.title,until:fmtDate(e.endDate||e.date),cat:e.category};}));},
     counts:function(){var d=load();return {personnel:d.personnel.filter(isActive).length,past:d.personnel.filter(function(p){return !isActive(p);}).length,interns:d.interns.filter(function(i){return i.status!=='Completed';}).length,pubs:d.academic.filter(function(r){return r.type==='publication';}).length,log:d.log.length};},
     renderDirectoryInto:function(el){var o=SCREENS.personnel({cat:'faculty'});el.innerHTML=o.body;}
@@ -6749,6 +6772,8 @@ html.dk-on #maSheet{z-index:200}
     var dt=new Date(ds+'T12:00:00');
     var html='<div class="dk-ph"><b>'+esc(dt.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'}))+'</b>'+(du?'<span class="dk-unit">'+esc(du.unit)+'</span>':'')+'</div>';
     h.forEach(function(x){html+='<div class="dk-hol '+x.type.toLowerCase()+'">'+esc(x.name)+' · '+(x.type==='PH'?'Public holiday':'Restricted holiday')+'</div>';});
+    var oc=window.MAdmin&&MAdmin.opdOn?MAdmin.opdOn(ds):null;
+    if(oc)html+='<div class="dk-hol vac">OPD cover (senior residents)<br><small>'+['S1','S2','S3','S4','S5','S6'].filter(function(u){return oc[u];}).map(function(u){return u+': '+esc(oc[u]);}).join(' · ')+'</small></div>';
     var vk2=window.IGMCRI_VAC_ON&&IGMCRI_VAC_ON(ds),vo=window.MAdmin&&MAdmin.vacationOn?MAdmin.vacationOn(ds):[];
     if(vk2)html+='<div class="dk-hol vac">'+esc(vk2.name)+(vo.length?'<br><small>On vacation: '+esc(vo.join(', '))+'</small>':'')+'</div>';
     if(!du)html+='<div class="dk-note">Duty roster for this month is not published yet.</div>';
