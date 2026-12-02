@@ -5635,7 +5635,17 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
   function dr(n){n=String(n||'').trim();return n?(/^dr\.?\s/i.test(n)?n.replace(/^dr\.?\s*/i,'Dr. '):'Dr. '+n):'';}
   function sundayUnit(ds){var a=R().setup.anchor,w=Math.round((new Date(ds+'T12:00:00')-new Date(a.date+'T12:00:00'))/6048e5),i=(UNITS.indexOf(a.unit)+w)%6;return UNITS[(i+6)%6];}
   function unitFor(ds){var wd=new Date(ds+'T12:00:00').getDay();return wd===0?sundayUnit(ds):UNITS[wd-1];}
-  function fill(unit,col,turn){var L=(R().setup.units[unit]||{})[col]||[];if(!L.length)return '';if(col==='jr')return dr(L[turn%L.length]);return L.map(dr).join(' / ');}
+  /* Full names on the roster: "Dr. Elan (on call)" -> "Dr. Elanchezhiyan (on call)", matched against the staff list */
+  function personFor(core,unit){var P=load().personnel.filter(isActive),n=norm(core);if(n.length<3)return null;
+    var hit=P.filter(function(p){return rosterIs(core,p.name);});
+    if(!hit.length&&n.length>=5)hit=P.filter(function(p){return toks(p.name).some(function(t){return t.length>=5&&t.slice(0,5)===n.slice(0,5);});});
+    if(hit.length>1){var ex=hit.filter(function(p){return norm(p.name)===n;});if(ex.length)hit=ex;}
+    if(hit.length>1&&unit){var u=String(unit).replace(/\D/g,''),h2=hit.filter(function(p){return String(p.unit||'').replace(/\D/g,'')===u;});if(h2.length)hit=h2;}
+    return hit.length===1?hit[0]:null;}
+  function fullDr(x,unit){var t=String(x||'').trim();if(!t)return '';var m=t.match(/^(dr\.?\s*)?([^()]+?)\s*(\(.*\))?$/i);if(!m)return t;
+    var core=m[2].trim(),suf=m[3]?' '+m[3]:'',p=personFor(core,unit);return (p?p.name.replace(/^dr\.?\s*/i,'Dr. '):dr(core))+suf;}
+  function fullCell(v,unit){return String(v||'').split(/\s*\/\s*/).map(function(x){return fullDr(x,unit);}).filter(Boolean).join(' / ');}
+  function fill(unit,col,turn){var L=(R().setup.units[unit]||{})[col]||[];if(!L.length)return '';if(col==='jr')return fullDr(L[turn%L.length],unit);return L.map(function(x){return fullDr(x,unit);}).join(' / ');}
   function genMonth(m,keepEdits){
     var y=+m.slice(0,4),mo=+m.slice(5,7),days=new Date(y,mo,0).getDate(),old=R().months[m],turns={},rows=[];
     for(var i=1;i<=days;i++){
@@ -6208,6 +6218,11 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
       });
       done.push(f.id);logChange('Duty roster','Correction',dr(f.name),f.from,f.to,'Unit 3 as per department');
     });
+    if(done.indexOf('fullnames-2026-12')<0&&load().personnel.filter(isActive).length>=10){
+      Object.keys(R().months).forEach(function(m){var mo=R().months[m],c=0;(mo.rows||[]).forEach(function(r){['jr','duty','senior'].forEach(function(k){var v=fullCell(r[k],r.unit);if(v!==r[k]){r[k]=v;c++;}});
+        if(r.vac){var vv=String(r.vac).split(/\s*,\s*/).map(function(x){return fullDr(x,r.unit);}).join(', ');if(vv!==r.vac){r.vac=vv;c++;}}});
+        if(c){mo.updated=new Date().toISOString();if(changed.indexOf('M'+m)<0)changed.push('M'+m);}});
+      done.push('fullnames-2026-12');logChange('Duty roster','Full names','','short names','full names','All roster months');}
     if(changed.length||done.length!==(S.fixes||[]).length){S.fixes=done;S.updated=new Date().toISOString();save();rosterPush('setup');changed.forEach(function(k){rosterPush(k);});}
   }
   window.addEventListener('load',function(){setTimeout(function(){if(window.IGMCRI_USER)rosterPull(function(){if(pullOk)applyFixes();if(window.MApp&&MApp.refresh)MApp.refresh();});},1500);});
@@ -6223,6 +6238,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
     unitFor:function(ds){return unitFor(ds);},
     dutyOn:function(ds){var m=ds.slice(0,7),mo=load().roster&&load().roster.months&&load().roster.months[m],i=+ds.slice(8,10)-1,r;if(mo&&window.IGMCRI_USER)r=mo.rows[i];else{if(!(m in PUB))pubFetch(m,function(){if(window.MApp&&MApp.refresh)MApp.refresh();});r=PUB[m]&&PUB[m][i];}return r?{unit:r.unit,jr:r.jr,duty:r.duty,senior:r.senior}:null;},
     vacationOn:function(ds){return vacOff(ds);},
+    fullName:function(v,u){return fullCell(v,u);},
     leaveToday:function(){var t=today();return vacOff(t).map(function(n){return {name:n,until:'vacation',vac:1};}).concat(load().calendar.filter(function(e){return CAL_CATS[e.category]==='Leave'&&e.date<=t&&(e.endDate||e.date)>=t;}).map(function(e){return {name:pname(e.personId)||e.title,until:fmtDate(e.endDate||e.date),cat:e.category};}));},
     counts:function(){var d=load();return {personnel:d.personnel.filter(isActive).length,past:d.personnel.filter(function(p){return !isActive(p);}).length,interns:d.interns.filter(function(i){return i.status!=='Completed';}).length,pubs:d.academic.filter(function(r){return r.type==='publication';}).length,log:d.log.length};},
     renderDirectoryInto:function(el){var o=SCREENS.personnel({cat:'faculty'});el.innerHTML=o.body;}
