@@ -6268,6 +6268,91 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
   };
 })();
 </script>
+<style id="mobile-app-parity">/* ==== Mobile app: features matching the desktop website (live session, ticker, full calendar) ==== */
+@media (max-width:760px){
+  #mApp .ma-live{position:relative;overflow:hidden;background:#1F2E63;color:#fff;border-radius:16px;padding:15px 16px 16px}
+  #mApp .ma-live>div{position:relative}
+  #mApp .ma-ecg{position:absolute;left:0;right:0;bottom:6px;width:100%;height:70px;opacity:.25}
+  #mApp .ma-ecg path{fill:none;stroke:#94A3B8;stroke-width:2.5;stroke-dasharray:1400;animation:maecg 3.2s linear infinite}
+  #mApp .ma-live.on .ma-ecg{opacity:.38}
+  #mApp .ma-live.on .ma-ecg path{stroke:#FB7185}
+  #mApp .ma-lrow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:center}
+  #mApp .ma-ltag{display:inline-flex;align-items:center;gap:8px;font-family:var(--tb-mono);font-weight:700;letter-spacing:.12em;font-size:11.5px;color:#FDA4AF}
+  #mApp .ma-ltag.idle{color:#C9D1EE}
+  #mApp .ma-dot{width:10px;height:10px;border-radius:50%;background:#FB7185;display:inline-block;animation:mapulse 1.6s infinite}
+  #mApp .ma-dot.idle{background:#94A3B8;animation:none}
+  #mApp .ma-lmono{font-family:var(--tb-mono);font-size:11.5px;color:#C9D1EE;font-variant-numeric:tabular-nums}
+  #mApp .ma-lmeta{margin-top:10px;display:flex;flex-wrap:wrap;gap:7px;align-items:center;color:#C9D1EE;font-size:12.5px;font-family:var(--tb-mono)}
+  #mApp .ma-lh{margin:6px 0 3px;font-family:var(--tb-display);font-size:19px;font-weight:700;line-height:1.25;color:#fff;overflow-wrap:anywhere}
+  #mApp .ma-lsub{color:#C9D1EE;font-size:13px;overflow-wrap:anywhere}
+  #mApp .ma-lstart{margin-top:6px;display:inline-block;background:#ffffff1f;color:#fff;font-family:var(--tb-mono);font-size:12px;font-weight:600;border-radius:7px;padding:3px 8px}
+  #mApp .ma-lbar{margin-top:12px;height:10px;border-radius:999px;background:#2A3B78;overflow:hidden}
+  #mApp .ma-lbar i{display:block;height:100%;border-radius:999px;background-color:#FB923C;background-image:linear-gradient(45deg,rgba(255,255,255,.22) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.22) 50%,rgba(255,255,255,.22) 75%,transparent 75%);background-size:30px 30px;animation:mastripes 1s linear infinite;transition:width .8s}
+  #mApp .ma-lfoot{display:flex;justify-content:space-between;margin-top:5px;font-family:var(--tb-mono);font-size:11.5px;color:#AEB8DA}
+  #mApp .ma-lnext{margin-top:8px;font-size:12px;color:#C9D1EE;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #mApp .ma-tick{margin-top:8px;background:var(--tb-card);border:1px solid var(--tb-line);border-radius:11px;overflow:hidden;white-space:nowrap}
+  #mApp .ma-track{display:inline-flex;gap:36px;padding:9px 0 9px 14px;font-size:13px;animation:maticker 45s linear infinite}
+  #mApp .ma-track.still{animation:none}
+  #mApp .ma-track b{font-family:var(--tb-mono);font-weight:600}
+  #mApp .ma-track b.ug{color:var(--tb-ug)} #mApp .ma-track b.pg{color:var(--tb-pg)} #mApp .ma-track b.hd{color:var(--tb-alert)}
+  #mApp .ma-leave span small.ma-nh{display:block;font-size:11.5px;color:var(--tb-ink-3);margin-top:2px}
+  #mApp .ma-calnav{display:grid;grid-template-columns:44px minmax(0,1fr) auto 44px;gap:6px;align-items:center;margin:0 0 10px}
+  #mApp .ma-calnav b{font-family:var(--tb-display);font-size:16px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #mApp .ma-calnav button{border:1px solid var(--tb-line);background:var(--tb-card);border-radius:10px;min-height:42px;font-weight:600;font-size:13px;padding:0 12px}
+  #mApp .ma-mg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;background:var(--tb-card);border:1px solid var(--tb-line);border-radius:14px;padding:7px}
+  #mApp .ma-mg .dn{text-align:center;font-family:var(--tb-mono);font-size:10.5px;color:var(--tb-ink-3);padding:3px 0}
+  #mApp .ma-mg .mc{position:relative;border:0;border-radius:9px;background:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;padding:5px 0 4px;min-height:52px;font-family:var(--tb-mono);color:var(--tb-ink)}
+  #mApp .ma-mg .mc b{font-size:13.5px;font-weight:600;line-height:1.2}
+  #mApp .ma-mg .mc i.u{font-style:normal;font-size:9.5px;color:var(--tb-ink-3);line-height:1.2;min-height:11px}
+  #mApp .ma-mg .mc em{display:flex;gap:2px;height:6px;margin-top:1px}
+  #mApp .ma-mg .mc em i,#mApp .ma-cal-lg i.ug,#mApp .ma-cal-lg i.pg{width:6px;height:6px;border-radius:50%;display:inline-block}
+  #mApp i.ug{background:var(--tb-ug)} #mApp i.pg{background:var(--tb-pg)} #mApp .ma-mg i.l{background:#C9603A}
+  #mApp .ma-mg .mc.sun b{color:var(--tb-alert)}
+  #mApp .ma-mg .mc.ph{background:#FDECEC} #mApp .ma-mg .mc.ph b{color:#A01818}
+  #mApp .ma-mg .mc.rh{background:#F1ECFB} #mApp .ma-mg .mc.rh b{color:#5B3FA8}
+  #mApp .ma-mg .mc.vac{background:rgba(14,124,134,.13)}
+  #mApp .ma-mg .mc.cw{box-shadow:inset 0 0 0 2px rgba(14,124,134,.5)}
+  #mApp .ma-mg .mc.td{box-shadow:inset 0 0 0 2px var(--tb-scrub)}
+  #mApp .ma-mg .mc.sel{background:var(--tb-ink)!important;box-shadow:none} #mApp .ma-mg .mc.sel b,#mApp .ma-mg .mc.sel i.u{color:#fff!important}
+  #mApp .ma-cal-lg em.uu{font-style:normal;font-family:var(--tb-mono);font-size:9.5px;color:var(--tb-ink-3);border:1px solid var(--tb-line);border-radius:4px;padding:0 3px}
+  #mApp .ma-wk{display:grid;gap:6px}
+  #mApp .ma-wk .wr{display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px;align-items:start;text-align:left;width:100%;background:var(--tb-card);border:1px solid var(--tb-line);border-radius:12px;padding:9px 11px;min-height:56px;color:var(--tb-ink)}
+  #mApp .ma-wk .wd{display:flex;flex-direction:column;align-items:center;font-family:var(--tb-mono);line-height:1.15}
+  #mApp .ma-wk .wd small{font-size:10.5px;color:var(--tb-ink-3);text-transform:uppercase;letter-spacing:.06em}
+  #mApp .ma-wk .wd b{font-size:19px}
+  #mApp .ma-wk .wd i{font-style:normal;font-size:10.5px;background:var(--tb-scrub-tint);color:var(--tb-scrub-deep);border-radius:5px;padding:0 5px;margin-top:3px}
+  #mApp .ma-wk .wb{display:flex;flex-direction:column;gap:4px;min-width:0}
+  #mApp .ma-wk .wb span{font-size:12.5px;border-radius:6px;padding:3px 7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #mApp .ma-wk .ev.ug{background:var(--tb-ug-tint);color:#0B4F4A} #mApp .ma-wk .ev.pg{background:var(--tb-pg-tint);color:#3F2675}
+  #mApp .ma-wk .hl{background:#FDECEC;color:#A01818;font-weight:600} #mApp .ma-wk .vl{background:rgba(14,124,134,.13);color:var(--tb-scrub-deep)}
+  #mApp .ma-wk .lv{background:#FBEDE6;color:#8A3A18} #mApp .ma-wk .more,#mApp .ma-wk .none{color:var(--tb-ink-3);padding-left:0!important}
+  #mApp .ma-wk .wr.td{border-color:var(--tb-scrub);box-shadow:inset 3px 0 0 var(--tb-scrub)}
+  #mApp .ma-wk .wr.sel{border-color:var(--tb-ink);box-shadow:inset 0 0 0 1px var(--tb-ink)}
+  #mApp .ma-wk .wr.ph,#mApp .ma-wk .wr.rh{background:#FFF8F8}
+  #mApp .ma-dd{margin-top:14px;background:var(--tb-card);border:1px solid var(--tb-line);border-radius:14px;padding:13px 14px;scroll-margin-bottom:90px}
+  #mApp .ma-dd .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+  #mApp .ma-dd .hd b{font-family:var(--tb-display);font-size:16px}
+  #mApp .ma-dd .un{font-family:var(--tb-mono);font-weight:700;font-size:13px;background:var(--tb-ink);color:#fff;border-radius:8px;padding:3px 9px}
+  #mApp .ma-dd .hol{border-radius:9px;padding:7px 10px;margin-bottom:6px;font-size:13px;font-weight:600}
+  #mApp .ma-dd .hol small{display:block;font-weight:400;font-size:12px;margin-top:2px}
+  #mApp .ma-dd .hol.ph{background:#FDECEC;color:#A01818} #mApp .ma-dd .hol.rh{background:#F1ECFB;color:#5B3FA8} #mApp .ma-dd .hol.vac{background:rgba(14,124,134,.1);color:var(--tb-scrub-deep)}
+  #mApp .ma-dd .fac{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;margin:6px 0 4px;font-size:13px}
+  #mApp .ma-dd .fac dt{color:var(--tb-ink-3);font-family:var(--tb-mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;padding-top:2px}
+  #mApp .ma-dd .fac dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+  #mApp .ma-dd .note{font-size:12px;color:var(--tb-ink-3);margin:6px 0}
+  #mApp .ma-dd .ps{font-family:var(--tb-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--tb-ink-3);margin:12px 0 6px}
+  #mApp .ma-dd .lvl div{display:flex;gap:8px;align-items:center;font-size:13px;padding:5px 0;border-bottom:1px solid var(--tb-line)}
+  #mApp .ma-dd .lvl div:last-child{border-bottom:0}
+  #mApp .ma-dd .lvl i{color:#C9603A;width:16px}
+  #mApp .ma-dd .acts{display:grid;grid-template-columns:1fr;gap:0}
+  #mApp .ma-dd .acts .ma-btn{margin-top:8px;min-height:44px}
+}
+@keyframes maecg{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}
+@keyframes mapulse{0%{box-shadow:0 0 0 0 rgba(251,113,133,.75)}70%{box-shadow:0 0 0 10px rgba(251,113,133,0)}100%{box-shadow:0 0 0 0 rgba(251,113,133,0)}}
+@keyframes mastripes{from{background-position:0 0}to{background-position:30px 0}}
+@keyframes maticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){#mApp .ma-ecg path,#mApp .ma-dot,#mApp .ma-lbar i,#mApp .ma-track{animation:none!important}#mApp .ma-tick{overflow-x:auto}}
+</style>
 <script>/* ==== IGMCRI mobile app shell: Home · Modules · Schedule · Personnel ==== */
 (function(){
   'use strict';
@@ -6289,7 +6374,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
     {id:'dutyRoster',name:'Duty roster',icon:'fa-clipboard-list'}
   ];
   var BATCH_SIZE={'2022':186,'2023':180,'2024':178};
-  var state={view:'home',batch:'2022',range:'week',people:'faculty'};
+  var state={view:'home',batch:'2022',range:'week',people:'faculty',cal:{y:null,m:null,view:'month',anchor:null,sel:null}};
   try{var sb=localStorage.getItem('ma-batch');if(sb&&BATCH_SIZE[sb])state.batch=sb;}catch(e){}
 
   function shell(){
@@ -6299,12 +6384,14 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
       '<div class="ma-clock"><div class="ma-date" id="maDate"></div><div class="ma-time" id="maTime"></div></div></header>'+
       '<main class="ma-wrap">'+
         '<section data-view="home" class="on">'+
+          '<div class="ma-sec">'+liveCard()+'<div class="ma-tick" aria-label="Upcoming sessions"><div class="ma-track" id="maTicker"></div></div></div>'+
           '<div class="ma-sec"><div class="ma-label"><span class="ma-today-badge">TODAY</span><span id="maTodayCount"></span></div><div id="maToday"></div></div>'+
-          '<div class="ma-sec"><div class="ma-label"><h2>Calendar</h2><span id="maCalLbl"></span></div><div id="maCal"></div></div>'+'<div class="ma-sec"><div class="ma-label"><h2>Registers</h2><span>Entries today</span></div><div class="ma-tiles" id="maTiles"></div></div>'+'<div class="ma-sec"><button type="button" class="ma-dl" data-admin="downloads" data-arg="{}"><span class="ic"><i class="fas fa-download"></i></span><span><b>Downloads</b><small>Annual report · University inspection · NMC · Holidays</small></span><i class="fas fa-chevron-right"></i></button></div>'+
+          '<div class="ma-sec"><div class="ma-label"><h2>Calendar</h2><span id="maCalLbl"></span></div><div id="maCal"></div><button type="button" class="ma-btn" data-nav="calendar"><i class="fas fa-calendar-alt"></i>Open full calendar · duty, sessions &amp; leave</button></div>'+'<div class="ma-sec"><div class="ma-label"><h2>Registers</h2><span>Entries today</span></div><div class="ma-tiles" id="maTiles"></div></div>'+'<div class="ma-sec"><button type="button" class="ma-dl" data-admin="downloads" data-arg="{}"><span class="ic"><i class="fas fa-download"></i></span><span><b>Downloads</b><small>Annual report · University inspection · NMC · Holidays</small></span><i class="fas fa-chevron-right"></i></button></div>'+
           '<div class="ma-sec"><div class="ma-label"><h2>UG attendance</h2><span id="maAttSession">Today</span></div><div class="ma-att" id="maAtt"></div></div>'+
         '</section>'+
         '<section data-view="modules"><h2 class="ma-page-title">Modules</h2><div id="maModules"></div></section>'+
-        '<section data-view="registers"><h2 class="ma-page-title">Registers</h2><div class="ma-label"><h2>Live counts</h2><span>Entries today</span></div><div class="ma-tiles" id="maRegTiles"></div><div class="ma-label" style="margin-top:18px"><h2>Dashboards</h2><span>Entries &amp; downloads</span></div><div class="ma-list" id="maForms"></div></section>'+'<section data-view="schedule"><h2 class="ma-page-title">Live sessions</h2><div class="ma-seg" id="maRange"></div><div id="maAgenda"></div><button class="ma-btn" type="button" data-open="academicSchedule"><i class="fas fa-calendar-alt"></i>Open full academic schedule</button></section>'+
+        '<section data-view="registers"><h2 class="ma-page-title">Registers</h2><div class="ma-label"><h2>Live counts</h2><span>Entries today</span></div><div class="ma-tiles" id="maRegTiles"></div><div class="ma-label" style="margin-top:18px"><h2>Dashboards</h2><span>Entries &amp; downloads</span></div><div class="ma-list" id="maForms"></div></section>'+'<section data-view="schedule"><h2 class="ma-page-title">Live sessions</h2><div style="margin-bottom:14px">'+liveCard()+'</div><div class="ma-seg" id="maRange"></div><div id="maAgenda"></div><button class="ma-btn" type="button" data-open="academicSchedule"><i class="fas fa-calendar-alt"></i>Open full academic schedule</button></section>'+
+        '<section data-view="calendar"><h2 class="ma-page-title">Calendar</h2><div id="maCalFull"></div></section>'+
         '<section data-view="people"><h2 class="ma-page-title">Personnel</h2><div id="maPeople"></div></section>'+
       '</main>'+
       '<nav class="ma-nav" aria-label="App navigation">'+
@@ -6317,8 +6404,11 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 
   function onClick(e){
     var b=e.target.closest('button');if(!b)return;
-    if(b.dataset.nav){if(b.dataset.nav==='calendar'){if(window.MAdmin)MAdmin.open('calendar',{});return;}go(b.dataset.nav);return;}
-    if(b.dataset.cal&&window.MAdmin){MAdmin.open('calendar',{m:b.dataset.cal.slice(0,7),d:b.dataset.cal});return;}
+    if(b.dataset.nav){go(b.dataset.nav);return;}
+    if(b.dataset.cal){calSelect(b.dataset.cal);go('calendar');return;}
+    if(b.dataset.cday){state.cal.sel=b.dataset.cday;renderCalFull();var dd=document.getElementById('maDayDetail');if(dd&&dd.scrollIntoView)dd.scrollIntoView({behavior:'smooth',block:'nearest'});return;}
+    if(b.dataset.calnav){calNav(b.dataset.calnav);renderCalFull();return;}
+    if(b.dataset.calview){state.cal.view=b.dataset.calview;if(state.cal.view==='week')state.cal.anchor=new Date((state.cal.sel||iso(new Date()))+'T12:00:00');renderCalFull();return;}
     if(b.dataset.admin&&window.MAdmin){var ar={};try{ar=JSON.parse(b.dataset.arg||'{}');}catch(x){}MAdmin.open(b.dataset.admin,ar);return;}
     if(b.dataset.open==='dutyRoster'&&window.MAdmin){MAdmin.open('roster',{});return;}
     if(b.dataset.open==='regdash'&&window.MAdmin){MAdmin.open('regdash',{});return;}
@@ -6346,9 +6436,10 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
     document.getElementById('maTodayCount').textContent=ev.length?ev.length+' session'+(ev.length>1?'s':''):'';
     var box=document.getElementById('maToday');
     var lv=window.MAdmin?MAdmin.leaveToday():[];
-    var du=window.MAdmin&&MAdmin.dutyOn?MAdmin.dutyOn(t):null;
-    var duty='<button type="button" class="ma-duty" data-admin="roster" data-arg="{}"><span class="u">'+(du?esc(du.unit):'<i class="fas fa-clipboard-list"></i>')+'</span><span>'+(du?'<b>On duty today</b>'+esc([du.jr,du.duty].filter(Boolean).join(' · '))+'<small>On call: '+esc(du.senior||'—')+'</small>':'<b>Duty roster</b><small>Tap to see this month’s roster</small>')+'</span><i class="fas fa-chevron-right"></i></button>';
-    var leave='<button type="button" class="ma-leave" data-admin="calendar" data-arg="{}"><i class="fas fa-plane-departure"></i><span>'+(lv.length?'On leave today: '+lv.map(function(x){return esc(x.name);}).join(', '):'No one on leave today')+'</span><i class="fas fa-chevron-right"></i></button>';
+    var du=window.MAdmin?(MAdmin.dutyFor?MAdmin.dutyFor(t):MAdmin.dutyOn?MAdmin.dutyOn(t):null):null;
+    var NH=(window.IGMCRI_HOLIDAYS||[]).filter(function(x){return x.date>=t;})[0];
+    var duty='<button type="button" class="ma-duty" data-admin="roster" data-arg="{}"><span class="u">'+(du?esc(du.unit):'<i class="fas fa-clipboard-list"></i>')+'</span><span>'+(du?'<b>On duty today'+(du.planned?' · from unit rota':'')+'</b>'+esc([du.jr,du.duty].filter(Boolean).join(' · '))+'<small>On call: '+esc(du.senior||'—')+'</small>':'<b>Duty roster</b><small>Tap to see this month’s roster</small>')+'</span><i class="fas fa-chevron-right"></i></button>';
+    var leave='<button type="button" class="ma-leave" data-admin="calendar" data-arg="{}"><i class="fas fa-plane-departure"></i><span>'+(lv.length?'On leave today: '+lv.map(function(x){return esc(x.name);}).join(', '):'No one on leave today')+(NH?'<small class="ma-nh">Next holiday: '+esc(NH.name)+(NH.type==='RH'?' (RH)':'')+', '+esc(new Date(NH.date+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'}))+'</small>':'')+'</span><i class="fas fa-chevron-right"></i></button>';
     if(!ev.length){box.innerHTML=duty+'<div class="ma-empty">No academic sessions scheduled today.</div>'+leave;return;}
     box.innerHTML=duty+leave+'<div class="ma-today">'+ev.map(function(x){
       var done=x.time&&x.time<now;
@@ -6424,9 +6515,11 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
     var el=document.getElementById('maModules');
     var openSec;try{openSec=localStorage.getItem('ma-sec');}catch(e){}
     el.className='';
+    var TT='https://gensurgeryunit6-png.github.io/test1/academic.html';
     el.innerHTML=MENU.map(function(sec,i){
+      if(sec.t==='Academics'&&!sec.__tt)sec={t:sec.t,ic:sec.ic,items:sec.items.concat([['h',TT,'fa-external-link-alt','Full academic timetable']]),__tt:1};
       return '<details class="ma-acc"'+((openSec==null?i===0:String(i)===openSec)?' open':'')+' data-sec="'+i+'"><summary><span class="ic"><i class="fas '+sec.ic+'"></i></span><span>'+(i+1)+'. '+esc(sec.t)+'</span><b>'+sec.items.length+'</b></summary><div class="ma-list">'+
-        sec.items.map(function(it){if(it[0]==='l'){var u=(window.IGMCRI_CONFIG&&window.IGMCRI_CONFIG.sheet)||'https://docs.google.com/spreadsheets/d/1ojxDZWwKde69frpYs_5aT693jpXT-8Efl2VcJ-v272I/edit';return '<a class="ma-row" href="'+esc(u)+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span class="ic"><i class="fas '+it[2]+'"></i></span><span><strong>'+esc(it[3])+'</strong><small>All QR entries land here</small></span><i class="fas fa-external-link-alt chev"></i></a>';}return '<button type="button" class="ma-row" '+(it[0]==='m'?'data-open="'+it[1]+'"':'data-admin="'+it[1]+'" data-arg=\''+esc(JSON.stringify(it[4]||{}))+'\'')+'><span class="ic"><i class="fas '+it[2]+'"></i></span><span><strong>'+esc(it[3])+'</strong></span><i class="fas fa-chevron-right chev"></i></button>';}).join('')+'</div></details>';
+        sec.items.map(function(it){if(it[0]==='h')return '<a class="ma-row" href="'+esc(it[1])+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span class="ic"><i class="fas '+it[2]+'"></i></span><span><strong>'+esc(it[3])+'</strong><small>UG and PG timetable</small></span><i class="fas fa-external-link-alt chev"></i></a>';if(it[0]==='l'){var u=(window.IGMCRI_CONFIG&&window.IGMCRI_CONFIG.sheet)||'https://docs.google.com/spreadsheets/d/1ojxDZWwKde69frpYs_5aT693jpXT-8Efl2VcJ-v272I/edit';return '<a class="ma-row" href="'+esc(u)+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span class="ic"><i class="fas '+it[2]+'"></i></span><span><strong>'+esc(it[3])+'</strong><small>All QR entries land here</small></span><i class="fas fa-external-link-alt chev"></i></a>';}return '<button type="button" class="ma-row" '+(it[0]==='m'?'data-open="'+it[1]+'"':'data-admin="'+it[1]+'" data-arg=\''+esc(JSON.stringify(it[4]||{}))+'\'')+'><span class="ic"><i class="fas '+it[2]+'"></i></span><span><strong>'+esc(it[3])+'</strong></span><i class="fas fa-chevron-right chev"></i></button>';}).join('')+'</div></details>';
     }).join('');
     el.querySelectorAll('details').forEach(function(d){d.addEventListener('toggle',function(){if(d.open){try{localStorage.setItem('ma-sec',d.dataset.sec);}catch(e){}el.querySelectorAll('details').forEach(function(o){if(o!==d)o.open=false;});}});});
   }
@@ -6455,22 +6548,146 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
         return '<button type="button" class="ma-row" data-admin="'+x[0]+'" data-arg=\''+esc(JSON.stringify(x[4]))+'\'><span class="ic"><i class="fas '+x[1]+'"></i></span><span><strong>'+x[2]+'</strong><small>'+esc(x[3])+'</small></span><i class="fas fa-chevron-right chev"></i></button>';}).join('')+'</div>';
   }
 
+  /* ---------- live session card + ticker (same as the website's) ---------- */
+  var DUR=60; // minutes a session is treated as running
+  var ECG='<svg class="ma-ecg" viewBox="0 0 1400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 H180 L200 70 L215 40 L230 100 L250 10 L270 110 L285 70 H520 L540 70 L555 40 L570 100 L590 10 L610 110 L625 70 H860 L880 70 L895 40 L910 100 L930 10 L950 110 L965 70 H1200 L1220 70 L1235 40 L1250 100 L1270 10 L1290 110 L1305 70 H1400"/></svg>';
+  function liveCard(){return '<section class="ma-live" aria-live="polite">'+ECG+'<div class="ma-live-body"></div></section>';}
+  function mins(t){var m=String(t||'').match(/(\d{1,2})[:.](\d{2})\s*([AaPp][Mm])?/);if(!m)return null;var h=+m[1],mi=+m[2];if(m[3]){var pm=/p/i.test(m[3]);if(pm&&h<12)h+=12;if(!pm&&h===12)h=0;}return h*60+mi;}
+  function hhmm(x){return pad(Math.floor(x/60)%24)+':'+pad(Math.round(x)%60);}
+  function short(t,n){t=String(t||'');return t.length>n?t.slice(0,n-1)+'…':t;}
+  function dshort(ds,o){return new Date(ds+'T12:00:00').toLocaleDateString('en-IN',o||{weekday:'short',day:'numeric',month:'short'});}
+  function renderLive(){
+    var bodies=document.querySelectorAll('#mApp .ma-live-body');if(!bodies.length)return;
+    var n=new Date(),t=iso(n),now=n.getHours()*60+n.getMinutes()+n.getSeconds()/60;
+    var sk=function(x){var m=mins(x.time);return x.date+String(m==null?9999:Math.floor(m)).padStart(4,'0');};var E=events().slice().sort(function(a,b){return sk(a).localeCompare(sk(b));});
+    var live=E.filter(function(x){var s=mins(x.time);return x.date===t&&s!=null&&now>=s&&now<s+DUR;})[0];
+    var next=E.filter(function(x){var s=mins(x.time);return x.date>t||(x.date===t&&s!=null&&s>now);})[0];
+    var when=function(x){return x.date===t?'today':dshort(x.date);};
+    var html;
+    if(live){
+      var s=mins(live.time),el2=Math.max(0,now-s),pct=Math.min(100,el2/DUR*100);
+      var fm=function(x){x=Math.max(0,Math.round(x*60));return pad(Math.floor(x/60))+':'+pad(x%60);};
+      html='<div class="ma-lrow"><span class="ma-ltag"><i class="ma-dot"></i>LIVE NOW</span><span class="ma-lmono">'+fm(el2)+' elapsed · '+fm(DUR-el2)+' left</span></div>'+
+        '<div class="ma-lmeta"><span class="ma-tag '+cls(live.audience)+'">'+esc(tagTxt(live.audience))+'</span>'+esc([live.type,live.time+' – '+hhmm(s+DUR)].filter(Boolean).join(' · '))+'</div>'+
+        '<div class="ma-lh" role="heading" aria-level="2">'+esc(short(live.title,110))+'</div>'+(live.meta?'<div class="ma-lsub">'+esc(live.meta)+'</div>':'')+
+        '<div class="ma-lbar"><i style="width:'+pct.toFixed(1)+'%"></i></div><div class="ma-lfoot"><span>'+esc(live.time)+'</span><span>'+hhmm(s+DUR)+'</span></div>'+
+        '<div class="ma-lnext">'+(next?'Next: '+esc(tagTxt(next.audience))+' '+esc(next.time)+' '+esc(when(next))+' · '+esc(short(next.title,60)):'No more sessions scheduled')+'</div>';
+    }else{
+      var starts='';if(next&&next.date===t){var d=mins(next.time)-now;starts='Starts in '+(d>=60?Math.floor(d/60)+' h '+Math.round(d%60)+' min':Math.max(1,Math.round(d))+' min');}
+      html='<div class="ma-lrow"><span class="ma-ltag idle"><i class="ma-dot idle"></i>NO SESSION RUNNING</span></div>'+
+        (next?'<div class="ma-lmeta"><span class="ma-tag '+cls(next.audience)+'">'+esc(tagTxt(next.audience))+'</span>Up next · '+esc(next.time||'Time TBA')+' · '+esc(next.date===t?'today':dshort(next.date,{weekday:'long',day:'numeric',month:'short'}))+'</div>'+
+          '<div class="ma-lh" role="heading" aria-level="2">'+esc(short(next.title,110))+'</div>'+(next.meta?'<div class="ma-lsub">'+esc(next.meta)+'</div>':'')+(starts?'<div class="ma-lstart">'+starts+'</div>':'')
+        :'<div class="ma-lh">No upcoming sessions in the timetable</div>');
+    }
+    bodies.forEach(function(b){if(b.dataset.sig!==html){b.dataset.sig=html;b.innerHTML=html;}b.parentNode.classList.toggle('on',!!live);});
+    var tk=document.getElementById('maTicker');if(!tk)return;
+    var up=E.filter(function(x){return x.date>=t;}).slice(0,8),H=(window.IGMCRI_HOLIDAYS||[]).filter(function(x){return x.date>=t;}).slice(0,2);
+    var items=up.map(function(x){return '<span><b class="'+(x.audience==='PG'?'pg':'ug')+'">'+esc(tagTxt(x.audience))+' '+esc(x.time||'')+' '+esc(dshort(x.date,{weekday:'short',day:'numeric'}))+'</b> · '+esc(short(x.title,60))+'</span>';})
+      .concat(H.map(function(x){return '<span><b class="hd">'+esc(dshort(x.date,{day:'numeric',month:'short'}))+'</b> · '+esc(x.name)+' — '+(x.type==='PH'?'public holiday':'restricted holiday')+'</span>';}));
+    var sig=items.join('');if(tk.dataset.sig!==sig){tk.dataset.sig=sig;tk.innerHTML=items.length?sig+sig:'<span>No upcoming sessions</span>';tk.classList.toggle('still',!items.length);}
+  }
+
+  /* ---------- full calendar: month / week, duty unit per day, day details ---------- */
+  function dayInfo(ds){
+    var M=window.MAdmin;
+    return {
+      du:M&&M.dutyFor?M.dutyFor(ds):null,
+      unit:M&&M.unitFor?M.unitFor(ds):'',
+      h:(window.IGMCRI_HOLIDAYS||[]).filter(function(x){return x.date===ds;}),
+      E:events().filter(function(x){return x.date===ds;}).sort(function(a,b){return (a.time||'99').localeCompare(b.time||'99');}),
+      lv:M&&M.calendarOn?M.calendarOn(ds):[],
+      vk:window.IGMCRI_VAC_ON?IGMCRI_VAC_ON(ds):null,
+      vo:M&&M.vacationOn?M.vacationOn(ds):[],
+      oc:M&&M.opdOn?M.opdOn(ds):null
+    };
+  }
+  function calSelect(ds){var c=state.cal,d=new Date(ds+'T12:00:00');c.sel=ds;c.y=d.getFullYear();c.m=d.getMonth();c.anchor=d;}
+  function calNav(k){
+    var c=state.cal,n=new Date();
+    if(k==='today'){calSelect(iso(n));return;}
+    var dir=k==='prev'?-1:1;
+    if(c.view==='week'){c.anchor=new Date(c.anchor.getFullYear(),c.anchor.getMonth(),c.anchor.getDate()+dir*7);c.sel=iso(c.anchor);c.y=c.anchor.getFullYear();c.m=c.anchor.getMonth();}
+    else{var d=new Date(c.y,c.m+dir,1);c.y=d.getFullYear();c.m=d.getMonth();c.sel=(c.y===n.getFullYear()&&c.m===n.getMonth())?iso(n):iso(d);c.anchor=new Date(c.sel+'T12:00:00');}
+  }
+  function cellCls(ds,I,t,base){
+    var c=base+(ds===t?' td':'')+(ds===state.cal.sel?' sel':'')+(new Date(ds+'T12:00:00').getDay()===0?' sun':'');
+    if(I.h.some(function(x){return x.type==='PH';}))c+=' ph';else if(I.h.length)c+=' rh';
+    if(I.vk)c+=I.vk.kind==='cw'?' cw':' vac';
+    return c;
+  }
+  function dayDetail(ds){
+    var I=dayInfo(ds),t=iso(new Date());
+    var h='<div class="ma-dd"><div class="hd"><b>'+(ds===t?'Today · ':'')+esc(dshort(ds,{weekday:'long',day:'numeric',month:'long'}))+'</b>'+(I.du||I.unit?'<span class="un">'+esc(I.du?I.du.unit:I.unit)+'</span>':'')+'</div>';
+    I.h.forEach(function(x){h+='<div class="hol '+x.type.toLowerCase()+'">'+esc(x.name)+' · '+(x.type==='PH'?'Public holiday':'Restricted holiday')+'</div>';});
+    if(I.oc)h+='<div class="hol vac">OPD cover (senior residents)<small>'+['S1','S2','S3','S4','S5','S6'].filter(function(u){return I.oc[u];}).map(function(u){return u+': '+esc(I.oc[u]);}).join(' · ')+'</small></div>';
+    if(I.vk)h+='<div class="hol vac">'+esc(I.vk.name)+(I.vk.kind==='cw'?'<small>All faculty on duty</small>':I.vo.length?'<small>On vacation: '+esc(I.vo.join(', '))+'</small>':'')+'</div>';
+    if(I.du)h+='<dl class="fac"><dt>JR / PG</dt><dd>'+esc(I.du.jr||'—')+'</dd><dt>SR / faculty on duty</dt><dd>'+esc(I.du.duty||'—')+'</dd><dt>Senior faculty on call</dt><dd>'+esc(I.du.senior||'—')+'</dd></dl>'+(I.du.planned?'<div class="note">From the unit rota · roster not published for this month</div>':'');
+    else h+='<div class="note">Duty roster for this month is not published yet.</div>';
+    if(I.E.length)h+='<div class="ps">Sessions</div>'+I.E.map(function(x){return '<div class="ma-ev '+cls(x.audience)+'"><div class="t"><span class="ma-tag '+cls(x.audience)+'">'+esc(tagTxt(x.audience))+'</span>'+esc(x.time||'Time TBA')+'</div><div class="n">'+esc(x.title)+'</div>'+((x.batch||x.meta)?'<div class="m">'+esc([x.batch,x.meta].filter(Boolean).join(' · '))+'</div>':'')+'</div>';}).join('');
+    if(I.lv.length)h+='<div class="ps">Leave &amp; events</div><div class="lvl">'+I.lv.map(function(x){return '<div><i class="fas '+(/leave/i.test(x.category||'')?'fa-plane-departure':'fa-calendar-check')+'"></i>'+esc(x.title||x.category)+'</div>';}).join('')+'</div>';
+    if(!I.E.length&&!I.lv.length&&!I.h.length)h+='<div class="note">No sessions, holidays or leave on this date.</div>';
+    h+='<div class="acts"><button type="button" class="ma-btn" data-admin="calendar" data-arg=\''+esc(JSON.stringify({m:ds.slice(0,7),d:ds}))+'\'><i class="fas fa-plus"></i>Leave &amp; events on this date</button><button type="button" class="ma-btn" data-admin="roster" data-arg="{}"><i class="fas fa-clipboard-list"></i>Duty roster</button></div></div>';
+    return h;
+  }
+  function renderCalFull(){
+    var el=document.getElementById('maCalFull');if(!el)return;
+    var c=state.cal,n=new Date(),t=iso(n);
+    if(c.y==null)calSelect(t);
+    var head='<div class="ma-seg">'+[['month','Month'],['week','Week']].map(function(v){return '<button type="button" data-calview="'+v[0]+'" class="'+(c.view===v[0]?'on':'')+'" aria-pressed="'+(c.view===v[0])+'">'+v[1]+'</button>';}).join('')+'</div>';
+    var title,grid='';
+    if(c.view==='week'){
+      var a=c.anchor||n,s=new Date(a.getFullYear(),a.getMonth(),a.getDate()-a.getDay());
+      title='Week of '+s.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+      grid='<div class="ma-wk">';
+      for(var i=0;i<7;i++){
+        var dt=new Date(s.getFullYear(),s.getMonth(),s.getDate()+i),ds=iso(dt),I=dayInfo(ds),u=I.du?I.du.unit:I.unit;
+        grid+='<button type="button" data-cday="'+ds+'" class="'+cellCls(ds,I,t,'wr')+'"><span class="wd"><small>'+esc(dt.toLocaleDateString('en-IN',{weekday:'short'}))+'</small><b>'+dt.getDate()+'</b>'+(u?'<i>'+esc(u)+'</i>':'')+'</span><span class="wb">'+
+          I.h.map(function(x){return '<span class="hl">'+esc(x.name)+'</span>';}).join('')+
+          (I.vk?'<span class="vl">'+esc(I.vk.kind==='cw'?'Common working day':I.vk.kind==='v1'?'Vacation · I half':'Vacation · II half')+'</span>':'')+
+          I.E.slice(0,6).map(function(x){return '<span class="ev '+(x.audience==='PG'?'pg':'ug')+'">'+esc(tagTxt(x.audience))+' '+esc(x.time||'')+' · '+esc(short(x.title,48))+'</span>';}).join('')+
+          (I.E.length>6?'<span class="more">+'+(I.E.length-6)+' more</span>':'')+
+          (I.lv.length?'<span class="lv">'+I.lv.length+' leave / event'+(I.lv.length>1?'s':'')+'</span>':'')+
+          (!I.h.length&&!I.vk&&!I.E.length&&!I.lv.length?'<span class="none">No sessions</span>':'')+
+        '</span></button>';
+      }
+      grid+='</div>';
+    }else{
+      var f=new Date(c.y,c.m,1),days=new Date(c.y,c.m+1,0).getDate(),ms=c.y+'-'+pad(c.m+1);
+      title=f.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+      grid='<div class="ma-mg">'+['S','M','T','W','T','F','S'].map(function(x){return '<span class="dn">'+x+'</span>';}).join('');
+      for(var j=0;j<f.getDay();j++)grid+='<span></span>';
+      for(var d=1;d<=days;d++){
+        var k=ms+'-'+pad(d),J=dayInfo(k),uu=J.du?J.du.unit:J.unit;
+        var ug=J.E.some(function(x){return x.audience!=='PG';}),pg=J.E.some(function(x){return x.audience==='PG';});
+        grid+='<button type="button" data-cday="'+k+'" class="'+cellCls(k,J,t,'mc')+'" aria-label="'+esc(dshort(k,{weekday:'long',day:'numeric',month:'long'})+(J.h.length?', '+J.h[0].name:'')+', '+J.E.length+' sessions'+(uu?', duty '+uu:''))+'"><b>'+d+'</b><i class="u">'+esc(uu||'')+'</i><em>'+(ug?'<i class="ug"></i>':'')+(pg?'<i class="pg"></i>':'')+(J.lv.length?'<i class="l"></i>':'')+'</em></button>';
+      }
+      grid+='</div>';
+    }
+    var nav='<div class="ma-calnav"><button type="button" data-calnav="prev" aria-label="Previous '+c.view+'"><i class="fas fa-chevron-left"></i></button><b>'+esc(title)+'</b><button type="button" data-calnav="today" class="td">Today</button><button type="button" data-calnav="next" aria-label="Next '+c.view+'"><i class="fas fa-chevron-right"></i></button></div>';
+    var legend='<div class="ma-cal-lg"><span><i class="ug"></i>UG session</span><span><i class="pg"></i>PG session</span><span><i class="l"></i>Leave/event</span><span><b class="ph"></b>Public holiday</span><span><b class="rh"></b>RH</span><span><b class="vac"></b>Faculty vacation</span><span><em class="uu">S1</em>Duty unit</span></div>';
+    var up=(window.IGMCRI_HOLIDAYS||[]).filter(function(x){return x.date>=t;}).slice(0,3);
+    var hol=up.length?'<div class="ma-label" style="margin-top:18px"><h2>Coming holidays</h2></div><div class="ma-cal-next">'+up.map(function(x){return '<button type="button" data-cal="'+x.date+'" class="'+x.type.toLowerCase()+'"><b>'+esc(dshort(x.date,{day:'numeric',month:'short'}))+'</b><span>'+esc(x.name)+'</span><small>'+(x.type==='PH'?'Holiday':'RH')+'</small></button>';}).join('')+'</div>':'';
+    el.innerHTML=head+nav+grid+legend+'<div id="maDayDetail">'+dayDetail(c.sel||t)+'</div>'+hol;
+  }
+
   function renderAll(){
     try{
-      if(state.view==='home'){renderToday();renderCal();renderTiles();renderAtt();}
+      if(state.view==='home'){renderLive();renderToday();renderCal();renderTiles();renderAtt();}
+      if(state.view==='calendar')renderCalFull();
       if(state.view==='registers'){renderTiles();renderForms();}
       if(state.view==='modules')renderModules();
-      if(state.view==='schedule')renderAgenda();
+      if(state.view==='schedule'){renderLive();renderAgenda();}
       if(state.view==='people')renderPeople();
     }catch(e){if(window.console)console.warn('mobile app render',e);}
   }
 
   window.MApp={refresh:function(){renderAll();if(window.Desk)Desk.render();},MENU:MENU,FORMS:FORMS,events:events,attendance:attendance,batches:Object.keys(BATCH_SIZE),counts:function(){return REGISTERS.filter(function(r){return r.stat;}).map(function(r){var lc=window.IGMCRI_COUNTS&&window.IGMCRI_COUNTS[r.stat];return {name:r.name,id:r.id,stat:r.stat,today:lc?lc.today:'–',month:lc?lc.month:'–',live:!!lc};});}};
   function init(){
-    var hr=function(){var h=location.hash.slice(1);if((h==='roster'||h==='regdash')&&window.MAdmin){history.replaceState(null,'',location.pathname);MAdmin.open(h,{});}};setTimeout(hr,400);window.addEventListener('hashchange',hr);
+    var hr=function(){var h=location.hash.slice(1);if((h==='roster'||h==='regdash')&&window.MAdmin){history.replaceState(null,'',location.pathname);MAdmin.open(h,{});}else if((h==='calendar'||h==='schedule')&&document.getElementById('mApp')){history.replaceState(null,'',location.pathname);go(h);}};setTimeout(hr,400);window.addEventListener('hashchange',hr);
     if(document.getElementById('mApp'))return;
     shell();clock();renderAll();
     setInterval(clock,15000);
+    setInterval(function(){if(state.view==='home'||state.view==='schedule')renderLive();},1000);
     setInterval(function(){if(state.view==='home')renderAll();},30000);
     // refresh counts after a module closes
     if(typeof window.closeModal==='function'){var c=window.closeModal;window.closeModal=function(){var r=c.apply(this,arguments);renderAll();return r;};}
