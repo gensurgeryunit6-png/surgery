@@ -3555,10 +3555,12 @@ async function removeSafcDocument(item){if(!confirm('Remove this uploaded docume
       const t=String(time||'').trim().toLowerCase();
       return /(?:^|\D)14\s*[:.]\s*45(?:\D|$)/.test(t) || /(?:^|\D)2\s*[:.]\s*45\s*p\.?m\.?(?:\D|$)/.test(t);
     }
+    const UG_DEC2026_SESSIONS = [{"date": "2026-11-20", "day": "Fri", "time": "14:00", "timeLabel": "2PM – 4.30PM", "sessionType": "Seminars/Tutorials/SGD · Phase 3 Part 2", "topic": "SU25.3 — Seminar: Carcinoma breast – clinical presentation, diagnosis, staging and management  Tutorial: Breast carcinoma specimen identification, Modified radical mastectomy – steps. Mammogram and USG breast interpretation. FNAC/core needle biopsy of breast lump, SLNB MCQs:", "presenter": "", "seniorFac": "Dr Ray & Team", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2023 Batch", "batch": "Phase 3 Part 2 · 2023 Batch"}, {"date": "2026-11-26", "day": "Thu", "time": "08:00", "timeLabel": "8AM – 9AM", "sessionType": "LGD · Phase 3 Part 2", "topic": "SU25.3 — Describe the etiopathogenesis, clinical features, Investigations and principles of treatment of tumours of breast", "presenter": "", "seniorFac": "Dr Ray", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2023 Batch · Integration: Radiodiagnosis", "batch": "Phase 3 Part 2 · 2023 Batch"}, {"date": "2026-11-27", "day": "Fri", "time": "14:00", "timeLabel": "2PM – 4.30PM", "sessionType": "Seminars/Tutorials/SGD · Phase 3 Part 2", "topic": "SU 2 — Seminar: Shock – types and pathophysiology, principles of resuscitation Tutorial: Clinical Recognition of Shock at Bedside, Initial Management, Monitoring, Endpoints & Common pitfalls. MCQs:", "presenter": "", "seniorFac": "Dr Keerthi Unit", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2023 Batch", "batch": "Phase 3 Part 2 · 2023 Batch"}, {"date": "2026-12-03", "day": "Thu", "time": "08:00", "timeLabel": "8AM – 9AM", "sessionType": "LGD · Phase 3 Part 2", "topic": "SU26.3 — Describe the clinical features of mediastinal diseases and the principles of management", "presenter": "", "seniorFac": "Dr Ashley", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2023 Batch", "batch": "Phase 3 Part 2 · 2023 Batch"}, {"date": "2026-12-04", "day": "Friday", "time": "08:00", "timeLabel": "8.00AM-9.00AM", "sessionType": "LGD · Phase 3 Part 1", "topic": "SU12.1 — Enumerate the causes and consequences of malnutrition in the surgical patient", "presenter": "", "seniorFac": "Dr Ramchandar", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 1 · 2024 Batch", "batch": "Phase 3 Part 1 · 2024 Batch"}, {"date": "2026-12-04", "day": "Fri", "time": "14:00", "timeLabel": "2PM – 4.30PM", "sessionType": "Theory IA - 2 · Phase 3 Part 2", "topic": "INTERNAL ASSESSMENT 2 – Transplantation; Minimal Invasive Surgery; Breast & Endocrine; Trauma", "presenter": "", "seniorFac": "Department of General Surgery", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2023 Batch", "batch": "Phase 3 Part 2 · 2023 Batch"}, {"date": "2026-12-07", "day": "Monday", "time": "14:00", "timeLabel": "2.00PM- 4:30PM", "sessionType": "Seminar/Tutorials/SGD · Phase 3 Part 1", "topic": "SU9.1 — Diagnostic imaging  & tissue engineering", "presenter": "", "seniorFac": "Unit -1", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 1 · 2024 Batch", "batch": "Phase 3 Part 1 · 2024 Batch"}, {"date": "2026-12-10", "day": "Thu", "time": "08:00", "timeLabel": "8AM – 9AM", "sessionType": "LGD · Phase 3 Part 2", "topic": "SU28.14 — Describe the clinical features, investigations tumors of large intestine", "presenter": "", "seniorFac": "Dr Basava", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2022 Batch", "batch": "Phase 3 Part 2 · 2022 Batch"}, {"date": "2026-12-10", "day": "Thu", "time": "08:00", "timeLabel": "8AM – 9AM", "sessionType": "LGD · Phase 3 Part 2", "topic": "SU26.4 — Describe the etiology, pathogenesis disease of lung", "presenter": "", "seniorFac": "Dr Ashley", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2023 Batch", "batch": "Phase 3 Part 2 · 2023 Batch"}, {"date": "2026-12-11", "day": "Friday", "time": "08:00", "timeLabel": "8.00AM-9.00AM", "sessionType": "SDL · Phase 3 Part 1", "topic": "SU12.2 — Describe and discuss the methods of estimation and replacement of the fluid and electrolyte requirements in the surgical patient", "presenter": "", "seniorFac": "Unit -2", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 1 · 2024 Batch · Integration: Physiology", "batch": "Phase 3 Part 1 · 2024 Batch"}, {"date": "2026-12-11", "day": "Fri", "time": "14:00", "timeLabel": "2PM – 4.30PM", "sessionType": "Seminars/Tutorials/SGD · Phase 3 Part 2", "topic": "SU28.14 — Seminar: Colorectal cancer Tutorial: APR specimen orientation, Steps of APR, Stoma site marking. MCQs:", "presenter": "", "seniorFac": "Dr Basava Unit", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2022 Batch", "batch": "Phase 3 Part 2 · 2022 Batch"}, {"date": "2026-12-11", "day": "Fri", "time": "14:00", "timeLabel": "2PM – 4.30PM", "sessionType": "Seminars/Tutorials/SGD · Phase 3 Part 2", "topic": "SU26.3 — Seminar: Mediastenum Tutorial: Mediastinal masses: specimen correlation, Chest X-ray mediastinal widening, CT chest mediastinum – compartmental approach. MCQs:", "presenter": "", "seniorFac": "Dr Ashley Unit", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2023 Batch", "batch": "Phase 3 Part 2 · 2023 Batch"}, {"date": "2026-12-14", "day": "Monday", "time": "14:00", "timeLabel": "2.00PM- 4:30PM", "sessionType": "Seminar/Tutorials/SGD · Phase 3 Part 1", "topic": "SU9.1 — Endoscopy and Lasers in surgery", "presenter": "", "seniorFac": "Dr Ilanchezian", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 1 · 2024 Batch", "batch": "Phase 3 Part 1 · 2024 Batch"}, {"date": "2026-12-15", "day": "Tuesday", "time": "08:00", "timeLabel": "8AM to 9AM", "sessionType": "LGD · Phase 2", "topic": "SU5.3 — Discuss skin graft & Flap", "presenter": "", "seniorFac": "Dr Govardhanan", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Teaching Master Schedule · 2025 Batch", "batch": "2025 Batch"}, {"date": "2026-12-17", "day": "Thu", "time": "08:00", "timeLabel": "8AM – 9AM", "sessionType": "LGD · Phase 3 Part 2", "topic": "SU28.15 — Describe the principles of management of diseases of Appendix including appendicitis and its complications.", "presenter": "", "seniorFac": "Dr Jawahar", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2022 Batch", "batch": "Phase 3 Part 2 · 2022 Batch"}, {"date": "2026-12-17", "day": "Thu", "time": "08:00", "timeLabel": "8AM – 9AM", "sessionType": "LGD · Phase 3 Part 2", "topic": "SU26.4 — Describe the etiology, pathogenesis tumors of lung", "presenter": "", "seniorFac": "Dr Ashley", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2023 Batch", "batch": "Phase 3 Part 2 · 2023 Batch"}, {"date": "2026-12-18", "day": "Friday", "time": "08:00", "timeLabel": "8.00AM-9.00AM", "sessionType": "SDL · Phase 3 Part 1", "topic": "SU12.3 — Discuss the nutritional requirements of surgical patients, the methods of providing nutritional support and their complications", "presenter": "", "seniorFac": "Dr Pradeep", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 1 · 2024 Batch", "batch": "Phase 3 Part 1 · 2024 Batch"}, {"date": "2026-12-18", "day": "Fri", "time": "14:00", "timeLabel": "2PM – 4.30PM", "sessionType": "Seminars/Tutorials/SGD · Phase 3 Part 2", "topic": "SU28.15 — Seminar: Appendicitis Tutorial: Inflamed appendix specimen, Open appendicectomy steps, Laparoscopic appendicectomy ports. MCQs:", "presenter": "", "seniorFac": "Dr Jawahar Unit", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2022 Batch", "batch": "Phase 3 Part 2 · 2022 Batch"}, {"date": "2026-12-18", "day": "Fri", "time": "14:00", "timeLabel": "2PM – 4.30PM", "sessionType": "Seminars/Tutorials/SGD · Phase 3 Part 2", "topic": "SU20.1 — Seminar: Head and neck cancer Tutorial: Cervical lymph node levels, MRND specimen orientation, Steps of Modified Radical Neck Dissection.  MCQs:", "presenter": "", "seniorFac": "Dr Mima unit", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2023 Batch", "batch": "Phase 3 Part 2 · 2023 Batch"}, {"date": "2026-12-21", "day": "Monday", "time": "14:00", "timeLabel": "2.00PM- 4:30PM", "sessionType": "Seminar/Tutorials/SGD · Phase 3 Part 1", "topic": "SU9.2 — Principles of oncology", "presenter": "", "seniorFac": "Dr Adam", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 1 · 2024 Batch", "batch": "Phase 3 Part 1 · 2024 Batch"}, {"date": "2026-12-22", "day": "Tuesday", "time": "08:00", "timeLabel": "8AM to 9AM", "sessionType": "LGD · Phase 2", "topic": "SU5.1 — Factors affecting wound healing.", "presenter": "", "seniorFac": "Dr Ram", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Teaching Master Schedule · 2025 Batch", "batch": "2025 Batch"}, {"date": "2026-12-24", "day": "Thu", "time": "08:00", "timeLabel": "8AM – 9AM", "sessionType": "LGD · Phase 3 Part 2", "topic": "SU28.14 — Describe principles of management of tumors of large intestine", "presenter": "", "seniorFac": "Dr Basava", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2022 Batch", "batch": "Phase 3 Part 2 · 2022 Batch"}, {"date": "2026-12-24", "day": "Thu", "time": "08:00", "timeLabel": "8AM – 9AM", "sessionType": "LGD · Phase 3 Part 2", "topic": "SU21.1 — Describe surgical anatomy of the salivary glands, pathology of salivary glands", "presenter": "", "seniorFac": "Dr Selva", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2023 Batch", "batch": "Phase 3 Part 2 · 2023 Batch"}, {"date": "2026-12-25", "day": "Fri", "time": "14:00", "timeLabel": "2PM – 4.30PM", "sessionType": "Seminars/Tutorials/SGD · Phase 3 Part 2", "topic": "SU 10 — Seminar: Post-operative complications (General Surgery) Tutorial: NG tube, ET tube, LMA, drains MCQs:", "presenter": "", "seniorFac": "Dr Keerthi & Team", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2022 Batch", "batch": "Phase 3 Part 2 · 2022 Batch"}, {"date": "2026-12-28", "day": "Monday", "time": "14:00", "timeLabel": "2.00PM- 4:30PM", "sessionType": "Seminar/Tutorials/SGD · Phase 3 Part 1", "topic": "SU10 — Preoperative care including the high-risk  surgical patient", "presenter": "", "seniorFac": "Unit -5", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 1 · 2024 Batch", "batch": "Phase 3 Part 1 · 2024 Batch"}, {"date": "2026-12-29", "day": "Tuesday", "time": "08:00", "timeLabel": "8AM to 9AM", "sessionType": "LGD · Phase 2", "topic": "SU5.3 — Differentiate the various types of wounds and chronic wound and management", "presenter": "", "seniorFac": "Dr Ram", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Teaching Master Schedule · 2025 Batch", "batch": "2025 Batch"}, {"date": "2026-12-31", "day": "Thu", "time": "08:00", "timeLabel": "8AM – 9AM", "sessionType": "LGD · Phase 3 Part 2", "topic": "SU21.2 — Enumerate the clinical presentation, appropriate investigations and describe the Principles of treatment of disorders of salivary glands", "presenter": "", "seniorFac": "Dr Selva", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2023 Batch", "batch": "Phase 3 Part 2 · 2023 Batch"}, {"date": "2027-01-04", "day": "Monday", "time": "14:00", "timeLabel": "2.00PM- 4:30PM", "sessionType": "Seminar/Tutorials/SGD · Phase 3 Part 1", "topic": "SU11 — Day case surgery & Pain relief", "presenter": "", "seniorFac": "Unit -2", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 1 · 2024 Batch", "batch": "Phase 3 Part 1 · 2024 Batch"}, {"date": "2027-01-05", "day": "Tuesday", "time": "08:00", "timeLabel": "8AM to 9AM", "sessionType": "LGD · Phase 2", "topic": "SU5.1 — Describe normal wound healing", "presenter": "", "seniorFac": "Dr Ram", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Teaching Master Schedule · 2025 Batch", "batch": "2025 Batch"}, {"date": "2027-01-07", "day": "Thu", "time": "08:00", "timeLabel": "8AM – 9AM", "sessionType": "LGD · Phase 3 Part 2", "topic": "SU28.16 — Describe applied anatomy of the rectum and anal canal.", "presenter": "", "seniorFac": "Dr Srivengatesh", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2022 Batch · Integration: Anatomy", "batch": "Phase 3 Part 2 · 2022 Batch"}, {"date": "2027-01-07", "day": "Thu", "time": "08:00", "timeLabel": "8AM – 9AM", "sessionType": "LGD · Phase 3 Part 2", "topic": "SU27.1 — Describe the etiopathogenesis, clinical features, investigations and principles of treatment of occlusive arterial disease.", "presenter": "", "seniorFac": "Dr Kapil", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2023 Batch", "batch": "Phase 3 Part 2 · 2023 Batch"}, {"date": "2027-01-08", "day": "Friday", "time": "08:00", "timeLabel": "8.00AM-9.00AM", "sessionType": "LGD · Phase 3 Part 1", "topic": "SU4.1 — Describe Pathophysiology of Burns", "presenter": "", "seniorFac": "Dr Viswanathan", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 1 · 2024 Batch", "batch": "Phase 3 Part 1 · 2024 Batch"}, {"date": "2027-01-08", "day": "Fri", "time": "14:00", "timeLabel": "2PM – 3PM", "sessionType": "LGD · Phase 3 Part 2", "topic": "SU28.17 — Describe the clinical features, investigations and principles of management of common anorectal diseases", "presenter": "", "seniorFac": "Dr Srivengatesh", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2022 Batch", "batch": "Phase 3 Part 2 · 2022 Batch"}, {"date": "2027-01-08", "day": "Fri", "time": "14:00", "timeLabel": "2PM – 4.30PM", "sessionType": "Seminars/Tutorials/SGD · Phase 3 Part 2", "topic": "SU20.1-21.2 — Tutorial: Parotid specimen anatomy, Parotidectomy steps (facial nerve), Submandibular gland excision MCQs:", "presenter": "", "seniorFac": "Dr Selva Unit", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2023 Batch", "batch": "Phase 3 Part 2 · 2023 Batch"}, {"date": "2027-01-08", "day": "Fri", "time": "15:00", "timeLabel": "3PM – 4.30PM", "sessionType": "Seminars/Tutorials/SGD · Phase 3 Part 2", "topic": "SU28.16-1.7 — Seminar: Anorectal diseases Tutorial: Hemorrhoid specimen. Fistula probe & instruments, Steps of fistulectomy and Hemorrhoidectomy. MCQs:", "presenter": "", "seniorFac": "Dr Srivengatesh Unit", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2022 Batch", "batch": "Phase 3 Part 2 · 2022 Batch"}, {"date": "2027-01-11", "day": "Monday", "time": "14:00", "timeLabel": "2.00PM- 4:30PM", "sessionType": "IA · Phase 3 Part 1", "topic": "SU14.1,SU1, SU14.3, SU2 & 3, SU14.3, SU4, SU12.1, SU6, SU7.1 & 7.2, SU14 & 9.1, SU12.2, SU9.1, SU12.3, SU8.1, SU8.3", "presenter": "", "seniorFac": "Unit - 2", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 1 · 2024 Batch", "batch": "Phase 3 Part 1 · 2024 Batch"}, {"date": "2027-01-12", "day": "Tuesday", "time": "08:00", "timeLabel": "8AM to 9AM", "sessionType": "LGD · Phase 2", "topic": "SU9.1 — Choose appropriate biochemical, microbiological, pathological and interpret the investigative data in a surgical patient", "presenter": "", "seniorFac": "Dr Govardhanan", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Teaching Master Schedule · 2025 Batch", "batch": "2025 Batch"}, {"date": "2027-01-14", "day": "Thu", "time": "08:00", "timeLabel": "8AM – 9AM", "sessionType": "LGD · Phase 3 Part 2", "topic": "SU29.1& 29.2 — Describe the causes, investigations and principles of management Of Hematuria&of congenital anomalies of genitourinary system", "presenter": "", "seniorFac": "Dr vijayaganapathy", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2022 Batch", "batch": "Phase 3 Part 2 · 2022 Batch"}, {"date": "2027-01-14", "day": "Thu", "time": "08:00", "timeLabel": "8AM – 9AM", "sessionType": "LGD · Phase 3 Part 2", "topic": "SU27.3 & SU27.4 — Describe clinical features, investigations and principles of management of vasospastic disorders. Describe the types of gangrene and principles of amputation", "presenter": "", "seniorFac": "Dr Kapil", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2023 Batch", "batch": "Phase 3 Part 2 · 2023 Batch"}, {"date": "2027-01-18", "day": "Monday", "time": "14:00", "timeLabel": "2.00PM- 4:30PM", "sessionType": "Seminar/Tutorials/SGD · Phase 3 Part 1", "topic": "SU10 — Postoperative care including perioperative optimisation", "presenter": "", "seniorFac": "Unit -3", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 1 · 2024 Batch", "batch": "Phase 3 Part 1 · 2024 Batch"}, {"date": "2027-01-19", "day": "Tuesday", "time": "08:00", "timeLabel": "8AM to 9AM", "sessionType": "LGD · Phase 2", "topic": "SU9.1 — Choose imaging investigations and endoscopic investigations and interpret the investigative data in a surgical patient", "presenter": "", "seniorFac": "Dr Govardhanan", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Teaching Master Schedule · 2025 Batch", "batch": "2025 Batch"}, {"date": "2027-01-21", "day": "Thu", "time": "08:00", "timeLabel": "8AM – 9AM", "sessionType": "LGD · Phase 3 Part 2", "topic": "SU29.3& SU 29.4 — Describe the Clinical features, Investigations and principles of management of urinary tract infection. Describe the clinical features, investigations and principles of management of hydronephrosis", "presenter": "", "seniorFac": "Dr vijayaganapathy", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2022 Batch · Integration: Microbiology", "batch": "Phase 3 Part 2 · 2022 Batch"}, {"date": "2027-01-21", "day": "Thu", "time": "08:00", "timeLabel": "8AM – 9AM", "sessionType": "LGD · Phase 3 Part 2", "topic": "SU27.5&SU27.6 — Describe the applied anatomy of venous system of lower limb. Describe pathophysiology, clinical features, Investigations and principles of management of DVT", "presenter": "", "seniorFac": "Dr Kapil", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2023 Batch", "batch": "Phase 3 Part 2 · 2023 Batch"}, {"date": "2027-01-22", "day": "Friday", "time": "08:00", "timeLabel": "8.00AM-9.00AM", "sessionType": "LGD · Phase 3 Part 1", "topic": "SU4.2 — Describe Clinical features, Diagnose of type and extent of burns", "presenter": "", "seniorFac": "Dr Viswanathan", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 1 · 2024 Batch", "batch": "Phase 3 Part 1 · 2024 Batch"}, {"date": "2027-01-22", "day": "Fri", "time": "14:00", "timeLabel": "2PM – 4.30PM", "sessionType": "Test · Phase 3 Part 2", "topic": "GIT – Small intestine, Large intestine, Anorectum, neonatal obstruction and Short gut syndrome, Nutrition in surgical patients, Post-operative complications and drains. Burns", "presenter": "", "seniorFac": "Unit - 4", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2022 Batch", "batch": "Phase 3 Part 2 · 2022 Batch"}, {"date": "2027-01-22", "day": "Fri", "time": "14:00", "timeLabel": "2PM – 4.30PM", "sessionType": "Seminars/Tutorials/SGD · Phase 3 Part 2", "topic": "SU17 — Seminar: Peripheral arterial disease & Gangrene Tutorial: Doppler arterial waveforms, Amputation specimen & levels. Amputation instruments MCQs:", "presenter": "", "seniorFac": "Dr Kapil Unit", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2023 Batch", "batch": "Phase 3 Part 2 · 2023 Batch"}, {"date": "2027-01-25", "day": "Monday", "time": "14:00", "timeLabel": "2.00PM- 4:30PM", "sessionType": "Seminar/Tutorials/SGD · Phase 3 Part 1", "topic": "SU12 — Nutrition and fluid therapy", "presenter": "", "seniorFac": "Unit -4", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 1 · 2024 Batch", "batch": "Phase 3 Part 1 · 2024 Batch"}, {"date": "2027-01-28", "day": "Thu", "time": "08:00", "timeLabel": "8AM – 9AM", "sessionType": "LGD · Phase 3 Part 2", "topic": "SU29.7 — Describe the principles of management of acute and chronic retention of urine", "presenter": "", "seniorFac": "Dr vijayaganapathy", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2022 Batch", "batch": "Phase 3 Part 2 · 2022 Batch"}, {"date": "2027-01-28", "day": "Thu", "time": "08:00", "timeLabel": "8AM – 9AM", "sessionType": "LGD · Phase 3 Part 2", "topic": "SU27.6 — Describe pathophysiology, clinical features, Investigations and principles of management of Varicose veins", "presenter": "", "seniorFac": "Dr Kapil", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2023 Batch", "batch": "Phase 3 Part 2 · 2023 Batch"}, {"date": "2027-01-29", "day": "Friday", "time": "08:00", "timeLabel": "8.00AM-9.00AM", "sessionType": "LGD · Phase 3 Part 1", "topic": "SU4.2 — Describe the principle of management burns and plan appropriate treatment", "presenter": "", "seniorFac": "Dr Viswanathan", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 1 · 2024 Batch", "batch": "Phase 3 Part 1 · 2024 Batch"}, {"date": "2027-01-29", "day": "Fri", "time": "14:00", "timeLabel": "2PM – 3PM", "sessionType": "LGD · Phase 3 Part 2", "topic": "SU29.5 — Describe the clinical features,investigations and principles of management of renal calculi", "presenter": "", "seniorFac": "Dr vijayaganapathy", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2022 Batch", "batch": "Phase 3 Part 2 · 2022 Batch"}, {"date": "2027-01-29", "day": "Fri", "time": "14:00", "timeLabel": "2PM – 4.30PM", "sessionType": "Seminars/Tutorials/SGD · Phase 3 Part 2", "topic": "SU27 — Tutorial: Varicose vein surgery instruments, Steps of Trendelenburg procedure, Compression therapy demonstration. MCQs:", "presenter": "", "seniorFac": "Dr Kapil Unit", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2023 Batch", "batch": "Phase 3 Part 2 · 2023 Batch"}, {"date": "2027-01-29", "day": "Fri", "time": "15:00", "timeLabel": "3PM – 4.30PM", "sessionType": "Seminars/Tutorials/SGD · Phase 3 Part 2", "topic": "SU29.5 — Seminar: Urolthiasis Tutorial: Renal stone specimens, PCNL instruments, Imaging correlation.  MCQs:,", "presenter": "", "seniorFac": "Dr vijayganapathy Unit", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2022 Batch", "batch": "Phase 3 Part 2 · 2022 Batch"}, {"date": "2027-02-01", "day": "Monday", "time": "14:00", "timeLabel": "2.00PM- 4:30PM", "sessionType": "Seminar/Tutorials/SGD · Phase 3 Part 1", "topic": "SU4 — Burns", "presenter": "", "seniorFac": "Unit -5", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 1 · 2024 Batch", "batch": "Phase 3 Part 1 · 2024 Batch"}, {"date": "2027-02-02", "day": "Tuesday", "time": "08:00", "timeLabel": "8AM to 9AM", "sessionType": "LGD · Phase 2", "topic": "SU14.1 — Describe Aseptic techniques, sterilization and disinfection", "presenter": "", "seniorFac": "Dr Keerthi", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Teaching Master Schedule · 2025 Batch", "batch": "2025 Batch"}, {"date": "2027-02-04", "day": "Thu", "time": "08:00", "timeLabel": "8AM – 9AM", "sessionType": "LGD · Phase 3 Part 2", "topic": "SU29.6 &29.8 — Describe the clinical features, investigations and principles of management of urological malignancy", "presenter": "", "seniorFac": "Dr vijayaganapathy", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2022 Batch", "batch": "Phase 3 Part 2 · 2022 Batch"}, {"date": "2027-02-04", "day": "Thu", "time": "08:00", "timeLabel": "8AM – 9AM", "sessionType": "LGD · Phase 3 Part 2", "topic": "SU27.7 — Describe pathophysiology, clinical features, investigations and principles of management of Lymph edema, lymphangitis and Lymphomas", "presenter": "", "seniorFac": "Dr Kapil", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2023 Batch", "batch": "Phase 3 Part 2 · 2023 Batch"}, {"date": "2027-02-05", "day": "Friday", "time": "08:00", "timeLabel": "8.00AM-9.00AM", "sessionType": "LGD · Phase 3 Part 1", "topic": "SU6.1 — Define and describe the aetiology and pathogenesis of surgical Infections", "presenter": "", "seniorFac": "Dr Ramchandar", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 1 · 2024 Batch", "batch": "Phase 3 Part 1 · 2024 Batch"}, {"date": "2027-02-05", "day": "Fri", "time": "14:00", "timeLabel": "2PM – 3PM", "sessionType": "LGD · Phase 3 Part 2", "topic": "SU29.9& 29.11 — Describe the clinical features, investigations and principles of management of disorders of prostate&urethral strictures", "presenter": "", "seniorFac": "Dr vijayaganapathy", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2022 Batch", "batch": "Phase 3 Part 2 · 2022 Batch"}, {"date": "2027-02-05", "day": "Fri", "time": "14:00", "timeLabel": "2PM – 4.30PM", "sessionType": "Seminars/Tutorials/SGD · Phase 3 Part 2", "topic": "SU1 — Seminar: Metabolic response to injury Tutorial: ABG interpretation, Physiological parameters & monitoring in surgical stress MCQs:", "presenter": "", "seniorFac": "Dr Ramchander Unit", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2023 Batch", "batch": "Phase 3 Part 2 · 2023 Batch"}, {"date": "2027-02-05", "day": "Fri", "time": "15:00", "timeLabel": "3PM – 4.30PM", "sessionType": "Seminars/Tutorials/SGD · Phase 3 Part 2", "topic": "SU29.6 — Seminar: Uromalignancy Tutorial: Nephrectomy specimen, Imaging staging, Surgical principles. MCQs:", "presenter": "", "seniorFac": "Dr vijayganapathy Unit", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2022 Batch", "batch": "Phase 3 Part 2 · 2022 Batch"}, {"date": "2027-02-08", "day": "Monday", "time": "14:00", "timeLabel": "2.00PM- 4:30PM", "sessionType": "Seminar/Tutorials/SGD · Phase 3 Part 1", "topic": "SU15 — Biomedical waste management", "presenter": "", "seniorFac": "Unit -1", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 1 · 2024 Batch", "batch": "Phase 3 Part 1 · 2024 Batch"}, {"date": "2027-02-09", "day": "Tuesday", "time": "08:00", "timeLabel": "8AM to 9AM", "sessionType": "LGD · Phase 2", "topic": "SU7.1 & 7.2 — Describe the Planning and conduct of Surgical audit. Describe the principles and steps of clinical research in General Surgery", "presenter": "", "seniorFac": "Dr Ram", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Teaching Master Schedule · 2025 Batch · Integration: CM", "batch": "2025 Batch"}, {"date": "2027-02-11", "day": "Thu", "time": "08:00", "timeLabel": "8AM – 9AM", "sessionType": "LGD · Phase 3 Part 2", "topic": "SU30.1 — Describe the clinical features, investigations and principles of management of phimosis, paraphimosis and carcinoma penis", "presenter": "", "seniorFac": "Dr Ganesan", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2022 Batch", "batch": "Phase 3 Part 2 · 2022 Batch"}, {"date": "2027-02-11", "day": "Thu", "time": "08:00", "timeLabel": "8AM – 9AM", "sessionType": "LGD · Phase 3 Part 2", "topic": "SU28.1 — Describe pathophysiology, clinical features, Investigations and principles of management of  Inguinal Hernias", "presenter": "", "seniorFac": "Dr Ray", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2023 Batch", "batch": "Phase 3 Part 2 · 2023 Batch"}, {"date": "2027-02-12", "day": "Friday", "time": "08:00", "timeLabel": "8.00AM-9.00AM", "sessionType": "SDL · Phase 3 Part 1", "topic": "SU6.2 — Enumerate Prophylactic and therapeutic antibiotics. Plan appropriate management", "presenter": "", "seniorFac": "Unit -6", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 1 · 2024 Batch", "batch": "Phase 3 Part 1 · 2024 Batch"}, {"date": "2027-02-12", "day": "Fri", "time": "14:00", "timeLabel": "2PM – 3PM", "sessionType": "LGD · Phase 3 Part 2", "topic": "SU30.2-5 — Describe the applied anatomy clinical features, investigations and principles of management of undescended testis &epidydimo-orchitis, varicocele & Hydrocele,", "presenter": "", "seniorFac": "Dr Ashley", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2022 Batch", "batch": "Phase 3 Part 2 · 2022 Batch"}, {"date": "2027-02-12", "day": "Fri", "time": "14:00", "timeLabel": "2PM – 4.30PM", "sessionType": "Theory IA - 3 · Phase 3 Part 2", "topic": "INTERNAL ASSESSMENT 3 – CTVS and Head & Neck, Metabolic response to injury", "presenter": "", "seniorFac": "Department of General Surgery", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2023 Batch", "batch": "Phase 3 Part 2 · 2023 Batch"}, {"date": "2027-02-12", "day": "Fri", "time": "15:00", "timeLabel": "3PM – 4.30PM", "sessionType": "Seminars/Tutorials/SGD · Phase 3 Part 2", "topic": "SU30 — Seminar: Testes Tutorial: Testicular tumor specimen, Orchidectomy steps, Doppler scrotum interpretation. MCQs:", "presenter": "", "seniorFac": "Dr Ashley Unit", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2022 Batch", "batch": "Phase 3 Part 2 · 2022 Batch"}, {"date": "2027-02-15", "day": "Monday", "time": "14:00", "timeLabel": "2.00PM- 4:30PM", "sessionType": "Seminar/Tutorials/SGD · Phase 3 Part 1", "topic": "SU13 — Transplantation", "presenter": "", "seniorFac": "Unit -3", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 1 · 2024 Batch", "batch": "Phase 3 Part 1 · 2024 Batch"}, {"date": "2027-02-16", "day": "Tuesday", "time": "08:00", "timeLabel": "8AM to 9AM", "sessionType": "LGD · Phase 2", "topic": "SU8.1 — Describe the principles of Ethics as it pertains to General Surgery", "presenter": "", "seniorFac": "Dr Govardhanan", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Teaching Master Schedule · 2025 Batch · Integration: FM", "batch": "2025 Batch"}, {"date": "2027-02-18", "day": "Thu", "time": "08:00", "timeLabel": "8AM – 9AM", "sessionType": "LGD · Phase 3 Part 2", "topic": "SU30.6 — Describe the applied anatomy clinical features, investigations and principles of management tumours of testis", "presenter": "", "seniorFac": "Dr Ashley", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2022 Batch", "batch": "Phase 3 Part 2 · 2022 Batch"}, {"date": "2027-02-18", "day": "Thu", "time": "08:00", "timeLabel": "8AM – 9AM", "sessionType": "LGD · Phase 3 Part 2", "topic": "SU28.1 — Describe pathophysiology, clinical features, Investigations and principles of management of  ventral Hernias", "presenter": "", "seniorFac": "Dr Ray", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2023 Batch", "batch": "Phase 3 Part 2 · 2023 Batch"}, {"date": "2027-02-19", "day": "Friday", "time": "08:00", "timeLabel": "8.00AM-9.00AM", "sessionType": "LGD · Phase 3 Part 1", "topic": "SU10.1 — Describe the principles of perioperative management of common surgical procedures", "presenter": "", "seniorFac": "Dr Basava", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 1 · 2024 Batch", "batch": "Phase 3 Part 1 · 2024 Batch"}, {"date": "2027-02-19", "day": "Fri", "time": "15:00", "timeLabel": "3PM – 4.30PM", "sessionType": "Seminars/Tutorials/SGD · Phase 3 Part 2", "topic": "SU 28.2 — Seminar: hernia Tutorial: Hernia meshes – types & uses, Open inguinal hernia repair steps, Identification of hernia instruments MCQs:", "presenter": "", "seniorFac": "Dr Ray Unit", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2023 Batch", "batch": "Phase 3 Part 2 · 2023 Batch"}, {"date": "2027-02-22", "day": "Monday", "time": "14:00", "timeLabel": "2.00PM- 4:30PM", "sessionType": "Seminar/Tutorials/SGD · Phase 3 Part 1", "topic": "SU18 — Seminar/Tutorial (topic not given in the schedule)", "presenter": "", "seniorFac": "Unit -4", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 1 · 2024 Batch", "batch": "Phase 3 Part 1 · 2024 Batch"}, {"date": "2027-02-25", "day": "Thu", "time": "08:00", "timeLabel": "8AM – 9AM", "sessionType": "LGD · Phase 3 Part 2", "topic": "SU28.3 — Describe causes, clinical features, complications and principles of management of peritonitis", "presenter": "", "seniorFac": "Dr Selva", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2023 Batch", "batch": "Phase 3 Part 2 · 2023 Batch"}, {"date": "2027-02-26", "day": "Friday", "time": "08:00", "timeLabel": "8.00AM-9.00AM", "sessionType": "LGD · Phase 3 Part 1", "topic": "SU11.1 — Describe principles of Preoperative assessment", "presenter": "", "seniorFac": "Dr Basava", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 1 · 2024 Batch · Integration: Anaesthesia", "batch": "Phase 3 Part 1 · 2024 Batch"}, {"date": "2027-02-26", "day": "Fri", "time": "14:00", "timeLabel": "2PM – 4.30PM", "sessionType": "SDL · Phase 3 Part 2", "topic": "SU28.2 — Describe pathophysiology, clinical features, Investigations and principles of management of Hernias.", "presenter": "", "seniorFac": "Dr Ray Unit", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2023 Batch", "batch": "Phase 3 Part 2 · 2023 Batch"}, {"date": "2027-03-01", "day": "Monday", "time": "14:00", "timeLabel": "2.00PM- 4:30PM", "sessionType": "Seminar/Tutorials/SGD · Phase 3 Part 1", "topic": "SU19 — Cleft lip and palate", "presenter": "", "seniorFac": "Unit -5", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 1 · 2024 Batch", "batch": "Phase 3 Part 1 · 2024 Batch"}, {"date": "2027-03-04", "day": "Thu", "time": "08:00", "timeLabel": "8AM – 9AM", "sessionType": "LGD · Phase 3 Part 2", "topic": "SU28.4 — Describe pathophysiology, clinical features, investigations and principles of management of Intra-abdominal abscess", "presenter": "", "seniorFac": "Dr Selva", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2023 Batch", "batch": "Phase 3 Part 2 · 2023 Batch"}, {"date": "2027-03-05", "day": "Friday", "time": "08:00", "timeLabel": "8.00AM-9.00AM", "sessionType": "SDL · Phase 3 Part 1", "topic": "SU11.2 — Enumerate the principles of general, regional, and local Anaesthesia.", "presenter": "", "seniorFac": "Unit -6", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 1 · 2024 Batch · Integration: Anaesthesia", "batch": "Phase 3 Part 1 · 2024 Batch"}, {"date": "2027-03-05", "day": "Fri", "time": "14:00", "timeLabel": "2PM – 4.30PM", "sessionType": "Seminars/Tutorials/SGD · Phase 3 Part 2", "topic": "SU28 — Seminar: Peritonitis&Intra-abdominal abscess Tutorial: Erect abdomen X-ray, Drain placement demonstration, Exploratory laparotomy steps MCQs:", "presenter": "", "seniorFac": "Dr SelvaUnit", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 2 · 2023 Batch", "batch": "Phase 3 Part 2 · 2023 Batch"}, {"date": "2027-03-08", "day": "Monday", "time": "14:00", "timeLabel": "2.00PM- 4:30PM", "sessionType": "Seminar/Tutorials/SGD · Phase 3 Part 1", "topic": "SU18 — Skin tumors", "presenter": "", "seniorFac": "Unit -1", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 1 · 2024 Batch", "batch": "Phase 3 Part 1 · 2024 Batch"}, {"date": "2027-03-12", "day": "Friday", "time": "08:00", "timeLabel": "8.00AM-9.00AM", "sessionType": "LGD · Phase 3 Part 1", "topic": "SU11.5 — Describe principles of providing post-operative pain relief. Describe management of chronic pain.", "presenter": "", "seniorFac": "Dr Indrajit", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 1 · 2024 Batch · Integration: Anaesthesia", "batch": "Phase 3 Part 1 · 2024 Batch"}, {"date": "2027-03-15", "day": "Monday", "time": "14:00", "timeLabel": "2.00PM- 4:30PM", "sessionType": "Seminar/Tutorials/SGD · Phase 3 Part 1", "topic": "SU16 — Minimally invasive General Surgery", "presenter": "", "seniorFac": "Unit -2", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 1 · 2024 Batch", "batch": "Phase 3 Part 1 · 2024 Batch"}, {"date": "2027-03-19", "day": "Friday", "time": "08:00", "timeLabel": "8.00AM-9.00AM", "sessionType": "LGD · Phase 3 Part 1", "topic": "SU18.1 — Describe the pathogenesis, clinical features cutaneous and subcutaneous infections.", "presenter": "", "seniorFac": "Dr Ramchandar", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 1 · 2024 Batch", "batch": "Phase 3 Part 1 · 2024 Batch"}, {"date": "2027-03-26", "day": "Friday", "time": "08:00", "timeLabel": "8.00AM-9.00AM", "sessionType": "LGD · Phase 3 Part 1", "topic": "SU9.2 — Biological nature of cancer and causes of cancer", "presenter": "", "seniorFac": "Dr Govardhanan", "juniorFac": "", "status": "Pending", "venue": "IGMCRI · Phase 3 Part 1 · 2024 Batch", "batch": "Phase 3 Part 1 · 2024 Batch"}];
     function collectAcademicCalendarEvents() {
         const events=[];
         const ugSignature = r => [r.date||'',String(r.time||'').trim(),String(r.topic||'').trim().toLowerCase()].join('|');
-        const phaseUG=[...(PHASE2_OCT_DEC_2026_SESSIONS||[]),...(PHASE3_JUL_DEC_2026_SESSIONS||[])];
+        const phaseUG=[...(PHASE2_OCT_DEC_2026_SESSIONS||[]),...(PHASE3_JUL_DEC_2026_SESSIONS||[]),...UG_DEC2026_SESSIONS];
+        const ugFrom=b=>UG_DEC2026_SESSIONS.filter(r=>r.batch===b).reduce((m,r)=>!m||r.date<m?r.date:m,'');
         const knownUG=new Set(phaseUG.map(ugSignature));
         const knownPG=new Set([...(OCT_NOV_2026_SESSIONS||[]),...(typeof AUG_SEP_2026_SESSIONS!=='undefined'?AUG_SEP_2026_SESSIONS:[])].map(ugSignature));
         const pgActivities=/\b(journal club|case presentation|clinico[- ]?(?:pathology|pathological|radiology)|grand rounds)\b/i;
@@ -3578,8 +3580,10 @@ async function removeSafcDocument(item){if(!confirm('Remove this uploaded docume
             return 'REVIEW';
         }
         const signatures=new Set();
+        const UGB={'2025':'2025 Batch','2024':'Phase 3 Part 1 · 2024 Batch','2023':'Phase 3 Part 2 · 2023 Batch','2022':'Phase 3 Part 2 · 2022 Batch'};
         function add(r,source,key,batch) {
             if(!r.date)return;
+            if(!batch&&!r.batch){const m=String(r.venue||'').match(/(20\d\d) Batch/);if(m&&UGB[m[1]]){const b=UGB[m[1]],c=ugFrom(b);if(c&&r.date>=c&&!String(key).startsWith('ugdec_'))return;batch=b;}}
             const audience=classify(r,source);
             const title=String(r.topic||r.sessionType||'Academic Session');
             const signature=[r.date,String(r.time||'').trim(),title.trim().toLowerCase(),audience].join('|');
@@ -3594,8 +3598,9 @@ async function removeSafcDocument(item){if(!confirm('Remove this uploaded docume
         }
         (DB.academicSessions||[]).forEach((r,i)=>add(r,'academic','academic_'+i));
         (DB.ugSchedule||[]).forEach((r,i)=>add(r,'ugPlanner','ug_'+(r.id||i)));
-        (PHASE2_OCT_DEC_2026_SESSIONS||[]).forEach((r,i)=>add(r,'embeddedUG','phase2_'+i,'2025 Batch'));
-        (PHASE3_JUL_DEC_2026_SESSIONS||[]).forEach((r,i)=>add(r,'embeddedUG','phase3_'+i,'Phase 3 Part 2 · 2022 Batch'));
+        (PHASE2_OCT_DEC_2026_SESSIONS||[]).forEach((r,i)=>{const c=ugFrom('2025 Batch');if(!c||r.date<c)add(r,'embeddedUG','phase2_'+i,'2025 Batch');});
+        (PHASE3_JUL_DEC_2026_SESSIONS||[]).forEach((r,i)=>{const c=ugFrom('Phase 3 Part 2 · 2022 Batch');if(!c||r.date<c)add(r,'embeddedUG','phase3_'+i,'Phase 3 Part 2 · 2022 Batch');});
+        UG_DEC2026_SESSIONS.forEach((r,i)=>add(r,'embeddedUG','ugdec_'+i,r.batch));
         return events.sort((a,b)=>(a.date+(a.time||'99:99')).localeCompare(b.date+(b.time||'99:99')));
     }
 
@@ -6268,227 +6273,6 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
   };
 })();
 </script>
-<style id="mobile-app-parity">/* ==== Mobile app: features matching the desktop website (live session, ticker, full calendar) ==== */
-@media (max-width:760px){
-  #mApp .ma-live{position:relative;overflow:hidden;background:#1F2E63;color:#fff;border-radius:16px;padding:15px 16px 16px}
-  #mApp .ma-live>div{position:relative}
-  #mApp .ma-ecg{position:absolute;left:0;right:0;bottom:6px;width:100%;height:70px;opacity:.25}
-  #mApp .ma-ecg path{fill:none;stroke:#94A3B8;stroke-width:2.5;stroke-dasharray:1400;animation:maecg 3.2s linear infinite}
-  #mApp .ma-live.on .ma-ecg{opacity:.38}
-  #mApp .ma-live.on .ma-ecg path{stroke:#FB7185}
-  #mApp .ma-lrow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:center}
-  #mApp .ma-ltag{display:inline-flex;align-items:center;gap:8px;font-family:var(--tb-mono);font-weight:700;letter-spacing:.12em;font-size:11.5px;color:#FDA4AF}
-  #mApp .ma-ltag.idle{color:#C9D1EE}
-  #mApp .ma-dot{width:10px;height:10px;border-radius:50%;background:#FB7185;display:inline-block;animation:mapulse 1.6s infinite}
-  #mApp .ma-dot.idle{background:#94A3B8;animation:none}
-  #mApp .ma-lmono{font-family:var(--tb-mono);font-size:11.5px;color:#C9D1EE;font-variant-numeric:tabular-nums}
-  #mApp .ma-lmeta{margin-top:10px;display:flex;flex-wrap:wrap;gap:7px;align-items:center;color:#C9D1EE;font-size:12.5px;font-family:var(--tb-mono)}
-  #mApp .ma-lh{margin:6px 0 3px;font-family:var(--tb-display);font-size:19px;font-weight:700;line-height:1.25;color:#fff;overflow-wrap:anywhere}
-  #mApp .ma-lsub{color:#C9D1EE;font-size:13px;overflow-wrap:anywhere}
-  #mApp .ma-lstart{margin-top:6px;display:inline-block;background:#ffffff1f;color:#fff;font-family:var(--tb-mono);font-size:12px;font-weight:600;border-radius:7px;padding:3px 8px}
-  #mApp .ma-lbar{margin-top:12px;height:10px;border-radius:999px;background:#2A3B78;overflow:hidden}
-  #mApp .ma-lbar i{display:block;height:100%;border-radius:999px;background-color:#FB923C;background-image:linear-gradient(45deg,rgba(255,255,255,.22) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.22) 50%,rgba(255,255,255,.22) 75%,transparent 75%);background-size:30px 30px;animation:mastripes 1s linear infinite;transition:width .8s}
-  #mApp .ma-lfoot{display:flex;justify-content:space-between;margin-top:5px;font-family:var(--tb-mono);font-size:11.5px;color:#AEB8DA}
-  #mApp .ma-lnext{margin-top:8px;font-size:12px;color:#C9D1EE;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  #mApp .ma-tick{margin-top:8px;background:var(--tb-card);border:1px solid var(--tb-line);border-radius:11px;overflow:hidden;white-space:nowrap}
-  #mApp .ma-track{display:inline-flex;gap:36px;padding:9px 0 9px 14px;font-size:13px;animation:maticker 45s linear infinite}
-  #mApp .ma-track.still{animation:none}
-  #mApp .ma-track b{font-family:var(--tb-mono);font-weight:600}
-  #mApp .ma-track b.ug{color:var(--tb-ug)} #mApp .ma-track b.pg{color:var(--tb-pg)} #mApp .ma-track b.hd{color:var(--tb-alert)}
-  #mApp .ma-leave span small.ma-nh{display:block;font-size:11.5px;color:var(--tb-ink-3);margin-top:2px}
-  #mApp .ma-calnav{display:grid;grid-template-columns:44px minmax(0,1fr) auto 44px;gap:6px;align-items:center;margin:0 0 10px}
-  #mApp .ma-calnav b{font-family:var(--tb-display);font-size:16px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  #mApp .ma-calnav button{border:1px solid var(--tb-line);background:var(--tb-card);border-radius:10px;min-height:42px;font-weight:600;font-size:13px;padding:0 12px}
-  #mApp .ma-mg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;background:var(--tb-card);border:1px solid var(--tb-line);border-radius:14px;padding:7px}
-  #mApp .ma-mg .dn{text-align:center;font-family:var(--tb-mono);font-size:10.5px;color:var(--tb-ink-3);padding:3px 0}
-  #mApp .ma-mg .mc{position:relative;border:0;border-radius:9px;background:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;padding:5px 0 4px;min-height:52px;font-family:var(--tb-mono);color:var(--tb-ink)}
-  #mApp .ma-mg .mc b{font-size:13.5px;font-weight:600;line-height:1.2}
-  #mApp .ma-mg .mc i.u{font-style:normal;font-size:9.5px;color:var(--tb-ink-3);line-height:1.2;min-height:11px}
-  #mApp .ma-mg .mc em{display:flex;gap:2px;height:6px;margin-top:1px}
-  #mApp .ma-mg .mc em i,#mApp .ma-cal-lg i.ug,#mApp .ma-cal-lg i.pg{width:6px;height:6px;border-radius:50%;display:inline-block}
-  #mApp i.ug{background:var(--tb-ug)} #mApp i.pg{background:var(--tb-pg)} #mApp .ma-mg i.l{background:#C9603A}
-  #mApp .ma-mg .mc.sun b{color:var(--tb-alert)}
-  #mApp .ma-mg .mc.ph{background:#FDECEC} #mApp .ma-mg .mc.ph b{color:#A01818}
-  #mApp .ma-mg .mc.rh{background:#F1ECFB} #mApp .ma-mg .mc.rh b{color:#5B3FA8}
-  #mApp .ma-mg .mc.vac{background:rgba(14,124,134,.13)}
-  #mApp .ma-mg .mc.cw{box-shadow:inset 0 0 0 2px rgba(14,124,134,.5)}
-  #mApp .ma-mg .mc.td{box-shadow:inset 0 0 0 2px var(--tb-scrub)}
-  #mApp .ma-mg .mc.sel{background:var(--tb-ink)!important;box-shadow:none} #mApp .ma-mg .mc.sel b,#mApp .ma-mg .mc.sel i.u{color:#fff!important}
-  #mApp .ma-cal-lg em.uu{font-style:normal;font-family:var(--tb-mono);font-size:9.5px;color:var(--tb-ink-3);border:1px solid var(--tb-line);border-radius:4px;padding:0 3px}
-  #mApp .ma-wk{display:grid;gap:6px}
-  #mApp .ma-wk .wr{display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px;align-items:start;text-align:left;width:100%;background:var(--tb-card);border:1px solid var(--tb-line);border-radius:12px;padding:9px 11px;min-height:56px;color:var(--tb-ink)}
-  #mApp .ma-wk .wd{display:flex;flex-direction:column;align-items:center;font-family:var(--tb-mono);line-height:1.15}
-  #mApp .ma-wk .wd small{font-size:10.5px;color:var(--tb-ink-3);text-transform:uppercase;letter-spacing:.06em}
-  #mApp .ma-wk .wd b{font-size:19px}
-  #mApp .ma-wk .wd i{font-style:normal;font-size:10.5px;background:var(--tb-scrub-tint);color:var(--tb-scrub-deep);border-radius:5px;padding:0 5px;margin-top:3px}
-  #mApp .ma-wk .wb{display:flex;flex-direction:column;gap:4px;min-width:0}
-  #mApp .ma-wk .wb span{font-size:12.5px;border-radius:6px;padding:3px 7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  #mApp .ma-wk .ev.ug{background:var(--tb-ug-tint);color:#0B4F4A} #mApp .ma-wk .ev.pg{background:var(--tb-pg-tint);color:#3F2675}
-  #mApp .ma-wk .hl{background:#FDECEC;color:#A01818;font-weight:600} #mApp .ma-wk .vl{background:rgba(14,124,134,.13);color:var(--tb-scrub-deep)}
-  #mApp .ma-wk .lv{background:#FBEDE6;color:#8A3A18} #mApp .ma-wk .more,#mApp .ma-wk .none{color:var(--tb-ink-3);padding-left:0!important}
-  #mApp .ma-wk .wr.td{border-color:var(--tb-scrub);box-shadow:inset 3px 0 0 var(--tb-scrub)}
-  #mApp .ma-wk .wr.sel{border-color:var(--tb-ink);box-shadow:inset 0 0 0 1px var(--tb-ink)}
-  #mApp .ma-wk .wr.ph,#mApp .ma-wk .wr.rh{background:#FFF8F8}
-  #mApp .ma-dd{margin-top:14px;background:var(--tb-card);border:1px solid var(--tb-line);border-radius:14px;padding:13px 14px;scroll-margin-bottom:90px}
-  #mApp .ma-dd .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
-  #mApp .ma-dd .hd b{font-family:var(--tb-display);font-size:16px}
-  #mApp .ma-dd .un{font-family:var(--tb-mono);font-weight:700;font-size:13px;background:var(--tb-ink);color:#fff;border-radius:8px;padding:3px 9px}
-  #mApp .ma-dd .hol{border-radius:9px;padding:7px 10px;margin-bottom:6px;font-size:13px;font-weight:600}
-  #mApp .ma-dd .hol small{display:block;font-weight:400;font-size:12px;margin-top:2px}
-  #mApp .ma-dd .hol.ph{background:#FDECEC;color:#A01818} #mApp .ma-dd .hol.rh{background:#F1ECFB;color:#5B3FA8} #mApp .ma-dd .hol.vac{background:rgba(14,124,134,.1);color:var(--tb-scrub-deep)}
-  #mApp .ma-dd .fac{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;margin:6px 0 4px;font-size:13px}
-  #mApp .ma-dd .fac dt{color:var(--tb-ink-3);font-family:var(--tb-mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;padding-top:2px}
-  #mApp .ma-dd .fac dd{margin:0;font-weight:600;overflow-wrap:anywhere}
-  #mApp .ma-dd .note{font-size:12px;color:var(--tb-ink-3);margin:6px 0}
-  #mApp .ma-dd .ps{font-family:var(--tb-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--tb-ink-3);margin:12px 0 6px}
-  #mApp .ma-dd .lvl div{display:flex;gap:8px;align-items:center;font-size:13px;padding:5px 0;border-bottom:1px solid var(--tb-line)}
-  #mApp .ma-dd .lvl div:last-child{border-bottom:0}
-  #mApp .ma-dd .lvl i{color:#C9603A;width:16px}
-  #mApp .ma-dd .acts{display:grid;grid-template-columns:1fr;gap:0}
-  #mApp .ma-dd .acts .ma-btn{margin-top:8px;min-height:44px}
-}
-@keyframes maecg{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}
-@keyframes mapulse{0%{box-shadow:0 0 0 0 rgba(251,113,133,.75)}70%{box-shadow:0 0 0 10px rgba(251,113,133,0)}100%{box-shadow:0 0 0 0 rgba(251,113,133,0)}}
-@keyframes mastripes{from{background-position:0 0}to{background-position:30px 0}}
-@keyframes maticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){#mApp .ma-ecg path,#mApp .ma-dot,#mApp .ma-lbar i,#mApp .ma-track{animation:none!important}#mApp .ma-tick{overflow-x:auto}}
-</style>
-<style id="mobile-app-colours">/* ==== Mobile app colour theme: friendly colour-coding (phones only) ==== */
-@media (max-width:760px){
-  #mApp{--ink:#1E2A4A;--ink2:#4B5A78;--ink3:#6E7C96;
-    --teal:#0F8B8D;--teal-t:#DFF5F3;--teal-d:#0A6466;
-    --blue:#2563EB;--blue-t:#E5EDFF;--blue-d:#1E40AF;
-    --purple:#7C3AED;--purple-t:#F0E9FE;--purple-d:#5B21B6;
-    --amber:#D97706;--amber-t:#FEF1DC;--amber-d:#92400E;
-    --rose:#E11D48;--rose-t:#FDE7EC;--rose-d:#9F1239;
-    --green:#16A34A;--green-t:#E3F6EA;--green-d:#166534;
-    --indigo:#4F46E5;--indigo-t:#EAE8FD;--indigo-d:#3730A3;
-    color:var(--ink);background:linear-gradient(180deg,#F4F7FF 0,#F7F5FF 40%,#F3FAF8 100%)}
-  #mApp .c-teal{--c:var(--teal);--ct:var(--teal-t);--cd:var(--teal-d)}
-  #mApp .c-blue{--c:var(--blue);--ct:var(--blue-t);--cd:var(--blue-d)}
-  #mApp .c-purple{--c:var(--purple);--ct:var(--purple-t);--cd:var(--purple-d)}
-  #mApp .c-amber{--c:var(--amber);--ct:var(--amber-t);--cd:var(--amber-d)}
-  #mApp .c-rose{--c:var(--rose);--ct:var(--rose-t);--cd:var(--rose-d)}
-  #mApp .c-green{--c:var(--green);--ct:var(--green-t);--cd:var(--green-d)}
-  #mApp .c-indigo{--c:var(--indigo);--ct:var(--indigo-t);--cd:var(--indigo-d)}
-
-  /* header */
-  #mApp header.ma-head{background:linear-gradient(135deg,#1E3A8A 0%,#3730A3 45%,#0F766E 100%)!important;box-shadow:0 8px 24px rgba(55,48,163,.25)}
-  #mApp .ma-brand h1 span{color:#FDE68A}
-  #mApp .ma-sub{color:#C7D2FE}
-  #mApp .ma-clock{border-top-color:rgba(255,255,255,.18)}
-  #mApp .ma-time small{color:#C7D2FE}
-
-  /* text */
-  #mApp .ma-page-title{color:var(--indigo-d)}
-  #mApp .ma-label h2{display:flex;align-items:center;gap:8px;color:var(--cd,var(--ink))}
-  #mApp .ma-sec[class*="c-"] .ma-label h2::before{content:"";width:5px;height:17px;border-radius:3px;background:var(--c)}
-  #mApp .ma-label span{color:var(--ink3)}
-  #mApp .ma-label .ma-today-badge{background:linear-gradient(90deg,#E11D48,#F97316);color:#fff}
-  #mApp .ma-empty{color:var(--ink2);border-color:#C9D3EA;background:#FBFCFF}
-  #mApp .ma-row strong{color:var(--ink)}
-  #mApp .ma-row small,#mApp .ma-tile .sb{color:var(--ink3)}
-
-  /* register tiles: one colour each */
-  #mApp .ma-tile{border-color:transparent;background:#fff;box-shadow:0 2px 10px rgba(30,42,74,.07);border-top:4px solid var(--c,var(--teal))}
-  #mApp .ma-tile .ic{background:var(--ct,var(--teal-t));color:var(--c,var(--teal))}
-  #mApp .ma-tile .cnt{color:var(--cd,var(--ink))}
-  #mApp .ma-tile .cnt.zero{color:#A3AEC4}
-  #mApp .ma-tile .nm{color:var(--cd,var(--ink))}
-  #mApp .ma-tile:active{background:var(--ct)}
-
-  /* cards & lists */
-  #mApp .ma-list,#mApp .ma-att,#mApp .ma-acc,#mApp .ma-dd,#mApp .ma-mg,#mApp .ma-cal{border-color:#E2E7F3;box-shadow:0 2px 10px rgba(30,42,74,.05)}
-  #mApp .ma-list .ma-row:nth-child(6n+1) .ic{background:var(--teal-t);color:var(--teal)}
-  #mApp .ma-list .ma-row:nth-child(6n+2) .ic{background:var(--blue-t);color:var(--blue)}
-  #mApp .ma-list .ma-row:nth-child(6n+3) .ic{background:var(--purple-t);color:var(--purple)}
-  #mApp .ma-list .ma-row:nth-child(6n+4) .ic{background:var(--amber-t);color:var(--amber-d)}
-  #mApp .ma-list .ma-row:nth-child(6n+5) .ic{background:var(--rose-t);color:var(--rose)}
-  #mApp .ma-list .ma-row:nth-child(6n+6) .ic{background:var(--green-t);color:var(--green)}
-  #mApp .ma-acc[class*="c-"] .ma-row .ic{background:var(--ct);color:var(--c)}
-  #mApp .ma-acc[class*="c-"] summary .ic{background:var(--c);color:#fff}
-  #mApp .ma-acc[class*="c-"] summary{color:var(--cd)}
-  #mApp .ma-acc[class*="c-"][open]{border-color:var(--c);box-shadow:0 4px 16px rgba(30,42,74,.08)}
-  #mApp .ma-acc[class*="c-"][open] summary{background:var(--ct)}
-  #mApp .ma-row:active{background:#F1F4FD}
-
-  /* downloads banner */
-  #mApp .ma-dl{background:linear-gradient(120deg,#4F46E5,#7C3AED 60%,#DB2777);box-shadow:0 6px 18px rgba(124,58,237,.28)}
-  #mApp .ma-dl .ic{background:rgba(255,255,255,.2);color:#FDE68A}
-
-  /* duty + leave */
-  #mApp .ma-duty{border-left-color:var(--c,var(--teal));background:linear-gradient(90deg,var(--ct,#fff),#fff 55%)}
-  #mApp .ma-duty .u{background:var(--c,var(--ink))}
-  #mApp .ma-duty b{color:var(--cd,var(--ink3))}
-  #mApp .ma-duty small{color:var(--ink2)}
-  #mApp .ma-leave{background:#FFF8EC;border-color:#F8DDB0}
-  #mApp .ma-leave i:first-child{color:var(--amber)}
-  #mApp .ma-leave span small.ma-nh{color:var(--amber-d)}
-
-  /* attendance */
-  #mApp .ma-chip.on{background:var(--green);border-color:var(--green)}
-  #mApp .ma-att{background:linear-gradient(180deg,#F3FBF6,#fff 45%)}
-
-  /* sessions: UG teal, PG purple */
-  #mApp .ma-tag{background:var(--teal-t);color:var(--teal-d)}
-  #mApp .ma-tag.pg{background:var(--purple-t);color:var(--purple-d)}
-  #mApp .ma-tag.review{background:var(--amber-t);color:var(--amber-d)}
-  #mApp .ma-sess{border-left:4px solid var(--teal)}
-  #mApp .ma-ev{border-left-color:var(--teal);background:linear-gradient(90deg,#F2FBFA,#fff 40%)}
-  #mApp .ma-ev.pg{border-left-color:var(--purple);background:linear-gradient(90deg,#F7F2FF,#fff 40%)}
-  #mApp .ma-ev.review{border-left-color:var(--amber);background:linear-gradient(90deg,#FFF8EC,#fff 40%)}
-  #mApp .ma-day{color:var(--indigo-d)}
-  #mApp .ma-day.today{color:var(--rose)}
-  #mApp .ma-seg{border-color:#DCE3F3}
-  #mApp .ma-seg button.on{background:linear-gradient(90deg,var(--indigo),var(--purple));color:#fff}
-  #mApp .ma-btn{color:var(--indigo-d);border-color:#D6DCF5;background:#F7F8FF}
-  #mApp .ma-btn i{color:var(--indigo)}
-
-  /* live card */
-  #mApp .ma-live{background:linear-gradient(135deg,#312E81 0%,#4338CA 50%,#6D28D9 100%);box-shadow:0 8px 22px rgba(67,56,202,.3)}
-  #mApp .ma-live.on{background:linear-gradient(135deg,#7F1D1D 0%,#BE123C 55%,#EA580C 100%)}
-  #mApp .ma-lbar{background:rgba(255,255,255,.18)}
-  #mApp .ma-lbar i{background-color:#FDE68A}
-  #mApp .ma-tick{border-color:#E2E7F3;background:#fff}
-  #mApp .ma-track b.ug{color:var(--teal-d)} #mApp .ma-track b.pg{color:var(--purple-d)} #mApp .ma-track b.hd{color:var(--rose-d)}
-
-  /* duty units S1–S6 */
-  #mApp .uS1{--c:var(--teal);--ct:var(--teal-t);--cd:var(--teal-d)}
-  #mApp .uS2{--c:var(--blue);--ct:var(--blue-t);--cd:var(--blue-d)}
-  #mApp .uS3{--c:var(--purple);--ct:var(--purple-t);--cd:var(--purple-d)}
-  #mApp .uS4{--c:var(--amber);--ct:var(--amber-t);--cd:var(--amber-d)}
-  #mApp .uS5{--c:var(--rose);--ct:var(--rose-t);--cd:var(--rose-d)}
-  #mApp .uS6{--c:var(--green);--ct:var(--green-t);--cd:var(--green-d)}
-  #mApp .ma-mg .mc i.u[class*="uS"]{color:var(--cd);font-weight:700}
-  #mApp .ma-wk .wd i[class*="uS"]{background:var(--ct);color:var(--cd);font-weight:700}
-  #mApp .ma-dd .un[class*="uS"]{background:var(--c);color:#fff}
-  #mApp .ma-dd .fac dd{color:var(--ink)}
-  #mApp .ma-calnav b{color:var(--indigo-d)}
-  #mApp .ma-calnav button{color:var(--indigo-d);border-color:#D6DCF5}
-  #mApp .ma-calnav button.td{background:var(--indigo);color:#fff;border-color:var(--indigo)}
-  #mApp .ma-mg .mc.sel{background:linear-gradient(135deg,var(--indigo),var(--purple))!important}
-  #mApp .ma-mg .mc.td{box-shadow:inset 0 0 0 2px var(--rose)}
-  #mApp .ma-cal button.td{box-shadow:inset 0 0 0 2px var(--rose)}
-  #mApp .ma-mg .mc.sun b,#mApp .ma-cal .dn:first-child{color:var(--rose)}
-
-  /* personnel */
-  #mApp .ma-cadre{background:linear-gradient(135deg,#1E3A8A,#4338CA 60%,#6D28D9)}
-  #mApp .ma-cadre .cr{border-bottom-color:rgba(255,255,255,.14)}
-  #mApp .ma-cadre .cr.tot b{color:#FDE68A}
-
-  /* bottom bar: each tab its own colour */
-  #mApp .ma-nav{box-shadow:0 -4px 18px rgba(30,42,74,.08);border-top-color:#E2E7F3}
-  #mApp .ma-nav button{color:var(--ink3)}
-  #mApp .ma-nav button[data-nav="home"]{--c:var(--teal);--ct:var(--teal-t)}
-  #mApp .ma-nav button[data-nav="schedule"]{--c:var(--rose);--ct:var(--rose-t)}
-  #mApp .ma-nav button[data-nav="registers"]{--c:var(--amber-d);--ct:var(--amber-t)}
-  #mApp .ma-nav button[data-nav="calendar"]{--c:var(--blue);--ct:var(--blue-t)}
-  #mApp .ma-nav button[data-nav="modules"]{--c:var(--purple);--ct:var(--purple-t)}
-  #mApp .ma-nav button i{color:var(--c)!important;opacity:.55}
-  #mApp .ma-nav button.on{background:var(--ct);color:var(--c)}
-  #mApp .ma-nav button.on i{opacity:1}
-}
-</style>
 <script>/* ==== IGMCRI mobile app shell: Home · Modules · Schedule · Personnel ==== */
 (function(){
   'use strict';
@@ -6503,14 +6287,14 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
   var tagTxt=function(a){return a==='REVIEW'?'CHECK':(a||'');};
 
   var REGISTERS=[
-    {id:'regdash',name:'Dressing',icon:'fa-notes-medical',stat:'dressing',c:'teal'},
-    {id:'regdash',name:'Library',icon:'fa-book',stat:'library',c:'amber'},
-    {id:'regdash',name:'Endoscopy',icon:'fa-microscope',stat:'endoscopy',c:'purple'},
-    {id:'regdash',name:'USG',icon:'fa-heartbeat',stat:'usg',c:'blue'},
-    {id:'dutyRoster',name:'Duty roster',icon:'fa-clipboard-list',c:'rose'}
+    {id:'regdash',name:'Dressing',icon:'fa-notes-medical',stat:'dressing'},
+    {id:'regdash',name:'Library',icon:'fa-book',stat:'library'},
+    {id:'regdash',name:'Endoscopy',icon:'fa-microscope',stat:'endoscopy'},
+    {id:'regdash',name:'USG',icon:'fa-heartbeat',stat:'usg'},
+    {id:'dutyRoster',name:'Duty roster',icon:'fa-clipboard-list'}
   ];
   var BATCH_SIZE={'2022':186,'2023':180,'2024':178};
-  var state={view:'home',batch:'2022',range:'week',people:'faculty',cal:{y:null,m:null,view:'month',anchor:null,sel:null}};
+  var state={view:'home',batch:'2022',range:'week',people:'faculty'};
   try{var sb=localStorage.getItem('ma-batch');if(sb&&BATCH_SIZE[sb])state.batch=sb;}catch(e){}
 
   function shell(){
@@ -6520,14 +6304,12 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
       '<div class="ma-clock"><div class="ma-date" id="maDate"></div><div class="ma-time" id="maTime"></div></div></header>'+
       '<main class="ma-wrap">'+
         '<section data-view="home" class="on">'+
-          '<div class="ma-sec">'+liveCard()+'<div class="ma-tick" aria-label="Upcoming sessions"><div class="ma-track" id="maTicker"></div></div></div>'+
-          '<div class="ma-sec c-rose"><div class="ma-label"><span class="ma-today-badge">TODAY</span><span id="maTodayCount"></span></div><div id="maToday"></div></div>'+
-          '<div class="ma-sec c-blue"><div class="ma-label"><h2>Calendar</h2><span id="maCalLbl"></span></div><div id="maCal"></div><button type="button" class="ma-btn" data-nav="calendar"><i class="fas fa-calendar-alt"></i>Open full calendar · duty, sessions &amp; leave</button></div>'+'<div class="ma-sec c-teal"><div class="ma-label"><h2>Registers</h2><span>Entries today</span></div><div class="ma-tiles" id="maTiles"></div></div>'+'<div class="ma-sec"><button type="button" class="ma-dl" data-admin="downloads" data-arg="{}"><span class="ic"><i class="fas fa-download"></i></span><span><b>Downloads</b><small>Annual report · University inspection · NMC · Holidays</small></span><i class="fas fa-chevron-right"></i></button></div>'+
-          '<div class="ma-sec c-green"><div class="ma-label"><h2>UG attendance</h2><span id="maAttSession">Today</span></div><div class="ma-att" id="maAtt"></div></div>'+
+          '<div class="ma-sec"><div class="ma-label"><span class="ma-today-badge">TODAY</span><span id="maTodayCount"></span></div><div id="maToday"></div></div>'+
+          '<div class="ma-sec"><div class="ma-label"><h2>Calendar</h2><span id="maCalLbl"></span></div><div id="maCal"></div></div>'+'<div class="ma-sec"><div class="ma-label"><h2>Registers</h2><span>Entries today</span></div><div class="ma-tiles" id="maTiles"></div></div>'+'<div class="ma-sec"><button type="button" class="ma-dl" data-admin="downloads" data-arg="{}"><span class="ic"><i class="fas fa-download"></i></span><span><b>Downloads</b><small>Annual report · University inspection · NMC · Holidays</small></span><i class="fas fa-chevron-right"></i></button></div>'+
+          '<div class="ma-sec"><div class="ma-label"><h2>UG attendance</h2><span id="maAttSession">Today</span></div><div class="ma-att" id="maAtt"></div></div>'+
         '</section>'+
         '<section data-view="modules"><h2 class="ma-page-title">Modules</h2><div id="maModules"></div></section>'+
-        '<section data-view="registers"><h2 class="ma-page-title">Registers</h2><div class="ma-label"><h2>Live counts</h2><span>Entries today</span></div><div class="ma-tiles" id="maRegTiles"></div><div class="ma-label" style="margin-top:18px"><h2>Dashboards</h2><span>Entries &amp; downloads</span></div><div class="ma-list" id="maForms"></div></section>'+'<section data-view="schedule"><h2 class="ma-page-title">Live sessions</h2><div style="margin-bottom:14px">'+liveCard()+'</div><div class="ma-seg" id="maRange"></div><div id="maAgenda"></div><button class="ma-btn" type="button" data-open="academicSchedule"><i class="fas fa-calendar-alt"></i>Open full academic schedule</button></section>'+
-        '<section data-view="calendar"><h2 class="ma-page-title">Calendar</h2><div id="maCalFull"></div></section>'+
+        '<section data-view="registers"><h2 class="ma-page-title">Registers</h2><div class="ma-label"><h2>Live counts</h2><span>Entries today</span></div><div class="ma-tiles" id="maRegTiles"></div><div class="ma-label" style="margin-top:18px"><h2>Dashboards</h2><span>Entries &amp; downloads</span></div><div class="ma-list" id="maForms"></div></section>'+'<section data-view="schedule"><h2 class="ma-page-title">Live sessions</h2><div class="ma-seg" id="maRange"></div><div id="maAgenda"></div><button class="ma-btn" type="button" data-open="academicSchedule"><i class="fas fa-calendar-alt"></i>Open full academic schedule</button></section>'+
         '<section data-view="people"><h2 class="ma-page-title">Personnel</h2><div id="maPeople"></div></section>'+
       '</main>'+
       '<nav class="ma-nav" aria-label="App navigation">'+
@@ -6540,11 +6322,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 
   function onClick(e){
     var b=e.target.closest('button');if(!b)return;
-    if(b.dataset.nav){go(b.dataset.nav);return;}
-    if(b.dataset.cal){calSelect(b.dataset.cal);go('calendar');return;}
-    if(b.dataset.cday){state.cal.sel=b.dataset.cday;renderCalFull();var dd=document.getElementById('maDayDetail');if(dd&&dd.scrollIntoView)dd.scrollIntoView({behavior:'smooth',block:'nearest'});return;}
-    if(b.dataset.calnav){calNav(b.dataset.calnav);renderCalFull();return;}
-    if(b.dataset.calview){state.cal.view=b.dataset.calview;if(state.cal.view==='week')state.cal.anchor=new Date((state.cal.sel||iso(new Date()))+'T12:00:00');renderCalFull();return;}
+    if(b.dataset.nav){if(b.dataset.nav==='calendar'){if(window.MAdmin)MAdmin.open('calendar',{});return;}go(b.dataset.nav);return;}
+    if(b.dataset.cal&&window.MAdmin){MAdmin.open('calendar',{m:b.dataset.cal.slice(0,7),d:b.dataset.cal});return;}
     if(b.dataset.admin&&window.MAdmin){var ar={};try{ar=JSON.parse(b.dataset.arg||'{}');}catch(x){}MAdmin.open(b.dataset.admin,ar);return;}
     if(b.dataset.open==='dutyRoster'&&window.MAdmin){MAdmin.open('roster',{});return;}
     if(b.dataset.open==='regdash'&&window.MAdmin){MAdmin.open('regdash',{});return;}
@@ -6572,10 +6351,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
     document.getElementById('maTodayCount').textContent=ev.length?ev.length+' session'+(ev.length>1?'s':''):'';
     var box=document.getElementById('maToday');
     var lv=window.MAdmin?MAdmin.leaveToday():[];
-    var du=window.MAdmin?(MAdmin.dutyFor?MAdmin.dutyFor(t):MAdmin.dutyOn?MAdmin.dutyOn(t):null):null;
-    var NH=(window.IGMCRI_HOLIDAYS||[]).filter(function(x){return x.date>=t;})[0];
-    var duty='<button type="button" class="ma-duty'+(du&&du.unit?' u'+esc(du.unit):'')+'" data-admin="roster" data-arg="{}"><span class="u">'+(du?esc(du.unit):'<i class="fas fa-clipboard-list"></i>')+'</span><span>'+(du?'<b>On duty today'+(du.planned?' · from unit rota':'')+'</b>'+esc([du.jr,du.duty].filter(Boolean).join(' · '))+'<small>On call: '+esc(du.senior||'—')+'</small>':'<b>Duty roster</b><small>Tap to see this month’s roster</small>')+'</span><i class="fas fa-chevron-right"></i></button>';
-    var leave='<button type="button" class="ma-leave" data-admin="calendar" data-arg="{}"><i class="fas fa-plane-departure"></i><span>'+(lv.length?'On leave today: '+lv.map(function(x){return esc(x.name);}).join(', '):'No one on leave today')+(NH?'<small class="ma-nh">Next holiday: '+esc(NH.name)+(NH.type==='RH'?' (RH)':'')+', '+esc(new Date(NH.date+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'}))+'</small>':'')+'</span><i class="fas fa-chevron-right"></i></button>';
+    var du=window.MAdmin&&MAdmin.dutyOn?MAdmin.dutyOn(t):null;
+    var duty='<button type="button" class="ma-duty" data-admin="roster" data-arg="{}"><span class="u">'+(du?esc(du.unit):'<i class="fas fa-clipboard-list"></i>')+'</span><span>'+(du?'<b>On duty today</b>'+esc([du.jr,du.duty].filter(Boolean).join(' · '))+'<small>On call: '+esc(du.senior||'—')+'</small>':'<b>Duty roster</b><small>Tap to see this month’s roster</small>')+'</span><i class="fas fa-chevron-right"></i></button>';
+    var leave='<button type="button" class="ma-leave" data-admin="calendar" data-arg="{}"><i class="fas fa-plane-departure"></i><span>'+(lv.length?'On leave today: '+lv.map(function(x){return esc(x.name);}).join(', '):'No one on leave today')+'</span><i class="fas fa-chevron-right"></i></button>';
     if(!ev.length){box.innerHTML=duty+'<div class="ma-empty">No academic sessions scheduled today.</div>'+leave;return;}
     box.innerHTML=duty+leave+'<div class="ma-today">'+ev.map(function(x){
       var done=x.time&&x.time<now;
@@ -6587,7 +6365,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
     var tilesHtml=REGISTERS.map(function(r){
       var lc=window.IGMCRI_COUNTS&&r.stat&&window.IGMCRI_COUNTS[r.stat],st=window.IGMCRI_STATS&&r.stat&&window.IGMCRI_STATS[r.stat];
       var c=lc?lc.today:st?st.today:(r.stat?'–':null);
-      return '<button type="button" class="ma-tile c-'+(r.c||'teal')+'" data-open="'+r.id+'"><div class="top"><span class="ic"><i class="fas '+r.icon+'"></i></span>'+
+      return '<button type="button" class="ma-tile" data-open="'+r.id+'"><div class="top"><span class="ic"><i class="fas '+r.icon+'"></i></span>'+
         (c===null?'':'<span class="cnt'+(c?'':' zero')+'">'+c+'</span>')+'</div><div><div class="nm">'+esc(r.name)+'</div><div class="sb">'+(c===null?'Open':c==='–'?'Loading…':(c===1?'1 entry today':c+' entries today'))+'</div></div></button>';
     }).join('');
     ['maTiles','maRegTiles'].forEach(function(id){var el=document.getElementById(id);if(el)el.innerHTML=tilesHtml;});
@@ -6651,11 +6429,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
     var el=document.getElementById('maModules');
     var openSec;try{openSec=localStorage.getItem('ma-sec');}catch(e){}
     el.className='';
-    var TT='https://gensurgeryunit6-png.github.io/test1/academic.html';
     el.innerHTML=MENU.map(function(sec,i){
-      if(sec.t==='Academics'&&!sec.__tt)sec={t:sec.t,ic:sec.ic,items:sec.items.concat([['h',TT,'fa-external-link-alt','Full academic timetable']]),__tt:1};
-      return '<details class="ma-acc '+(['c-indigo','c-teal','c-blue','c-purple','c-amber','c-rose'][i%6])+'"'+((openSec==null?i===0:String(i)===openSec)?' open':'')+' data-sec="'+i+'"><summary><span class="ic"><i class="fas '+sec.ic+'"></i></span><span>'+(i+1)+'. '+esc(sec.t)+'</span><b>'+sec.items.length+'</b></summary><div class="ma-list">'+
-        sec.items.map(function(it){if(it[0]==='h')return '<a class="ma-row" href="'+esc(it[1])+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span class="ic"><i class="fas '+it[2]+'"></i></span><span><strong>'+esc(it[3])+'</strong><small>UG and PG timetable</small></span><i class="fas fa-external-link-alt chev"></i></a>';if(it[0]==='l'){var u=(window.IGMCRI_CONFIG&&window.IGMCRI_CONFIG.sheet)||'https://docs.google.com/spreadsheets/d/1ojxDZWwKde69frpYs_5aT693jpXT-8Efl2VcJ-v272I/edit';return '<a class="ma-row" href="'+esc(u)+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span class="ic"><i class="fas '+it[2]+'"></i></span><span><strong>'+esc(it[3])+'</strong><small>All QR entries land here</small></span><i class="fas fa-external-link-alt chev"></i></a>';}return '<button type="button" class="ma-row" '+(it[0]==='m'?'data-open="'+it[1]+'"':'data-admin="'+it[1]+'" data-arg=\''+esc(JSON.stringify(it[4]||{}))+'\'')+'><span class="ic"><i class="fas '+it[2]+'"></i></span><span><strong>'+esc(it[3])+'</strong></span><i class="fas fa-chevron-right chev"></i></button>';}).join('')+'</div></details>';
+      return '<details class="ma-acc"'+((openSec==null?i===0:String(i)===openSec)?' open':'')+' data-sec="'+i+'"><summary><span class="ic"><i class="fas '+sec.ic+'"></i></span><span>'+(i+1)+'. '+esc(sec.t)+'</span><b>'+sec.items.length+'</b></summary><div class="ma-list">'+
+        sec.items.map(function(it){if(it[0]==='l'){var u=(window.IGMCRI_CONFIG&&window.IGMCRI_CONFIG.sheet)||'https://docs.google.com/spreadsheets/d/1ojxDZWwKde69frpYs_5aT693jpXT-8Efl2VcJ-v272I/edit';return '<a class="ma-row" href="'+esc(u)+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><span class="ic"><i class="fas '+it[2]+'"></i></span><span><strong>'+esc(it[3])+'</strong><small>All QR entries land here</small></span><i class="fas fa-external-link-alt chev"></i></a>';}return '<button type="button" class="ma-row" '+(it[0]==='m'?'data-open="'+it[1]+'"':'data-admin="'+it[1]+'" data-arg=\''+esc(JSON.stringify(it[4]||{}))+'\'')+'><span class="ic"><i class="fas '+it[2]+'"></i></span><span><strong>'+esc(it[3])+'</strong></span><i class="fas fa-chevron-right chev"></i></button>';}).join('')+'</div></details>';
     }).join('');
     el.querySelectorAll('details').forEach(function(d){d.addEventListener('toggle',function(){if(d.open){try{localStorage.setItem('ma-sec',d.dataset.sec);}catch(e){}el.querySelectorAll('details').forEach(function(o){if(o!==d)o.open=false;});}});});
   }
@@ -6684,146 +6460,22 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
         return '<button type="button" class="ma-row" data-admin="'+x[0]+'" data-arg=\''+esc(JSON.stringify(x[4]))+'\'><span class="ic"><i class="fas '+x[1]+'"></i></span><span><strong>'+x[2]+'</strong><small>'+esc(x[3])+'</small></span><i class="fas fa-chevron-right chev"></i></button>';}).join('')+'</div>';
   }
 
-  /* ---------- live session card + ticker (same as the website's) ---------- */
-  var DUR=60; // minutes a session is treated as running
-  var ECG='<svg class="ma-ecg" viewBox="0 0 1400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 H180 L200 70 L215 40 L230 100 L250 10 L270 110 L285 70 H520 L540 70 L555 40 L570 100 L590 10 L610 110 L625 70 H860 L880 70 L895 40 L910 100 L930 10 L950 110 L965 70 H1200 L1220 70 L1235 40 L1250 100 L1270 10 L1290 110 L1305 70 H1400"/></svg>';
-  function liveCard(){return '<section class="ma-live" aria-live="polite">'+ECG+'<div class="ma-live-body"></div></section>';}
-  function mins(t){var m=String(t||'').match(/(\d{1,2})[:.](\d{2})\s*([AaPp][Mm])?/);if(!m)return null;var h=+m[1],mi=+m[2];if(m[3]){var pm=/p/i.test(m[3]);if(pm&&h<12)h+=12;if(!pm&&h===12)h=0;}return h*60+mi;}
-  function hhmm(x){return pad(Math.floor(x/60)%24)+':'+pad(Math.round(x)%60);}
-  function short(t,n){t=String(t||'');return t.length>n?t.slice(0,n-1)+'…':t;}
-  function dshort(ds,o){return new Date(ds+'T12:00:00').toLocaleDateString('en-IN',o||{weekday:'short',day:'numeric',month:'short'});}
-  function renderLive(){
-    var bodies=document.querySelectorAll('#mApp .ma-live-body');if(!bodies.length)return;
-    var n=new Date(),t=iso(n),now=n.getHours()*60+n.getMinutes()+n.getSeconds()/60;
-    var sk=function(x){var m=mins(x.time);return x.date+String(m==null?9999:Math.floor(m)).padStart(4,'0');};var E=events().slice().sort(function(a,b){return sk(a).localeCompare(sk(b));});
-    var live=E.filter(function(x){var s=mins(x.time);return x.date===t&&s!=null&&now>=s&&now<s+DUR;})[0];
-    var next=E.filter(function(x){var s=mins(x.time);return x.date>t||(x.date===t&&s!=null&&s>now);})[0];
-    var when=function(x){return x.date===t?'today':dshort(x.date);};
-    var html;
-    if(live){
-      var s=mins(live.time),el2=Math.max(0,now-s),pct=Math.min(100,el2/DUR*100);
-      var fm=function(x){x=Math.max(0,Math.round(x*60));return pad(Math.floor(x/60))+':'+pad(x%60);};
-      html='<div class="ma-lrow"><span class="ma-ltag"><i class="ma-dot"></i>LIVE NOW</span><span class="ma-lmono">'+fm(el2)+' elapsed · '+fm(DUR-el2)+' left</span></div>'+
-        '<div class="ma-lmeta"><span class="ma-tag '+cls(live.audience)+'">'+esc(tagTxt(live.audience))+'</span>'+esc([live.type,live.time+' – '+hhmm(s+DUR)].filter(Boolean).join(' · '))+'</div>'+
-        '<div class="ma-lh" role="heading" aria-level="2">'+esc(short(live.title,110))+'</div>'+(live.meta?'<div class="ma-lsub">'+esc(live.meta)+'</div>':'')+
-        '<div class="ma-lbar"><i style="width:'+pct.toFixed(1)+'%"></i></div><div class="ma-lfoot"><span>'+esc(live.time)+'</span><span>'+hhmm(s+DUR)+'</span></div>'+
-        '<div class="ma-lnext">'+(next?'Next: '+esc(tagTxt(next.audience))+' '+esc(next.time)+' '+esc(when(next))+' · '+esc(short(next.title,60)):'No more sessions scheduled')+'</div>';
-    }else{
-      var starts='';if(next&&next.date===t){var d=mins(next.time)-now;starts='Starts in '+(d>=60?Math.floor(d/60)+' h '+Math.round(d%60)+' min':Math.max(1,Math.round(d))+' min');}
-      html='<div class="ma-lrow"><span class="ma-ltag idle"><i class="ma-dot idle"></i>NO SESSION RUNNING</span></div>'+
-        (next?'<div class="ma-lmeta"><span class="ma-tag '+cls(next.audience)+'">'+esc(tagTxt(next.audience))+'</span>Up next · '+esc(next.time||'Time TBA')+' · '+esc(next.date===t?'today':dshort(next.date,{weekday:'long',day:'numeric',month:'short'}))+'</div>'+
-          '<div class="ma-lh" role="heading" aria-level="2">'+esc(short(next.title,110))+'</div>'+(next.meta?'<div class="ma-lsub">'+esc(next.meta)+'</div>':'')+(starts?'<div class="ma-lstart">'+starts+'</div>':'')
-        :'<div class="ma-lh">No upcoming sessions in the timetable</div>');
-    }
-    bodies.forEach(function(b){if(b.dataset.sig!==html){b.dataset.sig=html;b.innerHTML=html;}b.parentNode.classList.toggle('on',!!live);});
-    var tk=document.getElementById('maTicker');if(!tk)return;
-    var up=E.filter(function(x){return x.date>=t;}).slice(0,8),H=(window.IGMCRI_HOLIDAYS||[]).filter(function(x){return x.date>=t;}).slice(0,2);
-    var items=up.map(function(x){return '<span><b class="'+(x.audience==='PG'?'pg':'ug')+'">'+esc(tagTxt(x.audience))+' '+esc(x.time||'')+' '+esc(dshort(x.date,{weekday:'short',day:'numeric'}))+'</b> · '+esc(short(x.title,60))+'</span>';})
-      .concat(H.map(function(x){return '<span><b class="hd">'+esc(dshort(x.date,{day:'numeric',month:'short'}))+'</b> · '+esc(x.name)+' — '+(x.type==='PH'?'public holiday':'restricted holiday')+'</span>';}));
-    var sig=items.join('');if(tk.dataset.sig!==sig){tk.dataset.sig=sig;tk.innerHTML=items.length?sig+sig:'<span>No upcoming sessions</span>';tk.classList.toggle('still',!items.length);}
-  }
-
-  /* ---------- full calendar: month / week, duty unit per day, day details ---------- */
-  function dayInfo(ds){
-    var M=window.MAdmin;
-    return {
-      du:M&&M.dutyFor?M.dutyFor(ds):null,
-      unit:M&&M.unitFor?M.unitFor(ds):'',
-      h:(window.IGMCRI_HOLIDAYS||[]).filter(function(x){return x.date===ds;}),
-      E:events().filter(function(x){return x.date===ds;}).sort(function(a,b){return (a.time||'99').localeCompare(b.time||'99');}),
-      lv:M&&M.calendarOn?M.calendarOn(ds):[],
-      vk:window.IGMCRI_VAC_ON?IGMCRI_VAC_ON(ds):null,
-      vo:M&&M.vacationOn?M.vacationOn(ds):[],
-      oc:M&&M.opdOn?M.opdOn(ds):null
-    };
-  }
-  function calSelect(ds){var c=state.cal,d=new Date(ds+'T12:00:00');c.sel=ds;c.y=d.getFullYear();c.m=d.getMonth();c.anchor=d;}
-  function calNav(k){
-    var c=state.cal,n=new Date();
-    if(k==='today'){calSelect(iso(n));return;}
-    var dir=k==='prev'?-1:1;
-    if(c.view==='week'){c.anchor=new Date(c.anchor.getFullYear(),c.anchor.getMonth(),c.anchor.getDate()+dir*7);c.sel=iso(c.anchor);c.y=c.anchor.getFullYear();c.m=c.anchor.getMonth();}
-    else{var d=new Date(c.y,c.m+dir,1);c.y=d.getFullYear();c.m=d.getMonth();c.sel=(c.y===n.getFullYear()&&c.m===n.getMonth())?iso(n):iso(d);c.anchor=new Date(c.sel+'T12:00:00');}
-  }
-  function cellCls(ds,I,t,base){
-    var c=base+(ds===t?' td':'')+(ds===state.cal.sel?' sel':'')+(new Date(ds+'T12:00:00').getDay()===0?' sun':'');
-    if(I.h.some(function(x){return x.type==='PH';}))c+=' ph';else if(I.h.length)c+=' rh';
-    if(I.vk)c+=I.vk.kind==='cw'?' cw':' vac';
-    return c;
-  }
-  function dayDetail(ds){
-    var I=dayInfo(ds),t=iso(new Date());
-    var h='<div class="ma-dd"><div class="hd"><b>'+(ds===t?'Today · ':'')+esc(dshort(ds,{weekday:'long',day:'numeric',month:'long'}))+'</b>'+(I.du||I.unit?'<span class="un u'+esc(I.du?I.du.unit:I.unit)+'">'+esc(I.du?I.du.unit:I.unit)+'</span>':'')+'</div>';
-    I.h.forEach(function(x){h+='<div class="hol '+x.type.toLowerCase()+'">'+esc(x.name)+' · '+(x.type==='PH'?'Public holiday':'Restricted holiday')+'</div>';});
-    if(I.oc)h+='<div class="hol vac">OPD cover (senior residents)<small>'+['S1','S2','S3','S4','S5','S6'].filter(function(u){return I.oc[u];}).map(function(u){return u+': '+esc(I.oc[u]);}).join(' · ')+'</small></div>';
-    if(I.vk)h+='<div class="hol vac">'+esc(I.vk.name)+(I.vk.kind==='cw'?'<small>All faculty on duty</small>':I.vo.length?'<small>On vacation: '+esc(I.vo.join(', '))+'</small>':'')+'</div>';
-    if(I.du)h+='<dl class="fac"><dt>JR / PG</dt><dd>'+esc(I.du.jr||'—')+'</dd><dt>SR / faculty on duty</dt><dd>'+esc(I.du.duty||'—')+'</dd><dt>Senior faculty on call</dt><dd>'+esc(I.du.senior||'—')+'</dd></dl>'+(I.du.planned?'<div class="note">From the unit rota · roster not published for this month</div>':'');
-    else h+='<div class="note">Duty roster for this month is not published yet.</div>';
-    if(I.E.length)h+='<div class="ps">Sessions</div>'+I.E.map(function(x){return '<div class="ma-ev '+cls(x.audience)+'"><div class="t"><span class="ma-tag '+cls(x.audience)+'">'+esc(tagTxt(x.audience))+'</span>'+esc(x.time||'Time TBA')+'</div><div class="n">'+esc(x.title)+'</div>'+((x.batch||x.meta)?'<div class="m">'+esc([x.batch,x.meta].filter(Boolean).join(' · '))+'</div>':'')+'</div>';}).join('');
-    if(I.lv.length)h+='<div class="ps">Leave &amp; events</div><div class="lvl">'+I.lv.map(function(x){return '<div><i class="fas '+(/leave/i.test(x.category||'')?'fa-plane-departure':'fa-calendar-check')+'"></i>'+esc(x.title||x.category)+'</div>';}).join('')+'</div>';
-    if(!I.E.length&&!I.lv.length&&!I.h.length)h+='<div class="note">No sessions, holidays or leave on this date.</div>';
-    h+='<div class="acts"><button type="button" class="ma-btn" data-admin="calendar" data-arg=\''+esc(JSON.stringify({m:ds.slice(0,7),d:ds}))+'\'><i class="fas fa-plus"></i>Leave &amp; events on this date</button><button type="button" class="ma-btn" data-admin="roster" data-arg="{}"><i class="fas fa-clipboard-list"></i>Duty roster</button></div></div>';
-    return h;
-  }
-  function renderCalFull(){
-    var el=document.getElementById('maCalFull');if(!el)return;
-    var c=state.cal,n=new Date(),t=iso(n);
-    if(c.y==null)calSelect(t);
-    var head='<div class="ma-seg">'+[['month','Month'],['week','Week']].map(function(v){return '<button type="button" data-calview="'+v[0]+'" class="'+(c.view===v[0]?'on':'')+'" aria-pressed="'+(c.view===v[0])+'">'+v[1]+'</button>';}).join('')+'</div>';
-    var title,grid='';
-    if(c.view==='week'){
-      var a=c.anchor||n,s=new Date(a.getFullYear(),a.getMonth(),a.getDate()-a.getDay());
-      title='Week of '+s.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
-      grid='<div class="ma-wk">';
-      for(var i=0;i<7;i++){
-        var dt=new Date(s.getFullYear(),s.getMonth(),s.getDate()+i),ds=iso(dt),I=dayInfo(ds),u=I.du?I.du.unit:I.unit;
-        grid+='<button type="button" data-cday="'+ds+'" class="'+cellCls(ds,I,t,'wr')+'"><span class="wd"><small>'+esc(dt.toLocaleDateString('en-IN',{weekday:'short'}))+'</small><b>'+dt.getDate()+'</b>'+(u?'<i class="u'+esc(u)+'">'+esc(u)+'</i>':'')+'</span><span class="wb">'+
-          I.h.map(function(x){return '<span class="hl">'+esc(x.name)+'</span>';}).join('')+
-          (I.vk?'<span class="vl">'+esc(I.vk.kind==='cw'?'Common working day':I.vk.kind==='v1'?'Vacation · I half':'Vacation · II half')+'</span>':'')+
-          I.E.slice(0,6).map(function(x){return '<span class="ev '+(x.audience==='PG'?'pg':'ug')+'">'+esc(tagTxt(x.audience))+' '+esc(x.time||'')+' · '+esc(short(x.title,48))+'</span>';}).join('')+
-          (I.E.length>6?'<span class="more">+'+(I.E.length-6)+' more</span>':'')+
-          (I.lv.length?'<span class="lv">'+I.lv.length+' leave / event'+(I.lv.length>1?'s':'')+'</span>':'')+
-          (!I.h.length&&!I.vk&&!I.E.length&&!I.lv.length?'<span class="none">No sessions</span>':'')+
-        '</span></button>';
-      }
-      grid+='</div>';
-    }else{
-      var f=new Date(c.y,c.m,1),days=new Date(c.y,c.m+1,0).getDate(),ms=c.y+'-'+pad(c.m+1);
-      title=f.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
-      grid='<div class="ma-mg">'+['S','M','T','W','T','F','S'].map(function(x){return '<span class="dn">'+x+'</span>';}).join('');
-      for(var j=0;j<f.getDay();j++)grid+='<span></span>';
-      for(var d=1;d<=days;d++){
-        var k=ms+'-'+pad(d),J=dayInfo(k),uu=J.du?J.du.unit:J.unit;
-        var ug=J.E.some(function(x){return x.audience!=='PG';}),pg=J.E.some(function(x){return x.audience==='PG';});
-        grid+='<button type="button" data-cday="'+k+'" class="'+cellCls(k,J,t,'mc')+'" aria-label="'+esc(dshort(k,{weekday:'long',day:'numeric',month:'long'})+(J.h.length?', '+J.h[0].name:'')+', '+J.E.length+' sessions'+(uu?', duty '+uu:''))+'"><b>'+d+'</b><i class="u'+(uu?' u'+esc(uu):'')+'">'+esc(uu||'')+'</i><em>'+(ug?'<i class="ug"></i>':'')+(pg?'<i class="pg"></i>':'')+(J.lv.length?'<i class="l"></i>':'')+'</em></button>';
-      }
-      grid+='</div>';
-    }
-    var nav='<div class="ma-calnav"><button type="button" data-calnav="prev" aria-label="Previous '+c.view+'"><i class="fas fa-chevron-left"></i></button><b>'+esc(title)+'</b><button type="button" data-calnav="today" class="td">Today</button><button type="button" data-calnav="next" aria-label="Next '+c.view+'"><i class="fas fa-chevron-right"></i></button></div>';
-    var legend='<div class="ma-cal-lg"><span><i class="ug"></i>UG session</span><span><i class="pg"></i>PG session</span><span><i class="l"></i>Leave/event</span><span><b class="ph"></b>Public holiday</span><span><b class="rh"></b>RH</span><span><b class="vac"></b>Faculty vacation</span><span><em class="uu">S1</em>Duty unit</span></div>';
-    var up=(window.IGMCRI_HOLIDAYS||[]).filter(function(x){return x.date>=t;}).slice(0,3);
-    var hol=up.length?'<div class="ma-label" style="margin-top:18px"><h2>Coming holidays</h2></div><div class="ma-cal-next">'+up.map(function(x){return '<button type="button" data-cal="'+x.date+'" class="'+x.type.toLowerCase()+'"><b>'+esc(dshort(x.date,{day:'numeric',month:'short'}))+'</b><span>'+esc(x.name)+'</span><small>'+(x.type==='PH'?'Holiday':'RH')+'</small></button>';}).join('')+'</div>':'';
-    el.innerHTML=head+nav+grid+legend+'<div id="maDayDetail">'+dayDetail(c.sel||t)+'</div>'+hol;
-  }
-
   function renderAll(){
     try{
-      if(state.view==='home'){renderLive();renderToday();renderCal();renderTiles();renderAtt();}
-      if(state.view==='calendar')renderCalFull();
+      if(state.view==='home'){renderToday();renderCal();renderTiles();renderAtt();}
       if(state.view==='registers'){renderTiles();renderForms();}
       if(state.view==='modules')renderModules();
-      if(state.view==='schedule'){renderLive();renderAgenda();}
+      if(state.view==='schedule')renderAgenda();
       if(state.view==='people')renderPeople();
     }catch(e){if(window.console)console.warn('mobile app render',e);}
   }
 
   window.MApp={refresh:function(){renderAll();if(window.Desk)Desk.render();},MENU:MENU,FORMS:FORMS,events:events,attendance:attendance,batches:Object.keys(BATCH_SIZE),counts:function(){return REGISTERS.filter(function(r){return r.stat;}).map(function(r){var lc=window.IGMCRI_COUNTS&&window.IGMCRI_COUNTS[r.stat];return {name:r.name,id:r.id,stat:r.stat,today:lc?lc.today:'–',month:lc?lc.month:'–',live:!!lc};});}};
   function init(){
-    var hr=function(){var h=location.hash.slice(1);if((h==='roster'||h==='regdash')&&window.MAdmin){history.replaceState(null,'',location.pathname);MAdmin.open(h,{});}else if((h==='calendar'||h==='schedule')&&document.getElementById('mApp')){history.replaceState(null,'',location.pathname);go(h);}};setTimeout(hr,400);window.addEventListener('hashchange',hr);
+    var hr=function(){var h=location.hash.slice(1);if((h==='roster'||h==='regdash')&&window.MAdmin){history.replaceState(null,'',location.pathname);MAdmin.open(h,{});}};setTimeout(hr,400);window.addEventListener('hashchange',hr);
     if(document.getElementById('mApp'))return;
     shell();clock();renderAll();
     setInterval(clock,15000);
-    setInterval(function(){if(state.view==='home'||state.view==='schedule')renderLive();},1000);
     setInterval(function(){if(state.view==='home')renderAll();},30000);
     // refresh counts after a module closes
     if(typeof window.closeModal==='function'){var c=window.closeModal;window.closeModal=function(){var r=c.apply(this,arguments);renderAll();return r;};}
