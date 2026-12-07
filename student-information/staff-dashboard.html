@@ -224,7 +224,7 @@ function printStudentRecordsAsPdf(all,batch,searchTerm){
   const cleanup=()=>{root.remove();style.remove();window.removeEventListener('afterprint',cleanup);};
   window.addEventListener('afterprint',cleanup,{once:true});
   window.print();
-  setTimeout(cleanup,1500);
+  setTimeout(cleanup,60000);
 }
 
 function openDetails(item){
