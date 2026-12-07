@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="igmcri-build" content="1796624009"><meta name="robots" content="noindex">
+<meta name="igmcri-build" content="1796624585"><meta name="robots" content="noindex">
 <title>Session Attendance · Faculty · Department of General Surgery – IGMCRI</title>
 <style>
 :root{--navy:#0F2F40;--navy2:#173F55;--teal:#0E7C86;--tint:#E6F4F1;--ink:#14212B;--ink3:#5B6B76;--line:#D9E2E7;--bg:#F3F6F8;--card:#fff;--err:#B3261E;--errt:#FCEDEA;--amb:#FFF6E0}
@@ -26,6 +26,7 @@ main{max-width:1240px;margin:0 auto;padding:14px max(18px,env(safe-area-inset-le
 .code{margin-top:10px}.code small{display:block;font-size:11.5px;letter-spacing:.12em;color:var(--ink3);font-weight:800}.code span{font-size:44px;font-weight:900;letter-spacing:.18em;color:var(--navy);font-variant-numeric:tabular-nums}
 .cnt{margin-top:8px;font-size:17px;font-weight:800;color:#0B5A4C}.cnt i{font-style:normal;font-size:26px}
 .qr{width:190px;max-width:42vw;aspect-ratio:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;cursor:zoom-in}.qr svg{width:100%;height:100%;display:block}
+.qrn{font-size:12.5px;color:#0B5A4C;text-align:center;margin-top:6px;font-weight:600}.qrn b{font-variant-numeric:tabular-nums}#proj .pr{font-size:clamp(14px,1.8vw,22px);color:#0B5A4C;font-weight:700}#proj .pr b{font-variant-numeric:tabular-nums}
 .acts{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px}
 .acts .sep{flex-basis:100%;height:0}
 .regen{grid-column:1/-1;background:var(--bg);border-radius:12px;padding:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -74,6 +75,7 @@ table.t{width:100%;border-collapse:collapse;font-size:13.5px}table.t th,table.t 
       <div class="f"><label for="cFac">Faculty name</label><input id="cFac" maxlength="60"></div>
       <div class="f w2"><label>4-digit attendance code</label><div class="seg"><label><input type="radio" name="cm" value="auto" checked> AUTO GENERATE CODE</label><label><input type="radio" name="cm" value="set"> FACULTY SET CODE</label>
         <input id="cCode" class="hide" inputmode="numeric" maxlength="4" placeholder="0000" style="width:120px;letter-spacing:.3em;text-align:center;font-size:18px;padding:8px;border:1px solid var(--line);border-radius:10px"></div></div>
+      <div class="f w2"><label>QR code</label><div class="seg"><label><input type="radio" name="qm" value="dynamic" checked> DYNAMIC — changes every 15 s (recommended)</label><label><input type="radio" name="qm" value="fixed"> FIXED — can be printed</label></div></div>
       <div class="f w2" style="align-self:end"><button class="btn big" id="cGo" type="submit" style="width:100%">Create session &amp; show QR</button></div>
     </form><div class="msg hide" id="cMsg" role="alert"></div></div>
   <div class="grid" id="live"></div>
@@ -98,7 +100,7 @@ table.t{width:100%;border-collapse:collapse;font-size:13.5px}table.t th,table.t 
     <button class="btn" type="button" id="rGo" style="margin-top:10px">Upload class list (replaces this batch)</button><div class="msg hide" id="rMsg" role="status"></div></div>
 </section>
 </main></div>
-<div id="proj" class="hide" role="dialog" aria-modal="true" aria-label="Attendance QR"><button class="btn ghost px" type="button" id="projX">Close ✕</button><h1 id="pT"></h1><div class="pq" id="pQ"></div><div class="pc" id="pC"></div><div class="pn" id="pN"></div><div style="color:var(--ink3)">Scan the QR · enter your register number and the 4-digit code</div></div>
+<div id="proj" class="hide" role="dialog" aria-modal="true" aria-label="Attendance QR"><button class="btn ghost px" type="button" id="projX">Close ✕</button><h1 id="pT"></h1><div class="pq" id="pQ"></div><div class="pc" id="pC"></div><div class="pn" id="pN"></div><div class="pr" id="pR"></div><div style="color:var(--ink3)">Scan the QR · enter your register number and the 4-digit code</div></div>
 <div id="printArea"></div>
 <script src="../config.js"></script><script src="gsignin.js"></script><script src="qrcode-generator.js"></script>
 <script>
@@ -113,10 +115,10 @@ function t12(t){if(!t)return '';var h=+t.slice(0,2),m=t.slice(3,5);return ((h%12
 function sess(){try{var s=JSON.parse(localStorage.getItem(TKEY)||'null');return s&&s.token&&(!s.exp||s.exp>Date.now())?s:null;}catch(e){return null;}}
 function setSess(s){try{s?localStorage.setItem(TKEY,JSON.stringify(s)):localStorage.removeItem(TKEY);}catch(e){}}
 function call(body){var s=sess();if(s)body.token=s.token;return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json();}).then(function(j){if(j&&j.error==='not_signed_in'){setSess(null);showSignin('Your sign-in has expired, or this account is not authorised. Please sign in again.');throw j;}return j;});}
-function markUrl(tok){return new URL('mark.html?s='+tok,location.href).href;}
-var QRC={};function qrSvg(tok){if(QRC[tok])return QRC[tok];var q=qrcode(0,'M');q.addData(markUrl(tok));q.make();var n=q.getModuleCount(),m=2,p='';
+function markUrl(tok,k){return new URL('mark.html?s='+tok+(k?'&k='+k:''),location.href).href;}
+var QRC={};function qrSvg(tok,k){var u=markUrl(tok,k);if(QRC[u])return QRC[u];var q=qrcode(0,'M');q.addData(u);q.make();var n=q.getModuleCount(),m=2,p='';
   for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(q.isDark(r,c))p+='M'+(c+m)+' '+(r+m)+'h1v1h-1z';
-  return QRC[tok]='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+(n+2*m)+' '+(n+2*m)+'" shape-rendering="crispEdges" role="img" aria-label="Attendance QR code"><rect width="100%" height="100%" fill="#fff"/><path d="'+p+'" fill="#0F2F40"/></svg>';}
+  return QRC[u]='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+(n+2*m)+' '+(n+2*m)+'" shape-rendering="crispEdges" role="img" aria-label="Attendance QR code"><rect width="100%" height="100%" fill="#fff"/><path d="'+p+'" fill="#0F2F40"/></svg>';}
 function qrPng(tok,name){var q=qrcode(0,'M');q.addData(markUrl(tok));q.make();var n=q.getModuleCount(),s=24,m=4,cv=document.createElement('canvas');cv.width=cv.height=(n+2*m)*s;var g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.fillStyle='#0F2F40';
   for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(q.isDark(r,c))g.fillRect((c+m)*s,(r+m)*s,s,s);var a=document.createElement('a');a.download=name+'.png';a.href=cv.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();}
 /* ---------- sign-in ---------- */
@@ -133,17 +135,19 @@ function start(){var s=sess();if(!s){showSignin();return;}
   $('signin').classList.add('hide');$('app').classList.remove('hide');$('out').classList.remove('hide');$('who').textContent=s.email;
   if(!$('cFac').value)$('cFac').value=s.name||'';resetForm();refresh(true);if(!S.poll)S.poll=setInterval(function(){if(!document.hidden&&S.tab==='live')refresh();},5000);
   loadTopics();rosterInfo();}
-function refresh(first){return call({action:'attList',from:addDays(today(),-90)}).then(function(j){if(!j.ok)return;S.sessions=j.sessions||[];renderLive();if(first||S.tab==='hist')renderHist();
+function refresh(first){S.busy=1;return call({action:'attList',from:addDays(today(),-90)}).then(function(j){S.busy=0;if(!j.ok)return;var now=Date.now();S.sessions=(j.sessions||[]).map(function(o){if(o.qr_k)o.qr_due=now+o.qr_ms;return o;});renderLive();if(first||S.tab==='hist')renderHist();
   var ids=S.sessions.filter(function(x){return x.status==='active';}).map(function(x){return x.id;});
-  if(ids.length&&(S.viewing||[]).length)loadRows(S.viewing);}).catch(function(){});}
+  if(ids.length&&(S.viewing||[]).length)loadRows(S.viewing);}).catch(function(){S.busy=0;});}
+/* countdown to the next QR change; fetch the new key as soon as it rotates */
+setInterval(function(){var now=Date.now(),need=false;document.querySelectorAll('[data-due]').forEach(function(el){var s=Math.max(0,Math.ceil((+el.dataset.due-now)/1000));el.textContent=s;if(s<=0)need=true;});if(need&&!S.busy&&!document.hidden&&sess())refresh();},500);
 /* ---------- live ---------- */
 function card(o){var a=o.status==='active',rg=S.regen[o.id];
   return '<div class="card sc" data-id="'+o.id+'"><div class="h"><div><b>'+esc(o.session_title)+'</b>'+(o.topic?'<div class="tp">'+esc(o.topic)+'</div>':'')+'</div><span class="badge '+o.status+'">'+(a?'● Active':o.status==='expired'?'Expired':'Closed')+'</span></div>'+
     '<div><dl class="kv"><dt>Faculty</dt><dd>'+esc(o.faculty_name)+'</dd><dt>Date</dt><dd>'+dmy(o.session_date)+'</dd><dt>Time</dt><dd>'+t12(o.start_time)+' – '+t12(o.end_time)+'</dd><dt>Batch</dt><dd>'+esc(o.academic_batch)+'</dd></dl>'+
     '<div class="code"><small>SESSION CODE</small><span>'+esc(o.session_code)+'</span></div><div class="cnt">Attendance: <i>'+(o.count||0)+'</i> student'+(o.count===1?'':'s')+'</div></div>'+
-    (a?'<div class="qr" data-proj="'+o.id+'" title="Show full screen for the projector">'+qrSvg(o.secure_session_token)+'</div>':'<div></div>')+
+    (a?'<div><div class="qr" data-proj="'+o.id+'" title="Show full screen for the projector">'+qrSvg(o.secure_session_token,o.qr_k)+'</div>'+(o.qr_k?'<div class="qrn">🔄 Dynamic QR · changes in <b data-due="'+o.qr_due+'">'+Math.ceil(o.qr_ms/1000)+'</b> s</div>':'<div class="qrn">Fixed QR · can be printed</div>')+'</div>':'<div></div>')+
     (rg?'<div class="regen">New code: <label><input type="radio" name="rm_'+o.id+'" value="auto" checked> Auto</label><label><input type="radio" name="rm_'+o.id+'" value="set"> Set</label><input id="rc_'+o.id+'" inputmode="numeric" maxlength="4" placeholder="0000"><button class="btn sm" type="button" data-regengo="'+o.id+'">Change code</button><button class="btn ghost sm" type="button" data-regenx="'+o.id+'">Cancel</button><span style="font-size:12.5px;color:var(--ink3)">The old code stops working at once.</span></div>':'')+
-    '<div class="acts">'+(a?'<button class="btn navy sm" type="button" data-proj="'+o.id+'">⛶ View QR (projector)</button><button class="btn ghost sm" type="button" data-png="'+o.id+'">Download QR (PNG)</button><button class="btn ghost sm" type="button" data-pqr="'+o.id+'">Print QR</button><button class="btn ghost sm" type="button" data-copy="'+o.id+'">Copy attendance link</button><span class="sep"></span>':'')+
+    '<div class="acts">'+(a?'<button class="btn navy sm" type="button" data-proj="'+o.id+'">⛶ View QR (projector)</button>'+(o.qr_k?'<button class="btn ghost sm" type="button" data-copy="'+o.id+'" title="The link stops working when the QR changes">Copy live link (≈45 s)</button>':'<button class="btn ghost sm" type="button" data-png="'+o.id+'">Download QR (PNG)</button><button class="btn ghost sm" type="button" data-pqr="'+o.id+'">Print QR</button><button class="btn ghost sm" type="button" data-copy="'+o.id+'">Copy attendance link</button>')+'<span class="sep"></span>':'')+
     '<button class="btn sm" type="button" data-view="'+o.id+'">View attendance</button><button class="btn ghost sm" type="button" data-dl="xlsx:'+o.id+'">Excel</button><button class="btn ghost sm" type="button" data-dl="csv:'+o.id+'">CSV</button><button class="btn ghost sm" type="button" data-dl="pdf:'+o.id+'">PDF</button><button class="btn ghost sm" type="button" data-dl="print:'+o.id+'">Print attendance</button>'+
     (a?'<button class="btn ghost sm" type="button" data-regen="'+o.id+'">Regenerate code</button><button class="btn red sm'+(S.armed[o.id]?' arm':'')+'" type="button" data-close="'+o.id+'">'+(S.armed[o.id]?'Tap again to close':'Close session')+'</button>':'')+'</div>'+
     '<div class="vw" id="vw_'+o.id+'" style="grid-column:1/-1"></div></div>';}
@@ -156,7 +160,7 @@ function renderLive(){var act=S.sessions.filter(function(x){return x.status==='a
   if(S.projId)proj(S.projId);}
 function byId(id){return S.sessions.filter(function(x){return x.id===id;})[0];}
 function proj(id){var o=byId(id);if(!o||o.status!=='active'){$('proj').classList.add('hide');S.projId=null;return;}S.projId=id;$('pT').textContent=o.session_title+(o.topic?' · '+o.topic:'')+' · '+o.academic_batch;
-  $('pQ').innerHTML=qrSvg(o.secure_session_token);$('pC').textContent='CODE '+o.session_code;$('pN').textContent='Attendance: '+(o.count||0)+' students';$('proj').classList.remove('hide');}
+  $('pQ').innerHTML=qrSvg(o.secure_session_token,o.qr_k);$('pC').textContent='CODE '+o.session_code;$('pN').textContent='Attendance: '+(o.count||0)+' students';$('pR').innerHTML=o.qr_k?'🔄 QR changes in <b data-due="'+o.qr_due+'">'+Math.ceil(o.qr_ms/1000)+'</b> s — scan the one on screen now':'';$('proj').classList.remove('hide');}
 $('projX').addEventListener('click',function(){S.projId=null;$('proj').classList.add('hide');if(document.fullscreenElement)document.exitFullscreen().catch(function(){});});
 /* ---------- create ---------- */
 function resetForm(){var d=new Date();$('cDate').value=today();var st=pad(d.getHours())+':'+pad(d.getMinutes());$('cStart').value=st;var e=new Date(d.getTime()+60*60000);$('cEnd').value=pad(e.getHours())+':'+pad(e.getMinutes());if(e.getDate()!==d.getDate())$('cEnd').value='23:59';}
@@ -172,9 +176,9 @@ $('cs').addEventListener('submit',function(e){e.preventDefault();var m=$('cMsg')
   var err=!title?'Enter the session title.':!batch?'Choose the academic year / batch.':!$('cEnd').value?'Choose the end time.':$('cEnd').value<=$('cStart').value?'End time must be after the start time.':setc&&!/^\d{4}$/.test($('cCode').value)?'Enter exactly four digits for the code.':'';
   if(err){m.className='msg err';m.textContent=err;return;}
   $('cGo').disabled=true;$('cGo').textContent='Creating…';
-  call({action:'attCreate',s:{title:title,topic:$('cTopic').value.trim(),batch:batch,date:$('cDate').value,start:$('cStart').value,end:$('cEnd').value,faculty_name:$('cFac').value.trim(),code:setc?$('cCode').value:''}}).then(function(j){
+  call({action:'attCreate',s:{title:title,topic:$('cTopic').value.trim(),batch:batch,date:$('cDate').value,start:$('cStart').value,end:$('cEnd').value,faculty_name:$('cFac').value.trim(),code:setc?$('cCode').value:'',qr_mode:document.querySelector('input[name=qm]:checked').value}}).then(function(j){
     if(!j.ok){m.className='msg err';m.textContent={code_in_use:'That code is already used by another active session — choose a different one.',bad_code:'The code must be exactly four digits.',end_before_start:'End time must be after the start time.'}[j.error]||('Could not create the session ('+j.error+').');return;}
-    $('newCard').classList.add('hide');$('cTopic').value='';$('cCode').value='';S.sessions.unshift(j.session);renderLive();window.scrollTo({top:0,behavior:'smooth'});
+    $('newCard').classList.add('hide');$('cTopic').value='';$('cCode').value='';refresh();window.scrollTo({top:0,behavior:'smooth'});
   }).catch(function(){m.className='msg err';m.textContent='No connection. Try again.';}).finally(function(){$('cGo').disabled=false;$('cGo').textContent='Create session & show QR';});});
 /* today's UG classes as topic suggestions */
 function loadTopics(){/* optional: dashboard schedule isn't loaded on this page */}
@@ -217,8 +221,8 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-proj
   if(d.tab){S.tab=d.tab;document.querySelectorAll('nav.tabs button').forEach(function(x){x.classList.toggle('on',x===b);});['live','hist','roster'].forEach(function(t){$('t-'+t).classList.toggle('hide',t!==d.tab);});if(d.tab==='hist')renderHist();if(d.tab==='live')refresh();return;}
   if(d.proj){proj(d.proj);try{$('proj').requestFullscreen&&$('proj').requestFullscreen().catch(function(){});}catch(x){}return;}
   if(d.png){var o=byId(d.png);qrPng(o.secure_session_token,'QR_'+fname([o.id]).replace('Attendance_',''));return;}
-  if(d.pqr){var o2=byId(d.pqr);$('printArea').innerHTML='<div class="ph">'+HEAD.map(function(h,i){return i===0?'<b>'+esc(h)+'</b>':'<div>'+esc(h)+'</div>';}).join('')+'<h2>'+esc(o2.session_title)+(o2.topic?' — '+esc(o2.topic):'')+'</h2><div>'+esc(o2.academic_batch)+' · '+dmy(o2.session_date)+' · '+t12(o2.start_time)+' – '+t12(o2.end_time)+' · '+esc(o2.faculty_name)+'</div></div><div class="pqr">'+qrSvg(o2.secure_session_token)+'<p style="font-size:12pt">Scan the QR · enter your register number and the 4-digit code given in class</p></div>';window.print();return;}
-  if(d.copy){var u=markUrl(byId(d.copy).secure_session_token);(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){b.textContent='Link copied ✓';setTimeout(function(){b.textContent='Copy attendance link';},2500);}).catch(function(){window.prompt?0:0;b.textContent=u;});return;}
+  if(d.pqr){var o2=byId(d.pqr);$('printArea').innerHTML='<div class="ph">'+HEAD.map(function(h,i){return i===0?'<b>'+esc(h)+'</b>':'<div>'+esc(h)+'</div>';}).join('')+'<h2>'+esc(o2.session_title)+(o2.topic?' — '+esc(o2.topic):'')+'</h2><div>'+esc(o2.academic_batch)+' · '+dmy(o2.session_date)+' · '+t12(o2.start_time)+' – '+t12(o2.end_time)+' · '+esc(o2.faculty_name)+'</div></div><div class="pqr">'+qrSvg(o2.secure_session_token,o2.qr_k)+'<p style="font-size:12pt">Scan the QR · enter your register number and the 4-digit code given in class</p></div>';window.print();return;}
+  if(d.copy){var oc=byId(d.copy),u=markUrl(oc.secure_session_token,oc.qr_k);(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){b.textContent='Link copied ✓';setTimeout(function(){b.textContent='Copy attendance link';},2500);}).catch(function(){window.prompt?0:0;b.textContent=u;});return;}
   if(d.view){var el=$('vw_'+d.view);if(el.innerHTML){el.innerHTML='';S.viewing=(S.viewing||[]).filter(function(x){return x!==d.view;});return;}S.viewing=(S.viewing||[]).concat([d.view]);el.innerHTML='<p style="font-size:13px;color:var(--ink3)">Loading…</p>';view(d.view,el);return;}
   if(d.dl){var p=d.dl.split(':');download(p[0],[p[1]]);return;}
   if(d.regen){S.regen[d.regen]=1;renderLive();return;}
