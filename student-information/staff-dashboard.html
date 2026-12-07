@@ -18,7 +18,7 @@
     <form id="signupForm" class="hidden"><p class="small">Create a staff account and request approval. Registration does not give access to confidential records. A department administrator must approve you separately.</p><label for="signupName">Full name</label><input id="signupName" maxlength="100" autocomplete="name" required/><label for="signupEmail">Official email address</label><input id="signupEmail" type="email" autocomplete="email" required/><label for="signupPassword">Create password (at least 12 characters)</label><input id="signupPassword" type="password" autocomplete="new-password" minlength="12" required/><label for="signupConfirm">Confirm password</label><input id="signupConfirm" type="password" autocomplete="new-password" minlength="12" required/><div style="margin-top:18px"><button type="submit" id="signupButton">Request approval</button></div><p id="signupStatus" class="small" role="status"></p></form>
   </div>
   <div id="dashboard">
-    <div class="topbar"><div><h2>Confidential student records</h2><p class="small" id="whoami">Signed-in department staff</p></div><div class="stack"><a id="approvalLink" href="approvals.html" style="display:none;background:#d4f1f4;color:#096578;border-radius:9px;padding:11px 13px;font-weight:750;text-decoration:none">Staff Approvals</a><button class="secondary" type="button" id="excelExportButton">Export to Excel (.xlsx)</button><button class="secondary" type="button" id="exportButton">Export all as CSV</button><button class="secondary" type="button" id="logoutButton">Sign out</button></div></div>
+    <div class="topbar"><div><h2>Confidential student records</h2><p class="small" id="whoami">Signed-in department staff</p></div><div class="stack"><a id="approvalLink" href="approvals.html" style="display:none;background:#d4f1f4;color:#096578;border-radius:9px;padding:11px 13px;font-weight:750;text-decoration:none">Staff Approvals</a><button class="secondary" type="button" id="excelExportButton">Export to Excel (.xlsx)</button><button class="secondary" type="button" id="pdfExportButton">Download PDF</button><button class="secondary" type="button" id="exportButton">Export all as CSV</button><button class="secondary" type="button" id="logoutButton">Sign out</button></div></div>
     <div class="panel">
       <div class="toolbar"><div><label for="searchInput">Find by student name</label><input id="searchInput" placeholder="Search student name" /></div><div><label for="batchFilter">Filter by admission batch</label><select id="batchFilter" style="min-width:190px;padding:12px;border:1px solid #cee0e8;border-radius:9px;background:#fbfdff;font:inherit"><option value="">All batches</option></select></div><div class="stack"><button class="secondary" type="button" id="searchButton">Search</button><button class="secondary" type="button" id="clearButton" title="Reset the search and batch filters, not student records">Clear filters</button><button type="button" id="batchExcelButton" disabled>Download selected batch (.xlsx)</button></div></div>
       <p class="small" role="status" id="dataStatus"></p>
@@ -29,6 +29,8 @@
 </main>
 <dialog id="detailDialog" aria-labelledby="detailTitle"><div class="topbar"><h2 id="detailTitle">Student details</h2><div class="stack"><button class="danger" id="deleteDetailButton" type="button" style="display:none">Delete record</button><button class="secondary" id="closeDialog" type="button">Close</button></div></div><div class="details" id="details"></div></dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js"></script>
 <script type="module">
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/+esm';
 const db=createClient('https://dtbpchspeirxvojfozld.supabase.co','sb_publishable_wy0O6mXoSZR2lDOQRikNpg_kaXvI8nb');
@@ -245,6 +247,28 @@ async function fetchAllForExport(){
   }
   return all;
 }
+
+async function fetchFilteredForPdf(){
+  // Export every record matching the active name and batch filters, across all pages.
+  const all=[];
+  let offset=0;
+  const searchTerm=query.trim();
+  const batch=$('batchFilter').value;
+  while(true){
+    let request=db.from('gs_student_intake').select('*')
+      .order('submitted_at',{ascending:false})
+      .range(offset,offset+499);
+    if(searchTerm)request=request.ilike('student_name','%'+searchTerm.replace(/[%,_()]/g,'')+'%');
+    if(batch)request=request.eq('admission_year',Number(batch));
+    const {data,error}=await request;
+    if(error)throw error;
+    const part=data||[];
+    all.push(...part);
+    if(part.length<500)break;
+    offset+=500;
+  }
+  return all;
+}
 $('batchExcelButton').addEventListener('click',async()=>{
   const btn=$('batchExcelButton'),batch=$('batchFilter').value;
   if(!batch){status('Select an admission batch first.',true);return;}
@@ -304,6 +328,77 @@ $('excelExportButton').addEventListener('click',async()=>{
   }finally{
     btn.disabled=false;
     btn.textContent='Export to Excel (.xlsx)';
+  }
+});
+
+
+$('pdfExportButton').addEventListener('click',async()=>{
+  const btn=$('pdfExportButton');
+  btn.disabled=true;
+  btn.textContent='Preparing PDF…';
+  try{
+    if(!window.jspdf?.jsPDF)throw Error('PDF library did not load. Check your internet connection and refresh the page.');
+    const {data:{user},error:authError}=await db.auth.getUser();
+    if(authError||user?.app_metadata?.gs_student_intake_admin!==true)throw Error('Staff session expired. Sign in again.');
+    const all=await fetchFilteredForPdf();
+    if(!all.length)throw Error('No student records match the current filters.');
+    const batch=$('batchFilter').value;
+    const searchTerm=query.trim();
+    const {jsPDF}=window.jspdf;
+    const pdf=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
+    pdf.setFont('helvetica','bold');
+    pdf.setFontSize(15);
+    pdf.setTextColor(7,55,80);
+    pdf.text('INDIRA GANDHI MEDICAL COLLEGE HOSPITAL AND RESEARCH INSTITUTE',14,14);
+    pdf.setFontSize(11);
+    pdf.text('DEPARTMENT OF GENERAL SURGERY',14,21);
+    pdf.setFontSize(10);
+    pdf.setTextColor(35,65,80);
+    pdf.text('Student Information Register',14,28);
+    pdf.setFont('helvetica','normal');
+    pdf.setFontSize(8);
+    const filterLabel=(batch?'Admission Batch: '+batch:'All admission batches')+(searchTerm?' | Name search: '+searchTerm:'');
+    pdf.text(filterLabel+' | Records: '+all.length,14,34);
+    pdf.text('Generated: '+new Date().toLocaleString('en-IN')+' | CONFIDENTIAL — For authorized staff only',14,39);
+    const body=all.map((item,index)=>[
+      String(index+1),
+      item.submitted_at?new Date(item.submitted_at).toLocaleDateString('en-IN'):'—',
+      displayValue(item.student_name),
+      displayValue(item.register_number),
+      displayValue(item.admission_year),
+      displayValue(item.year_of_study),
+      displayValue(item.student_mobile),
+      displayValue(item.primary_parent_name)+(item.primary_parent_relation?' ('+item.primary_parent_relation+')':''),
+      displayValue(item.primary_parent_mobile)
+    ]);
+    pdf.autoTable({
+      startY:43,
+      head:[['S.No.','Submitted','Student Name','Register No.','Batch','Year','Student Mobile','Parent / Guardian','Parent Mobile']],
+      body,
+      theme:'grid',
+      styles:{font:'helvetica',fontSize:7,cellPadding:2,overflow:'linebreak',valign:'middle'},
+      headStyles:{fillColor:[7,55,80],textColor:255,fontStyle:'bold'},
+      alternateRowStyles:{fillColor:[240,247,250]},
+      margin:{left:10,right:10,bottom:12},
+      columnStyles:{
+        0:{cellWidth:10},1:{cellWidth:19},2:{cellWidth:40},3:{cellWidth:25},
+        4:{cellWidth:15},5:{cellWidth:14},6:{cellWidth:25},7:{cellWidth:42},8:{cellWidth:25}
+      },
+      didDrawPage:(data)=>{
+        pdf.setFontSize(7);
+        pdf.setTextColor(100);
+        pdf.text('Page '+data.pageNumber,pdf.internal.pageSize.getWidth()-12,pdf.internal.pageSize.getHeight()-5,{align:'right'});
+      }
+    });
+    const batchName=batch?'Batch_'+batch:'All_Batches';
+    pdf.save('IGMCRI_Student_Register_'+batchName+'_'+new Date().toISOString().slice(0,10)+'.pdf');
+    status('Downloaded PDF: '+all.length+' student record(s). Keep this file confidential.');
+  }catch(error){
+    status(error.message||'PDF export failed. Check your connection and authorization.',true);
+    console.error('PDF export failed',error);
+  }finally{
+    btn.disabled=false;
+    btn.textContent='Download PDF';
   }
 });
 
