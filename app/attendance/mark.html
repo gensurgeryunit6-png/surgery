@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="igmcri-build" content="1796625547"><meta name="robots" content="noindex">
+<meta name="igmcri-build" content="1796627188"><meta name="robots" content="noindex">
 <title>Mark attendance · Department of General Surgery · IGMCRI</title>
 <style>
 :root{--navy:#0F2F40;--teal:#0E7C86;--tint:#E6F4F1;--ink:#14212B;--ink3:#5B6B76;--line:#D9E2E7;--err:#B3261E;--errt:#FCEDEA;--bg:#F3F6F8}
@@ -11,8 +11,8 @@ main{max-width:520px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-lef
 .ses b{display:block;font-size:19px}.ses .tp{color:var(--ink);margin:4px 0 10px;font-size:15px}
 .ses dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:14px}.ses dt{color:var(--ink3)}.ses dd{margin:0;font-weight:600}
 label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
-input{width:100%;font:inherit;font-size:18px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
-input:focus{outline:3px solid rgba(14,124,134,.25);border-color:var(--teal)}
+input,select{width:100%;font:inherit;font-size:18px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:3px solid rgba(14,124,134,.25);border-color:var(--teal)}
 #code{letter-spacing:.5em;text-align:center;font-size:26px;font-weight:800}
 .btn{display:block;width:100%;margin-top:18px;border:0;border-radius:12px;background:var(--teal);color:#fff;font:inherit;font-weight:800;font-size:17px;padding:16px;cursor:pointer;letter-spacing:.03em}
 .btn[disabled]{opacity:.6}.msg{margin-top:12px;border-radius:10px;padding:11px 13px;font-size:14.5px;line-height:1.4}.msg.err{background:var(--errt);color:var(--err)}.msg.info{background:#FFF6E0;color:#6B4A00}
@@ -26,9 +26,12 @@ input:focus{outline:3px solid rgba(14,124,134,.25);border-color:var(--teal)}
 <div class="card ses" id="ses"><b>Loading the session…</b></div>
 <form class="card hide" id="f" novalidate>
 <p class="note hide" id="passNote" style="margin:0 0 4px;color:#0B5A4C;font-weight:600"></p>
-<label for="reg">Student register number</label><input id="reg" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" maxlength="20" placeholder="e.g. 22MB001">
-<div id="nameW" class="hide"><label for="name">Your full name</label><input id="name" autocomplete="name" maxlength="80" placeholder="As in college records">
-<p class="note">Your register number is not on the class list yet. Enter your name and the faculty will verify it.</p></div>
+<label for="bat">Batch</label><select id="bat"></select>
+<div id="pickW"><label for="stu">Your name</label><select id="stu"><option value="">Select your name</option></select>
+<p class="note">Name not in the list? Report to the Department of General Surgery office.</p></div>
+<div id="manW" class="hide"><label for="reg">Student register number</label><input id="reg" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" maxlength="20" placeholder="e.g. 22MB001">
+<label for="name">Your full name</label><input id="name" autocomplete="name" maxlength="80" placeholder="As in college records">
+<p class="note">The class list for this batch is not available yet, so the faculty will verify your entry. Report to the department office if your name is missing.</p></div>
 <label for="code">4-digit session code</label><input id="code" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="one-time-code" placeholder="••••">
 <p class="note">The code is shown by the faculty in class. It is different from the QR code.</p>
 <button class="btn" id="go" type="submit">MARK ATTENDANCE</button>
@@ -41,12 +44,15 @@ input:focus{outline:3px solid rgba(14,124,134,.25);border-color:var(--teal)}
 <script>
 (function(){
 var $=function(i){return document.getElementById(i);},API=(window.IGMCRI_CONFIG||{}).api||'',Q=new URLSearchParams(location.search),T=Q.get('s')||'',K=Q.get('k')||'',PASS='',PASS_AT=0;
+var BATCHES=['2025 Batch · Phase 2','2024 Batch · Phase 3 Part 1','2023 Batch · Phase 3 Part 2','2022 Batch · Phase 3 Part 2','CRRI / Interns','Postgraduates'],ROSTER={},DV='';
+try{if(K&&history.replaceState)history.replaceState(null,'',location.pathname+'?s='+T);}catch(e){}   // a copied address has no live key
+try{DV=localStorage.getItem('igmcri-dev')||'';if(!DV){DV=(Date.now().toString(36)+Math.random().toString(36).slice(2,12));localStorage.setItem('igmcri-dev',DV);}}catch(e){}
 var esc=function(v){return String(v==null?'':v).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
 function dmy(d){return d?d.slice(8,10)+'-'+d.slice(5,7)+'-'+d.slice(0,4):'';}
 function t12(t){if(!t)return '';var h=+t.slice(0,2),m=t.slice(3,5);return ((h%12)||12)+':'+m+(h<12?' AM':' PM');}
 function stop(h,p){$('f').classList.add('hide');$('stopH').textContent=h;$('stopP').textContent=p||'';$('stop').classList.remove('hide');}
 function msg(t,k){var m=$('msg');m.textContent=t;m.className='msg '+(k||'err');}
-try{var last=localStorage.getItem('igmcri-att-reg');if(last)$('reg').value=last;}catch(e){}
+
 if(!/^[a-f0-9]{40}$/.test(T)){$('ses').innerHTML='<b>Invalid attendance link</b>';stop('Scan the QR code again','This link is incomplete. Scan the QR code shown in class.');return;}
 fetch(API+'?action=attSession&t='+T+(K?'&k='+encodeURIComponent(K):''),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
   if(!j.ok){$('ses').innerHTML='<b>Session not found</b>';stop('This QR code is not valid','Scan the QR code shown in class again.');return;}
@@ -57,19 +63,29 @@ fetch(API+'?action=attSession&t='+T+(K?'&k='+encodeURIComponent(K):''),{cache:'n
   if(s.status!=='active'){stop(s.status==='expired'?'This session has ended':'This session is closed','Attendance can no longer be marked for this session.');return;}
   if(j.qr==='expired'){stop('This QR code has expired','The QR on the screen changes every 15 seconds. Scan the one showing now — a photo or a forwarded link will not work.');return;}
   if(j.pass){PASS=j.pass;PASS_AT=Date.now();$('passNote').textContent='Scan accepted — mark your attendance within '+(j.pass_minutes||5)+' minutes.';$('passNote').classList.remove('hide');}
-  $('f').classList.remove('hide');($('reg').value?$('code'):$('reg')).focus();
+  ROSTER=j.roster||{};var bl=BATCHES.slice();Object.keys(ROSTER).forEach(function(b){if(bl.indexOf(b)<0)bl.push(b);});
+  var lastB='',lastR='';try{lastB=localStorage.getItem('igmcri-att-batch')||'';lastR=localStorage.getItem('igmcri-att-reg')||'';}catch(e){}
+  $('bat').innerHTML='<option value="">Select your batch</option>'+bl.map(function(b){return '<option>'+esc(b)+'</option>';}).join('');
+  $('bat').value=bl.indexOf(lastB)>=0?lastB:(bl.indexOf(s.batch)>=0?s.batch:'');fillNames(lastR);
+  $('f').classList.remove('hide');($('bat').value?($('stu').value||$('reg').value?$('code'):($('manW').classList.contains('hide')?$('stu'):$('reg'))):$('bat')).focus();
 }).catch(function(){$('ses').innerHTML='<b>Could not load the session</b>';stop('No connection','Check your internet connection and scan the QR code again.');});
 $('code').addEventListener('input',function(){this.value=this.value.replace(/\D/g,'').slice(0,4);});
-$('reg').addEventListener('input',function(){$('nameW').classList.add('hide');});
+function fillNames(pick){var b=$('bat').value,L=ROSTER[b]||[];
+  $('stu').innerHTML='<option value="">'+(b?'Select your name':'Select your batch first')+'</option>'+L.map(function(x){return '<option value="'+esc(x[0])+'">'+esc(x[1])+' · '+esc(x[0])+'</option>';}).join('');
+  var man=!!b&&!L.length;$('pickW').classList.toggle('hide',man);$('manW').classList.toggle('hide',!man);
+  if(pick&&L.some(function(x){return x[0]===pick;}))$('stu').value=pick;else if(man&&pick)$('reg').value=pick;}
+$('bat').addEventListener('change',function(){fillNames('');$('msg').className='msg hide';});
 $('f').addEventListener('submit',function(e){e.preventDefault();
-  var reg=$('reg').value.trim().toUpperCase().replace(/\s+/g,''),code=$('code').value,name=$('name').value.trim(),needName=!$('nameW').classList.contains('hide');
-  if(!/^[A-Z0-9\/\-]{3,20}$/.test(reg)){msg('Enter your register number (letters and numbers only).');$('reg').focus();return;}
+  var man=!$('manW').classList.contains('hide'),needName=man,reg=man?$('reg').value.trim().toUpperCase().replace(/\s+/g,''):$('stu').value,code=$('code').value,name=$('name').value.trim();
+  if(!$('bat').value){msg('Select your batch.');$('bat').focus();return;}
+  if(!man&&!reg){msg('Select your name from the list. If it is not there, report to the department office.');$('stu').focus();return;}
+  if(man&&!/^[A-Z0-9\/\-]{3,20}$/.test(reg)){msg('Enter your register number (letters and numbers only).');$('reg').focus();return;}
   if(needName&&name.length<3){msg('Enter your full name.');$('name').focus();return;}
   if(!/^\d{4}$/.test(code)){msg('Enter the 4-digit session code shown in class.');$('code').focus();return;}
   $('go').disabled=true;$('go').textContent='Marking…';
-  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'attMark',t:T,reg:reg,code:code,name:needName?name:'',pass:PASS})})
+  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'attMark',t:T,reg:reg,code:code,name:needName?name:'',pass:PASS,dv:DV})})
   .then(function(r){return r.json();}).then(function(j){
-    if(j.ok){try{localStorage.setItem('igmcri-att-reg',reg);}catch(e){}
+    if(j.ok){try{localStorage.setItem('igmcri-att-reg',reg);localStorage.setItem('igmcri-att-batch',$('bat').value);}catch(e){}
       $('f').classList.add('hide');$('done').classList.remove('hide');
       $('doneH').textContent=j.duplicate?'ATTENDANCE ALREADY RECORDED':'ATTENDANCE RECORDED SUCCESSFULLY';
       $('dName').textContent=j.name+' · '+reg;$('dSes').textContent=j.title;
@@ -77,7 +93,8 @@ $('f').addEventListener('submit',function(e){e.preventDefault();
       $('dNote').textContent=j.verified===false?'Your register number is not on the class list, so the faculty will verify this entry.':'';return;}
     var E={wrong_code:'Incorrect session code.'+(j.left!=null?(j.left>0?' '+j.left+' attempt'+(j.left>1?'s':'')+' left.':' This was the last attempt.'):''),too_many_attempts:'Too many incorrect codes. Try again after 10 minutes or ask the faculty.',session_locked:'Too many incorrect attempts on this session. Ask the faculty for help.',
       not_in_roster:'',bad_name:'Enter your full name.',bad_reg:'Check your register number.',bad_code_format:'Enter the 4-digit code.',not_found:'This session no longer exists.'};
-    if(j.error==='not_in_roster'){$('nameW').classList.remove('hide');msg('Register number '+reg+' is not on the class list. Check it, or enter your name below to be verified by the faculty.','info');$('name').focus();return;}
+    if(j.error==='not_in_roster'){msg('Enter your full name as well.','info');$('name').focus();return;}
+    if(j.error==='device_used'){stop('Already marked from this phone','This phone has already marked attendance for another student in this session. Each student must mark from their own phone.');return;}
     if(j.error==='scan_expired'){stop('Your scan has expired','You have 5 minutes after scanning to mark attendance. Scan the QR on the screen again.');return;}
     if(j.error==='closed'){stop(j.status==='expired'?'This session has ended':'This session is closed','Attendance can no longer be marked for this session.');return;}
     msg(E[j.error]||'Could not mark attendance. Try again.');if(j.error==='wrong_code'){$('code').value='';$('code').focus();}
