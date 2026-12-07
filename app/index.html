@@ -4764,6 +4764,11 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 #mApp .ma-cal button.vac{background:rgba(14,124,134,.13)}
 #mApp .ma-cal button.cw{box-shadow:inset 0 0 0 2px rgba(14,124,134,.5)}
 #mApp .ma-cal-lg b.vac{background:rgba(14,124,134,.35)}
+
+#mApp a.ma-tile{text-decoration:none;color:inherit}
+#mApp .ma-tile.ma-att .nm{letter-spacing:.03em}
+#mApp a.ma-sessatt{text-decoration:none;color:inherit;margin-top:10px}
+#mApp a.ma-sessatt .u{background:#0F2F40;color:#fff}
 </style>
 <style id="admin-app">/* ==== Admin sheets + new home/menu widgets (phone) ==== */
 #maSheet{display:none}
@@ -5935,6 +5940,10 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
       .catch(function(){CNT.busy=false;CNT.at=Date.now();});
   }
   setInterval(function(){if(!document.hidden)countsFetch(false);},30000);
+  /* Session attendance tile: public numbers only (active sessions, attendance marked today) */
+  function attFetch(){var api=(window.IGMCRI_CONFIG&&window.IGMCRI_CONFIG.api)||'';if(!api)return;
+    fetch(api+'?action=attCounts&t='+Date.now()).then(function(r){return r.json();}).then(function(j){if(!j||!j.ok)return;var sig=JSON.stringify(j);if(sig!==JSON.stringify(window.IGMCRI_ATT||null)){window.IGMCRI_ATT={active:j.active,today:j.today,sessionsToday:j.sessionsToday};if(window.MApp&&MApp.refresh)MApp.refresh();}}).catch(function(){});}
+  setInterval(function(){if(!document.hidden)attFetch();},20000);window.addEventListener('load',function(){setTimeout(attFetch,1200);});
   window.addEventListener('load',function(){setTimeout(function(){countsFetch(true);},800);});
   function csvOf(rows){
     if(!rows.length)return '';var keys=[];rows.forEach(function(r){Object.keys(r).forEach(function(k){if(keys.indexOf(k)<0)keys.push(k);});});
@@ -6509,6 +6518,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
   var tagTxt=function(a){return a==='REVIEW'?'CHECK':(a||'');};
 
   var REGISTERS=[
+    {link:'attendance/faculty.html',name:'Session attendance',icon:'fa-qrcode',att:1,c:'indigo'},
     {id:'regdash',name:'Dressing',icon:'fa-notes-medical',stat:'dressing',c:'teal'},
     {id:'regdash',name:'Library',icon:'fa-book',stat:'library',c:'amber'},
     {id:'regdash',name:'Endoscopy',icon:'fa-microscope',stat:'endoscopy',c:'purple'},
@@ -6581,6 +6591,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
     var du=window.MAdmin?(MAdmin.dutyFor?MAdmin.dutyFor(t):MAdmin.dutyOn?MAdmin.dutyOn(t):null):null;
     var NH=(window.IGMCRI_HOLIDAYS||[]).filter(function(x){return x.date>=t;})[0];
     var duty='<button type="button" class="ma-duty'+(du&&du.unit?' u'+esc(du.unit):'')+'" data-admin="roster" data-arg="{}"><span class="u">'+(du?esc(du.unit):'<i class="fas fa-clipboard-list"></i>')+'</span><span>'+(du?'<b>On duty today'+(du.planned?' · from unit rota':'')+'</b>'+esc([du.jr,du.duty].filter(Boolean).join(' · '))+'<small>On call: '+esc(du.senior||'—')+'</small>':'<b>Duty roster</b><small>Tap to see this month’s roster</small>')+'</span><i class="fas fa-chevron-right"></i></button>';
+    var A=window.IGMCRI_ATT;duty+='<a class="ma-duty ma-sessatt" href="attendance/faculty.html"><span class="u"><i class="fas fa-qrcode"></i></span><span><b>SESSION ATTENDANCE</b><small>'+(A?(A.active===1?'1 active session':A.active+' active sessions')+' · '+A.today+' marked today':'QR + 4-digit code · for faculty')+'</small></span><i class="fas fa-chevron-right"></i></a>';
     var leave='<button type="button" class="ma-leave" data-admin="calendar" data-arg="{}"><i class="fas fa-plane-departure"></i><span>'+(lv.length?'On leave today: '+lv.map(function(x){return esc(x.name);}).join(', '):'No one on leave today')+(NH?'<small class="ma-nh">Next holiday: '+esc(NH.name)+(NH.type==='RH'?' (RH)':'')+', '+esc(new Date(NH.date+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'}))+'</small>':'')+'</span><i class="fas fa-chevron-right"></i></button>';
     if(!ev.length){box.innerHTML=duty+'<div class="ma-empty">No academic sessions scheduled today.</div>'+leave;return;}
     box.innerHTML=duty+leave+'<div class="ma-today">'+ev.map(function(x){
@@ -6591,6 +6602,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 
   function renderTiles(){
     var tilesHtml=REGISTERS.map(function(r){
+      if(r.att){var A=window.IGMCRI_ATT;return '<a class="ma-tile ma-att c-'+(r.c||'indigo')+'" href="'+r.link+'"><div class="top"><span class="ic"><i class="fas '+r.icon+'"></i></span><span class="cnt'+(A&&A.active?'':' zero')+'">'+(A?A.active:'–')+'</span></div><div><div class="nm">SESSION ATTENDANCE</div><div class="sb">'+(A?(A.active===1?'1 active session':A.active+' active sessions')+' · '+A.today+' marked today':'QR + 4-digit code')+'</div></div></a>';}
       var lc=window.IGMCRI_COUNTS&&r.stat&&window.IGMCRI_COUNTS[r.stat],st=window.IGMCRI_STATS&&r.stat&&window.IGMCRI_STATS[r.stat];
       var c=lc?lc.today:st?st.today:(r.stat?'–':null);
       return '<button type="button" class="ma-tile c-'+(r.c||'teal')+'" data-open="'+r.id+'"><div class="top"><span class="ic"><i class="fas '+r.icon+'"></i></span>'+
@@ -7024,6 +7036,11 @@ html.dk-on #maSheet{z-index:200}
 #dDesk .dk-hol.vac{background:rgba(14,124,134,.12);color:#0b5960;border-radius:8px;padding:6px 8px;margin:6px 0;font-size:12.5px;font-weight:600}
 #dDesk .dk-hol.vac small{font-weight:500}
 #dDesk b.vac{background:rgba(14,124,134,.35)!important}
+
+#dDesk .dk-sess{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;padding:12px 14px!important}
+#dDesk .dk-sess .ic{width:40px;height:40px;border-radius:10px;background:#0F2F40;color:#fff;display:grid;place-items:center;font-size:18px;flex:0 0 auto}
+#dDesk .dk-sess .tx{flex:1;min-width:0}#dDesk .dk-sess b{display:block;font-size:13.5px;letter-spacing:.06em}#dDesk .dk-sess small{color:#5B6B76;font-size:12.5px}
+#dDesk .dk-sess .go{font-weight:700;color:#0E7C86;font-size:13px}#dDesk .dk-sess:hover{box-shadow:0 0 0 2px rgba(14,124,134,.35)}
 </style>
 <script>/* ==== IGMCRI desktop dashboard (≥ 761px): Navy live layout ====
    Same data and functions as the phone app; different layout. */
@@ -7061,6 +7078,7 @@ html.dk-on #maSheet{z-index:200}
         '<div class="dk-ticker" aria-label="Upcoming sessions"><div class="dk-track" id="dkTicker"></div></div>'+
         '<button type="button" class="dk-duty" id="dkDuty" data-dk="roster"></button>'+
         '<div class="dk-two"><div class="dk-card" id="dkLeave"></div><div class="dk-card dk-counts" id="dkCounts"></div></div>'+
+        '<a class="dk-card dk-sess" id="dkSess" href="attendance/faculty.html" aria-label="Session attendance"></a>'+
         '<section class="dk-card dk-att" id="dkAtt" aria-label="UG attendance"></section>'+
         '<div class="dk-links"><button type="button" data-dk="regdash">Register dashboard ›</button><button type="button" data-dk="downloads">Downloads ›</button></div>'+
       '</div><section class="dk-cal" aria-label="Department calendar"><div class="dk-calhead"><h2 id="dkMonth"></h2><div class="dk-calbtn"><button type="button" data-dk="prev" aria-label="Previous">‹</button><button type="button" data-dk="today">Today</button><button type="button" data-dk="next" aria-label="Next">›</button><button type="button" data-dk="view:month" id="dkVm">Month</button><button type="button" data-dk="view:week" id="dkVw">Week</button></div></div>'+
@@ -7182,6 +7200,7 @@ html.dk-on #maSheet{z-index:200}
     document.getElementById('dkLeave').innerHTML='<span class="lb">On leave</span><b>'+(lv.length?esc(lv.map(function(x){return x.name;}).join(', ')):'No one on leave')+'</b><small>'+(H?'Next holiday: '+esc(H.name)+(H.type==='RH'?' (RH)':'')+', '+esc(new Date(H.date+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'})):'')+'</small>';
     var C=(window.MApp&&MApp.counts)?MApp.counts():[];
     var ord=['dressing','endoscopy','usg'];C=C.filter(function(c){return ord.indexOf(c.stat)>=0;}).sort(function(a,b){return ord.indexOf(a.stat)-ord.indexOf(b.stat);});
+    var A=window.IGMCRI_ATT,se=document.getElementById('dkSess');if(se)se.innerHTML='<span class="ic"><i class="fas fa-qrcode"></i></span><span class="tx"><b>SESSION ATTENDANCE</b><small>'+(A?(A.active===1?'1 active session':A.active+' active sessions')+' · '+A.today+' marked today':'QR + 4-digit code · faculty')+'</small></span><span class="go">Open ›</span>';
     document.getElementById('dkCounts').innerHTML=C.map(function(c){return '<button type="button" data-dk="regdash" title="'+esc(c.name)+' · today"><b>'+esc(c.today)+'</b><small>'+esc(c.name)+'</small></button>';}).join('')+'<span class="dk-cnote">'+(C.some(function(c){return c.live;})?'<i class="dk-ldot"></i>Live · patients registered today':'Loading live counts…')+'</span>';
     var sg=document.getElementById('dkSign');sg.innerHTML=window.IGMCRI_USER?'<i class="fas fa-sign-out-alt"></i> Sign out':'<i class="fas fa-sign-in-alt"></i> Sign in';sg.title=window.IGMCRI_USER||'Sign in for patient records and editing';
   }

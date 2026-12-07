@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="igmcri-build" content="1796624009"><meta name="robots" content="noindex">
+<title>Mark attendance · Department of General Surgery · IGMCRI</title>
+<style>
+:root{--navy:#0F2F40;--teal:#0E7C86;--tint:#E6F4F1;--ink:#14212B;--ink3:#5B6B76;--line:#D9E2E7;--err:#B3261E;--errt:#FCEDEA;--bg:#F3F6F8}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
+header{background:var(--navy);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px 18px;text-align:center}
+header .k{font-size:12px;letter-spacing:.12em;opacity:.8;text-transform:uppercase}header h1{margin:4px 0 0;font-size:18px;line-height:1.3}
+main{max-width:520px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left)) 40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 4px 18px rgba(15,47,64,.06)}
+.ses b{display:block;font-size:19px}.ses .tp{color:var(--ink);margin:4px 0 10px;font-size:15px}
+.ses dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:14px}.ses dt{color:var(--ink3)}.ses dd{margin:0;font-weight:600}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+input{width:100%;font:inherit;font-size:18px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus{outline:3px solid rgba(14,124,134,.25);border-color:var(--teal)}
+#code{letter-spacing:.5em;text-align:center;font-size:26px;font-weight:800}
+.btn{display:block;width:100%;margin-top:18px;border:0;border-radius:12px;background:var(--teal);color:#fff;font:inherit;font-weight:800;font-size:17px;padding:16px;cursor:pointer;letter-spacing:.03em}
+.btn[disabled]{opacity:.6}.msg{margin-top:12px;border-radius:10px;padding:11px 13px;font-size:14.5px;line-height:1.4}.msg.err{background:var(--errt);color:var(--err)}.msg.info{background:#FFF6E0;color:#6B4A00}
+.hide{display:none}.note{font-size:12.5px;color:var(--ink3);margin:10px 0 0;line-height:1.45}
+.ok{text-align:center;padding:26px 18px}.ok .tick{width:64px;height:64px;border-radius:50%;background:var(--tint);color:var(--teal);font-size:36px;line-height:64px;margin:0 auto 10px;font-weight:900}
+.ok h2{margin:0 0 12px;font-size:19px;letter-spacing:.02em;color:#0B5A4C}.ok p{margin:4px 0;font-size:15px}.ok .who{font-size:20px;font-weight:800}
+.stop{text-align:center;padding:26px 18px}.stop h2{margin:0 0 8px;font-size:18px}
+</style></head><body>
+<header><div class="k">IGMCRI · Puducherry</div><h1>DEPARTMENT OF GENERAL SURGERY – IGMCRI</h1></header>
+<main>
+<div class="card ses" id="ses"><b>Loading the session…</b></div>
+<form class="card hide" id="f" novalidate>
+<label for="reg">Student register number</label><input id="reg" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" maxlength="20" placeholder="e.g. 22MB001">
+<div id="nameW" class="hide"><label for="name">Your full name</label><input id="name" autocomplete="name" maxlength="80" placeholder="As in college records">
+<p class="note">Your register number is not on the class list yet. Enter your name and the faculty will verify it.</p></div>
+<label for="code">4-digit session code</label><input id="code" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="one-time-code" placeholder="••••">
+<p class="note">The code is shown by the faculty in class. It is different from the QR code.</p>
+<button class="btn" id="go" type="submit">MARK ATTENDANCE</button>
+<div class="msg hide" id="msg" role="alert"></div>
+</form>
+<div class="card ok hide" id="done" role="status"><div class="tick">✓</div><h2 id="doneH">ATTENDANCE RECORDED SUCCESSFULLY</h2><p class="who" id="dName"></p><p id="dSes"></p><p id="dTime"></p><p class="note" id="dNote"></p></div>
+<div class="card stop hide" id="stop"><h2 id="stopH"></h2><p class="note" id="stopP"></p></div>
+</main>
+<script src="../config.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);},API=(window.IGMCRI_CONFIG||{}).api||'',T=new URLSearchParams(location.search).get('s')||'';
+var esc=function(v){return String(v==null?'':v).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+function dmy(d){return d?d.slice(8,10)+'-'+d.slice(5,7)+'-'+d.slice(0,4):'';}
+function t12(t){if(!t)return '';var h=+t.slice(0,2),m=t.slice(3,5);return ((h%12)||12)+':'+m+(h<12?' AM':' PM');}
+function stop(h,p){$('f').classList.add('hide');$('stopH').textContent=h;$('stopP').textContent=p||'';$('stop').classList.remove('hide');}
+function msg(t,k){var m=$('msg');m.textContent=t;m.className='msg '+(k||'err');}
+try{var last=localStorage.getItem('igmcri-att-reg');if(last)$('reg').value=last;}catch(e){}
+if(!/^[a-f0-9]{40}$/.test(T)){$('ses').innerHTML='<b>Invalid attendance link</b>';stop('Scan the QR code again','This link is incomplete. Scan the QR code shown in class.');return;}
+fetch(API+'?action=attSession&t='+T,{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+  if(!j.ok){$('ses').innerHTML='<b>Session not found</b>';stop('This QR code is not valid','Scan the QR code shown in class again.');return;}
+  var s=j.session;
+  $('ses').innerHTML='<b>'+esc(s.title)+'</b>'+(s.topic?'<div class="tp">'+esc(s.topic)+'</div>':'<div class="tp"></div>')+
+    '<dl><dt>Faculty</dt><dd>'+esc(s.faculty)+'</dd><dt>Date</dt><dd>'+dmy(s.date)+'</dd><dt>Time</dt><dd>'+t12(s.start)+' – '+t12(s.end)+'</dd><dt>Batch</dt><dd>'+esc(s.batch)+'</dd></dl>';
+  window.__S=s;
+  if(s.status!=='active'){stop(s.status==='expired'?'This session has ended':'This session is closed','Attendance can no longer be marked for this session.');return;}
+  $('f').classList.remove('hide');($('reg').value?$('code'):$('reg')).focus();
+}).catch(function(){$('ses').innerHTML='<b>Could not load the session</b>';stop('No connection','Check your internet connection and scan the QR code again.');});
+$('code').addEventListener('input',function(){this.value=this.value.replace(/\D/g,'').slice(0,4);});
+$('reg').addEventListener('input',function(){$('nameW').classList.add('hide');});
+$('f').addEventListener('submit',function(e){e.preventDefault();
+  var reg=$('reg').value.trim().toUpperCase().replace(/\s+/g,''),code=$('code').value,name=$('name').value.trim(),needName=!$('nameW').classList.contains('hide');
+  if(!/^[A-Z0-9\/\-]{3,20}$/.test(reg)){msg('Enter your register number (letters and numbers only).');$('reg').focus();return;}
+  if(needName&&name.length<3){msg('Enter your full name.');$('name').focus();return;}
+  if(!/^\d{4}$/.test(code)){msg('Enter the 4-digit session code shown in class.');$('code').focus();return;}
+  $('go').disabled=true;$('go').textContent='Marking…';
+  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'attMark',t:T,reg:reg,code:code,name:needName?name:''})})
+  .then(function(r){return r.json();}).then(function(j){
+    if(j.ok){try{localStorage.setItem('igmcri-att-reg',reg);}catch(e){}
+      $('f').classList.add('hide');$('done').classList.remove('hide');
+      $('doneH').textContent=j.duplicate?'ATTENDANCE ALREADY RECORDED':'ATTENDANCE RECORDED SUCCESSFULLY';
+      $('dName').textContent=j.name+' · '+reg;$('dSes').textContent=j.title;
+      $('dTime').textContent=(j.duplicate?'Recorded at ':'Time: ')+dmy(String(j.time).slice(0,10))+' '+t12(String(j.time).slice(11,16));
+      $('dNote').textContent=j.verified===false?'Your register number is not on the class list, so the faculty will verify this entry.':'';return;}
+    var E={wrong_code:'Incorrect session code.'+(j.left!=null?(j.left>0?' '+j.left+' attempt'+(j.left>1?'s':'')+' left.':' This was the last attempt.'):''),too_many_attempts:'Too many incorrect codes. Try again after 10 minutes or ask the faculty.',session_locked:'Too many incorrect attempts on this session. Ask the faculty for help.',
+      not_in_roster:'',bad_name:'Enter your full name.',bad_reg:'Check your register number.',bad_code_format:'Enter the 4-digit code.',not_found:'This session no longer exists.'};
+    if(j.error==='not_in_roster'){$('nameW').classList.remove('hide');msg('Register number '+reg+' is not on the class list. Check it, or enter your name below to be verified by the faculty.','info');$('name').focus();return;}
+    if(j.error==='closed'){stop(j.status==='expired'?'This session has ended':'This session is closed','Attendance can no longer be marked for this session.');return;}
+    msg(E[j.error]||'Could not mark attendance. Try again.');if(j.error==='wrong_code'){$('code').value='';$('code').focus();}
+  }).catch(function(){msg('No connection. Check your internet and tap MARK ATTENDANCE again.');})
+  .finally(function(){$('go').disabled=false;$('go').textContent='MARK ATTENDANCE';});
+});
+})();
+</script>
+<script id="formver">(function(){try{var m=document.querySelector('meta[name="igmcri-build"]');if(!m||!window.fetch)return;fetch('../version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){if(j&&j.v&&j.v!==m.content){var k='igmcri-reloaded-'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');}catch(e){}location.reload();}}).catch(function(){});}catch(e){}})();</script>
+</body></html>
