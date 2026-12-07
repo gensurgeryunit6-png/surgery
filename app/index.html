@@ -5096,6 +5096,20 @@ html.as-open,html.as-open body{overflow:hidden}
 #attSpace .as-back:hover{background:rgba(255,255,255,.22)}
 #attSpace .as-new{color:#cfe3ee;padding:6px 8px;font-size:14px}
 #attSpace iframe{flex:1;width:100%;border:0;background:#f4f6f9}
+/* Internal assessment – paper correction allotment */
+.ia-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+@media(min-width:700px){.ia-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ia-t{width:100%;border-collapse:collapse;font-size:14px}
+.ia-t th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#5b6b78;text-align:left;padding:6px 6px;border-bottom:1px solid #dfe5ea}
+.ia-t td{padding:7px 6px;border-bottom:1px solid #eef1f4;vertical-align:middle}
+.ia-t td b{display:block;font-weight:600}.ia-t td small{color:#6b7a86;font-size:12px}
+.ia-t td.rg{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600;color:#0b3b5c}
+.ia-t tr.off td{opacity:.5}
+.ia-t input[type=checkbox]{width:20px;height:20px}
+.ia-t .ia-n{width:64px;padding:6px 8px;font:inherit;border:1px solid #cfd8df;border-radius:8px;text-align:center}
+.ia-t .ia-n.man{border-color:#0e7c86;background:#e8f6f7;font-weight:700}
+.ia-t td.mv{white-space:nowrap}.ia-t td.mv .sh-btn{padding:4px 9px;min-width:0}
+.ia-doc{background:#fff;padding:10px;font-family:"Times New Roman",serif;color:#000}
 </style>
 <script>/* Theatre Board layout tweaks: move KPI strip under the title, add an IST date block. */
 (function(){
@@ -5914,6 +5928,87 @@ html.as-open,html.as-open body{overflow:hidden}
     var b=new Blob(['﻿',html],{type:'application/msword'}),l=document.createElement('a');l.href=URL.createObjectURL(b);l.download=name+'.doc';document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(l.href);},2000);
     if(kind==='wa')window.open('https://wa.me/?text='+encodeURIComponent('Department of Surgery – duty roster '+MONTHS[+m.slice(5,7)-1]+' '+m.slice(0,4)+'\n(File downloaded: '+name+'.doc – attach it in WhatsApp)'),'_blank');
   }
+  /* ---------- Internal assessment: paper (answer script) correction allotment ----------
+     Faculty come from the duty-roster units (HOD and anyone kept off the roster excluded).
+     Scripts are split into consecutive number ranges, as equal as possible; the order rotates by one
+     for every new allotment so the extra script and the first bundle move down the list. Saved list syncs
+     through the Roster tab (key IA) like the duty roster. */
+  var IA_SEED={id:'ia-2023-theory',title:'Internal assessment – Theory',batch:'2023',date:'2026-12-07',first:1,last:179,by:'Department',updated:'2026-12-07T12:40:00',
+    rows:[['Viswanathan',1,8],['Indrajit',9,20],['Mima',21,35],['Selva',36,47],['Elan',48,58],['Ashley',59,70],['Kapil',71,80],['Keerthi',81,91],['Basava',92,101],['Jawahar',102,112],['Pradeep',113,122],['Ganesan',123,133],['Ram',134,143],['Adam',144,153],['Sri',154,163],['Ray',164,173],['Govardhan',174,179]].map(function(r){return {n:r[0],from:r[1],to:r[2]};})};
+  var IA_BATCHES=['2022','2023','2024','2025'];
+  var IA_EXAMS=['Internal assessment – Theory','Internal assessment – Theory Paper I','Internal assessment – Theory Paper II','Model examination – Theory','Part completion test','Revision test'];
+  function IA(){var d=load();if(!d.ia){d.ia={updated:'',list:[JSON.parse(JSON.stringify(IA_SEED))]};save();}if(!d.ia.list)d.ia.list=[];return d.ia;}
+  function iaPush(){if(!window.IGMCRI_API||!window.IGMCRI_USER)return;window.IGMCRI_API('rosterSave',{key:'IA',data:JSON.stringify(IA()),status:''}).catch(function(){});}
+  function iaSave(){var a=IA();a.updated=new Date().toISOString();a.list.sort(function(x,y){return (y.date||'').localeCompare(x.date||'');});save();iaPush();}
+  function iaUnit(n){var U=R().setup.units,f='';UNITS.forEach(function(u){['duty','senior'].forEach(function(k){if(!f&&(U[u]&&U[u][k]||[]).some(function(x){return norm(x)===norm(n);}))f=u;});});return f;}
+  function iaPool(){var U=R().setup.units,out=[];UNITS.forEach(function(u){['duty','senior'].forEach(function(k){(U[u]&&U[u][k]||[]).forEach(function(n){if(!/simon/i.test(n)&&out.indexOf(n)<0)out.push(n);});});});return out;}
+  function iaOrder(){   /* last allotment's order rotated by one, then anyone new from the units */
+    var L=IA().list,pool=iaPool(),last=L.slice().sort(function(x,y){return ((y.date||'')+(y.updated||'')).localeCompare((x.date||'')+(x.updated||''));})[0];
+    var o=last?last.rows.map(function(r){return r.n;}).filter(function(n){return pool.some(function(p){return norm(p)===norm(n);});}):[];
+    if(o.length>1)o=o.slice(1).concat(o[0]);
+    pool.forEach(function(p){if(!o.some(function(n){return norm(n)===norm(p);}))o.push(p);});return o;}
+  function iaSplit(d){   /* d:{first,last,order,off:{},man:{}} -> rows with ranges */
+    var on=d.order.filter(function(n){return !d.off[n];}),tot=Math.max(0,(+d.last||0)-(+d.first||1)+1),fixed=0,free=[];
+    on.forEach(function(n){var m=d.man[n];if(m!==undefined&&m!==''&&!isNaN(+m))fixed+=Math.max(0,+m);else free.push(n);});
+    var rest=Math.max(0,tot-fixed),base=free.length?Math.floor(rest/free.length):0,extra=free.length?rest-base*free.length:0,at=+d.first||1,rows=[];
+    on.forEach(function(n){var m=d.man[n],c=(m!==undefined&&m!==''&&!isNaN(+m))?Math.max(0,+m):base+(free.indexOf(n)<extra?1:0);
+      rows.push({n:n,from:c?at:'',to:c?at+c-1:'',c:c,man:m!==undefined&&m!==''});at+=c;});
+    return {rows:rows,tot:tot,used:at-(+d.first||1)};}
+  function iaName(n){return fullDr(n,iaUnit(n));}
+  function iaRange(r){return r.from===''||r.from==null?'—':(r.from===r.to?String(r.from):r.from+' – '+r.to);}
+  function iaCount(r){return r.from===''||r.from==null?0:r.to-r.from+1;}
+  function iaDoc(x){
+    return '<div class="ro-head"><div class="ro-i">Indira Gandhi Medical College &amp; Research Institute</div><div class="ro-d">Department of Surgery: Paper correction allotment</div><div class="ro-d" style="border-top:1px solid #000">'+esc(x.title)+' · '+esc(x.batch)+' batch · '+esc(fmtDate(x.date))+' · Answer scripts '+x.first+' – '+x.last+' ('+(x.last-x.first+1)+')</div></div>'+
+      '<table class="ro-t"><thead><tr><th>S.NO</th><th>NAME OF THE FACULTY</th><th>UNIT</th><th>ANSWER SCRIPT NOS.</th><th>NO. OF SCRIPTS</th><th>SIGNATURE</th></tr></thead><tbody>'+
+      x.rows.map(function(r,i){return '<tr><td>'+(i+1)+'</td><td>'+esc(iaName(r.n))+'</td><td>'+esc(iaUnit(r.n))+'</td><td>'+esc(iaRange(r))+'</td><td>'+iaCount(r)+'</td><td style="width:22%"></td></tr>';}).join('')+'</tbody></table>'+RSIGN;}
+  function iaText(x){return '*Paper correction allotment*\n'+x.title+' · '+x.batch+' batch · '+fmtDate(x.date)+'\nAnswer scripts '+x.first+'–'+x.last+'\n\n'+x.rows.map(function(r,i){return (i+1)+'. '+iaName(r.n)+' — '+iaRange(r).replace(' – ','–')+' ('+iaCount(r)+')';}).join('\n')+'\n\n— Department of General Surgery, IGMCRI';}
+  function iaExport(kind,x){
+    var html='<html><head><meta charset="utf-8"><title>Paper correction allotment</title><style>body{font-family:"Times New Roman",serif;color:#000}'+RO_CSS+'.ro-t td{padding:6px}@page{size:A4;margin:14mm}</style></head><body>'+iaDoc(x)+'</body></html>',name='Paper_Correction_'+x.batch+'_'+String(x.title).replace(/[^A-Za-z0-9]+/g,'_')+'_'+x.date;
+    if(kind==='html'){var w=window.open('','_blank');if(w){w.document.write(html);w.document.close();setTimeout(function(){try{w.print();}catch(e){}},400);}return;}
+    if(kind==='doc'){var b=new Blob(['﻿',html],{type:'application/msword'}),l=document.createElement('a');l.href=URL.createObjectURL(b);l.download=name+'.doc';document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(l.href);},2000);return;}
+    if(kind==='wa'){window.open('https://wa.me/?text='+encodeURIComponent(iaText(x)),'_blank');return;}
+    if(kind==='copy'){var t=iaText(x);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){msg('Copied — paste it in WhatsApp or email.',true);}).catch(function(){msg('Could not copy on this device.');});}
+  }
+  var iaCan=function(){return !!(window.IGMCRI_USER||window.IGMCRI_PREVIEW);};
+  SCREENS.ia=function(){
+    var L=IA().list;
+    var body='<div class="sh-card"><b>Paper correction allotment</b><div class="sh-foot" style="margin:4px 0 0">Answer scripts are split among the faculty in the duty-roster units, in number order, as evenly as possible. Each new allotment moves the list on by one, like the duty roster.</div></div>'+
+      (iaCan()?'<button type="button" class="sh-btn primary wide" data-go="iaEdit" data-arg="{}" style="margin:12px 0"><i class="fas fa-magic"></i> New allotment</button>':'<p class="sh-foot">Sign in to make a new allotment.</p>')+
+      (L.length?L.map(function(x){return row({t:esc(x.title)+' · '+esc(x.batch)+' batch',s:esc(fmtDate(x.date))+' · scripts '+x.first+'–'+x.last+' · '+x.rows.length+' faculty',ic:'<i class="fas fa-file-signature"></i>',attrs:'data-go="iaView" data-arg=\''+esc(JSON.stringify({id:x.id}))+'\'',r:'<i class="fas fa-chevron-right"></i>'});}).join(''):empty('No allotments yet.'))+
+      '<div class="sh-msg" role="status"></div>';
+    return {title:'Internal assessment',body:body};
+  };
+  SCREENS.iaView=function(a){
+    var x=IA().list.filter(function(y){return y.id===a.id;})[0];if(!x)return {title:'Allotment',body:empty('This allotment was removed.')};
+    var body='<div class="ro-wrap ia-doc">'+iaDoc(x)+'</div>'+
+      '<div class="sh-actions" style="margin-top:12px"><button type="button" class="sh-btn" data-iaexp="html"><i class="fas fa-print"></i> Print / PDF</button><button type="button" class="sh-btn" data-iaexp="doc"><i class="fas fa-file-word"></i> Word</button><button type="button" class="sh-btn" data-iaexp="wa"><i class="fab fa-whatsapp"></i> WhatsApp</button><button type="button" class="sh-btn" data-iaexp="copy"><i class="fas fa-copy"></i> Copy list</button></div>'+
+      (iaCan()?'<button type="button" class="sh-btn wide" data-go="iaEdit" data-arg=\''+esc(JSON.stringify({id:x.id}))+'\' style="margin-top:12px"><i class="fas fa-pen"></i> Edit this allotment</button>'+
+        '<div class="sh-confirm" id="cf_iadel" hidden><p>Delete this allotment?</p><button type="button" class="sh-btn danger" data-iadel="'+esc(x.id)+'">Yes, delete</button> <button type="button" class="sh-btn" data-iacx="1">Cancel</button></div>'+
+        '<button type="button" class="sh-btn wide subtle" data-askdel="iadel"><i class="fas fa-trash"></i> Delete</button>':'')+
+      '<div class="sh-msg" role="status"></div><p class="sh-foot">Saved '+esc(x.updated?new Date(x.updated).toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'')+(x.by?' · '+esc(x.by):'')+'</p>';
+    return {title:esc(x.batch)+' batch · allotment',body:body};
+  };
+  SCREENS.iaEdit=function(a){
+    if(!a.d){var old=a.id&&IA().list.filter(function(y){return y.id===a.id;})[0];
+      if(old){var man={};old.rows.forEach(function(r){man[r.n]=iaCount(r);});a.d={id:old.id,title:old.title,batch:old.batch,date:old.date,first:old.first,last:old.last,order:old.rows.map(function(r){return r.n;}),off:{},man:man};
+        iaPool().forEach(function(p){if(!a.d.order.some(function(n){return norm(n)===norm(p);})){a.d.order.push(p);a.d.off[p]=1;}});}
+      else a.d={title:IA_EXAMS[0],batch:'2024',date:today(),first:1,last:180,order:iaOrder(),off:{},man:{}};}
+    var d=a.d,S=iaSplit(d),bad=S.used!==S.tot;
+    var opt=function(L,v){return L.map(function(o){return '<option'+(o===v?' selected':'')+'>'+esc(o)+'</option>';}).join('');};
+    var body='<div class="sh-f"><label for="iaTitle">Examination</label><input id="iaTitle" list="iaExams" value="'+esc(d.title)+'"><datalist id="iaExams">'+IA_EXAMS.map(function(o){return '<option value="'+esc(o)+'">';}).join('')+'</datalist></div>'+
+      '<div class="ia-grid"><div class="sh-f"><label for="iaBatch">Batch</label><select id="iaBatch">'+opt(IA_BATCHES,d.batch)+'</select></div><div class="sh-f"><label for="iaDate">Date</label><input type="date" id="iaDate" value="'+esc(d.date)+'"></div>'+
+      '<div class="sh-f"><label for="iaFirst">First script no.</label><input id="iaFirst" type="number" min="1" inputmode="numeric" value="'+esc(d.first)+'"></div><div class="sh-f"><label for="iaLast">Last script no.</label><input id="iaLast" type="number" min="1" inputmode="numeric" value="'+esc(d.last)+'"></div></div>'+
+      '<p class="sh-foot" style="margin:2px 0 8px">'+S.tot+' scripts · '+S.rows.length+' faculty · about '+(S.rows.length?Math.round(S.tot/S.rows.length):0)+' each. Untick anyone on leave. Type a number to give someone a fixed count; the rest is shared equally. ↑ ↓ change the order.</p>'+
+      (bad?'<div class="vac-iss"><div class="bad"><i class="fas fa-exclamation-triangle"></i> The fixed counts add up to '+S.used+', but there are '+S.tot+' scripts. Change a count or clear one.</div></div>':'')+
+      '<div class="ro-wrap"><table class="ia-t"><thead><tr><th></th><th>Faculty</th><th>Scripts</th><th>No.</th><th></th></tr></thead><tbody>'+
+      d.order.map(function(n,i){var r=S.rows.filter(function(x){return x.n===n;})[0],off=!!d.off[n];
+        return '<tr class="'+(off?'off':'')+'"><td><input type="checkbox" data-iaon="'+esc(n)+'"'+(off?'':' checked')+' aria-label="Include '+esc(iaName(n))+'"></td><td><b>'+esc(iaName(n))+'</b><small>'+(iaUnit(n)?'Unit '+esc(iaUnit(n)):'')+(off?' · left out':'')+'</small></td>'+
+          '<td class="rg">'+(r?esc(iaRange(r)):'—')+'</td><td>'+(off?'':'<input type="number" min="0" inputmode="numeric" class="ia-n'+(r&&r.man?' man':'')+'" data-ian="'+esc(n)+'" value="'+(r?r.c:'')+'" aria-label="Scripts for '+esc(iaName(n))+'">')+'</td>'+
+          '<td class="mv"><button type="button" class="sh-btn small" data-iamv="'+i+'|-1" aria-label="Move up"'+(i?'':' disabled')+'>↑</button><button type="button" class="sh-btn small" data-iamv="'+i+'|1" aria-label="Move down"'+(i<d.order.length-1?'':' disabled')+'>↓</button></td></tr>';}).join('')+'</tbody></table></div>'+
+      '<div class="sh-actions" style="margin-top:10px"><button type="button" class="sh-btn" data-iaeven="1"><i class="fas fa-balance-scale"></i> Share equally again</button><button type="button" class="sh-btn" data-iarot="1"><i class="fas fa-sync"></i> Move list on by one</button></div>'+
+      '<button type="button" class="sh-btn primary wide" data-iasave="1" style="margin-top:12px"'+(bad||!S.rows.length?' disabled':'')+'><i class="fas fa-save"></i> Save allotment</button><div class="sh-msg" role="status"></div>';
+    return {title:d.id?'Edit allotment':'New allotment',body:body};
+  };
   /* sync with the spreadsheet (Roster tab) when signed in */
   var pushT={};
   function rosterPush(key){
@@ -5929,6 +6024,7 @@ html.as-open,html.as-open body{overflow:hidden}
     window.IGMCRI_API('rosterLoad').then(function(j){
       if(j&&j.ok&&j.items){pullOk=!!j.items.setup;var r=R(),ch=0;Object.keys(j.items).forEach(function(k){var it=j.items[k],v;try{v=JSON.parse(it.data);}catch(e){return;}
         if(k==='setup'){if(!r.setup.updated||(v.updated||'')>r.setup.updated){r.setup=v;ch++;}}
+        else if(k==='IA'){var d0=load();if(!d0.ia||(v.updated||'')>(d0.ia.updated||'')){d0.ia=v;ch++;}}
         else if(k[0]==='M'){var m=k.slice(1),cur=r.months[m];if(!cur||(v.updated||'')>(cur.updated||'')){r.months[m]=v;ch++;}}});
         if(ch)save();}
       done&&done();
@@ -6129,6 +6225,16 @@ html.as-open,html.as-open body{overflow:hidden}
     var top=stack[stack.length-1];
     if(b.dataset.go){var arg={};try{arg=JSON.parse(b.dataset.arg||'{}');}catch(x){}if(b.dataset.replace)replace(b.dataset.go,arg);else push(b.dataset.go,arg);return;}
     if(b.dataset.cat){top.arg.cat=b.dataset.cat;rerender();return;}
+    if(b.dataset.iaexp){var ix=IA().list.filter(function(y){return y.id===top.arg.id;})[0];if(ix)iaExport(b.dataset.iaexp,ix);return;}
+    if(b.dataset.iadel){var A=IA();A.list=A.list.filter(function(y){return y.id!==b.dataset.iadel;});iaSave();logChange('Internal assessment','Allotment','deleted','','',b.dataset.iadel);back();return;}
+    if(b.dataset.iamv){var mv=b.dataset.iamv.split('|'),io=top.arg.d.order,i0=+mv[0],j0=i0+(+mv[1]);if(j0>=0&&j0<io.length){var t0=io[i0];io[i0]=io[j0];io[j0]=t0;}rerender();return;}
+    if(b.dataset.iacx){rerender();return;}
+    if(b.dataset.iaeven){top.arg.d.man={};rerender();return;}
+    if(b.dataset.iarot){var ro=top.arg.d.order;if(ro.length>1)ro.push(ro.shift());top.arg.d.man={};rerender();return;}
+    if(b.dataset.iasave){var D=top.arg.d,SP=iaSplit(D);if(!String(D.title).trim()){msg('Enter the examination.');return;}if(SP.used!==SP.tot){msg('The counts do not add up to the number of scripts.');return;}
+      var rec={id:D.id||uid('ia'),title:String(D.title).trim(),batch:D.batch,date:D.date||today(),first:+D.first,last:+D.last,rows:SP.rows.filter(function(r){return r.c>0;}).map(function(r){return {n:r.n,from:r.from,to:r.to};}),by:currentUser(),updated:new Date().toISOString()};
+      var A2=IA(),ex=A2.list.filter(function(y){return y.id===rec.id;})[0];if(ex)A2.list[A2.list.indexOf(ex)]=rec;else A2.list.push(rec);iaSave();
+      logChange('Internal assessment','Allotment',ex?'edited':'created','',rec.title+' · '+rec.batch,rec.first+'–'+rec.last);replace('iaView',{id:rec.id});msg('Saved.',true);return;}
     if(b.dataset.rogen){genMonth(b.dataset.rogen,false);top.arg.m=b.dataset.rogen;rerender();msg('Roster generated. Check it, edit any cell, then mark it final.',true);return;}
     if(b.dataset.roregen){genMonth(b.dataset.roregen,true);rerender();msg('Refreshed from the current units. Your edits were kept.',true);return;}
     if(b.dataset.rofresh){genMonth(b.dataset.rofresh,false);rerender();msg('Started again from the units.',true);return;}
@@ -6197,6 +6303,13 @@ html.as-open,html.as-open body{overflow:hidden}
     if(t.id==='logMod'&&e.type==='change'){top.arg.mod=t.value;rerender();return;}
     if(t.id==='docYear'&&e.type==='change'){top.arg.yr=+t.value;rerender();return;}
     if(t.id==='roMonth'&&e.type==='change'){top.arg.m=t.value;rerender();return;}
+    if(top&&top.screen==='iaEdit'){var D=top.arg.d;
+      if(t.id==='iaTitle'){D.title=t.value;return;}
+      if(e.type!=='change')return;
+      if(t.id==='iaBatch'){D.batch=t.value;return;}if(t.id==='iaDate'){D.date=t.value;return;}
+      if(t.id==='iaFirst'||t.id==='iaLast'){D[t.id==='iaFirst'?'first':'last']=Math.max(1,parseInt(t.value,10)||1);D.man={};rerender();return;}
+      if(t.dataset.iaon){if(t.checked)delete D.off[t.dataset.iaon];else{D.off[t.dataset.iaon]=1;delete D.man[t.dataset.iaon];}rerender();return;}
+      if(t.dataset.ian){if(t.value==='')delete D.man[t.dataset.ian];else D.man[t.dataset.ian]=Math.max(0,parseInt(t.value,10)||0);rerender();return;}}
     if((t.id==='vacInc1'||t.id==='vacInc2')&&e.type==='change'&&top.arg.plan){top.arg.plan[t.id==='vacInc1'?'inc1':'inc2']=t.value;top.arg.dirty=1;rerender();return;}
     if(t.dataset&&t.dataset.rc!=null&&e.type==='input'){var mm=top.arg.m||(document.getElementById('roMonth')||{}).value,row=R().months[mm].rows[+t.dataset.rc],k=t.dataset.rk;row[k]=t.textContent.trim();(row.ed=row.ed||{})[k]=1;t.classList.add('ed');R().months[mm].updated=new Date().toISOString();R().months[mm].by=currentUser();save();rosterPush('M'+mm);return;}
     if(t.dataset&&t.dataset.romv&&e.type==='change'&&t.value){rosterMove(t.dataset.romv,t.value);rerender();msg('Moved. Draft rosters updated.',true);return;}
@@ -6696,7 +6809,7 @@ html.as-open,html.as-open body{overflow:hidden}
     {t:'Downloads',ic:'fa-download',items:[['a','downloads','fa-download','All downloads'],['a','docCheck','fa-book-open','Annual department report',{doc:'annual'}],['a','docCheck','fa-university','University inspection (COA)',{doc:'coa'}]]},
     {t:'Clinical management',ic:'fa-procedures',items:[['a','regdash','fa-chart-bar','Register dashboard (live counts & downloads)'],['a','nfc','fa-wifi','NFC tags · Dressing register'],['a','roster','fa-clipboard-list','Duty roster'],['a','vacation','fa-umbrella-beach','Winter vacation 2026 (faculty)'],['m','inventory','fa-box-open','Supplies & stock'],['m','outwardLetterRegister','fa-envelope-open-text','Outward letter register']]},
     {t:'Department administration',ic:'fa-sitemap',items:[['a','personnel','fa-address-book','Personnel directory'],['a','personEdit','fa-user-plus','Add personnel'],['a','units','fa-th','Unit allocation (S1–S6)'],['a','cadre','fa-layer-group','Cadre strength'],['a','calendar','fa-calendar-check','Department calendar & leave'],['a','entList','fa-user-nurse','Interns',{ent:'interns'}],['a','entList','fa-tools','Equipment inventory',{ent:'equipment'}],['a','entList','fa-clinic-medical','Special clinics',{ent:'clinics'}],['a','entList','fa-hospital','Department facilities',{ent:'facility'}]]},
-    {t:'Academics',ic:'fa-graduation-cap',items:[['a','myRecord','fa-id-badge','My record'],['a','personnel','fa-user-md','Faculty profiles',{cat:'faculty'}],['a','acadList','fa-book','Publications',{type:'publication'}],['a','acadList','fa-users','Conferences',{type:'conference'}],['a','acadList','fa-chalkboard-teacher','CME & workshops',{type:'cme'}],['a','acadList','fa-flask','Research projects',{type:'research'}],['a','acadList','fa-vial','ICMR projects',{type:'research',icmr:1}],['a','acadList','fa-award','Awards',{type:'award'}],['a','acadList','fa-chalkboard','Academic activities',{type:'activity'}],['m','academicSchedule','fa-calendar-alt','PG activities & teaching schedule'],['m','universityExams','fa-file-signature','Examination documents'],['m','faculty','fa-folder-open','Faculty files'],['m','postgraduates','fa-folder','PG files']]},
+    {t:'Academics',ic:'fa-graduation-cap',items:[['a','myRecord','fa-id-badge','My record'],['a','personnel','fa-user-md','Faculty profiles',{cat:'faculty'}],['a','acadList','fa-book','Publications',{type:'publication'}],['a','acadList','fa-users','Conferences',{type:'conference'}],['a','acadList','fa-chalkboard-teacher','CME & workshops',{type:'cme'}],['a','acadList','fa-flask','Research projects',{type:'research'}],['a','acadList','fa-vial','ICMR projects',{type:'research',icmr:1}],['a','acadList','fa-award','Awards',{type:'award'}],['a','acadList','fa-chalkboard','Academic activities',{type:'activity'}],['m','academicSchedule','fa-calendar-alt','PG activities & teaching schedule'],['a','ia','fa-tasks','Internal assessment · paper correction'],['m','universityExams','fa-file-signature','Examination documents'],['m','faculty','fa-folder-open','Faculty files'],['m','postgraduates','fa-folder','PG files']]},
     {t:'Document generation',ic:'fa-file-alt',items:[['a','downloads','fa-download','Downloads (all reports)'],['a','docCheck','fa-university','Pondicherry University COA',{doc:'coa'}],['a','docCheck','fa-file-medical','NMC Form B – staff',{doc:'nmc'}],['a','docCheck','fa-book-open','Annual department report',{doc:'annual'}]]},
     {t:'Admin & security',ic:'fa-shield-alt',items:[['l','sheet','fa-table','Open register spreadsheet (Google Sheets)'],['a','roles','fa-user-shield','Users & roles'],['a','log','fa-history','Change log'],['a','backup','fa-database','Backup & restore']]}
   ];
@@ -6872,7 +6985,7 @@ html.as-open,html.as-open body{overflow:hidden}
 
   window.MApp={refresh:function(){renderAll();if(window.Desk)Desk.render();},MENU:MENU,FORMS:FORMS,events:events,attendance:attendance,batches:Object.keys(BATCH_SIZE),counts:function(){return REGISTERS.filter(function(r){return r.stat;}).map(function(r){var lc=window.IGMCRI_COUNTS&&window.IGMCRI_COUNTS[r.stat];return {name:r.name,id:r.id,stat:r.stat,today:lc?lc.today:'–',month:lc?lc.month:'–',live:!!lc};});}};
   function init(){
-    var hr=function(){var h=location.hash.slice(1);if((h==='roster'||h==='regdash')&&window.MAdmin){history.replaceState(null,'',location.pathname);MAdmin.open(h,{});}else if((h==='calendar'||h==='schedule')&&document.getElementById('mApp')){history.replaceState(null,'',location.pathname);go(h);}};setTimeout(hr,400);window.addEventListener('hashchange',hr);
+    var hr=function(){var h=location.hash.slice(1);if((h==='roster'||h==='regdash'||h==='ia')&&window.MAdmin){history.replaceState(null,'',location.pathname);MAdmin.open(h,{});}else if((h==='calendar'||h==='schedule')&&document.getElementById('mApp')){history.replaceState(null,'',location.pathname);go(h);}};setTimeout(hr,400);window.addEventListener('hashchange',hr);
     if(document.getElementById('mApp'))return;
     shell();clock();renderAll();
     setInterval(clock,15000);
