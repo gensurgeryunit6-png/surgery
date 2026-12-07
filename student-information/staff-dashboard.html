@@ -160,6 +160,73 @@ $('nextButton').addEventListener('click',()=>{if((page+1)*pageSize<total){page++
 const descriptions={submitted_at:'Submitted at',student_name:'Student name',age:'Age',gender:'Gender',date_of_birth:'Date of birth',register_number:'Roll / registration number',admission_year:'Admission year',year_of_study:'Year of study',student_mobile:'Student mobile',student_email:'Student email',primary_parent_name:'Primary parent / guardian',primary_parent_relation:'Primary parent relationship',primary_parent_mobile:'Primary parent mobile',primary_parent_email:'Primary parent email',secondary_parent_name:'Second parent / guardian',secondary_parent_relation:'Second parent relationship',secondary_parent_mobile:'Second parent mobile',secondary_parent_email:'Second parent email',languages_known:'Languages known',languages_other:'Other languages',tamil_proficiency:'Tamil proficiency',sports:'Sports',sports_other:'Other sports',hobbies:'Hobbies',hobbies_other:'Other hobbies',strengths:'Strengths',weaknesses:'Areas for improvement',ambitions:'Ambitions',medicine_reason:'Reason for joining medicine',medicine_reason_details:'Additional comments',guardian_contact_permission:'Guardian contact permission confirmed',privacy_notice_acknowledged:'Privacy notice acknowledged'};
 function displayValue(v){if(Array.isArray(v))return v.join(', ')||'—';if(v===null||v===undefined||v==='')return '—';if(typeof v==='boolean')return v?'Yes':'No';return String(v);}
 
+function loadPdfScript(src){
+  return new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src=src;
+    script.async=true;
+    script.onload=()=>resolve();
+    script.onerror=()=>{script.remove();reject(new Error('Unable to load '+src));};
+    document.head.appendChild(script);
+  });
+}
+async function ensurePdfLibraries(){
+  if(typeof window.jspdf?.jsPDF!=='function'){
+    const sources=[
+      'https://unpkg.com/jspdf@2.5.2/dist/jspdf.umd.min.js',
+      'https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js'
+    ];
+    for(const src of sources){
+      try{await loadPdfScript(src);}catch(_){}
+      if(typeof window.jspdf?.jsPDF==='function')break;
+    }
+  }
+  if(typeof window.jspdf?.jsPDF!=='function'){
+    throw new Error('The PDF generator is unavailable from the primary and backup CDNs.');
+  }
+  if(typeof window.jspdf.jsPDF.API?.autoTable!=='function'){
+    const sources=[
+      'https://unpkg.com/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js',
+      'https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js'
+    ];
+    for(const src of sources){
+      try{await loadPdfScript(src);}catch(_){}
+      if(typeof window.jspdf.jsPDF.API?.autoTable==='function')break;
+    }
+  }
+  if(typeof window.jspdf.jsPDF.API?.autoTable!=='function'){
+    throw new Error('The PDF table plugin is unavailable from the primary and backup CDNs.');
+  }
+}
+function printStudentRecordsAsPdf(all,batch,searchTerm){
+  const escapeHtml=value=>String(value??'—').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const dateText=value=>value?new Date(value).toLocaleDateString('en-IN'):'—';
+  const filterLabel=(batch?'Admission Batch: '+batch:'All admission batches')+(searchTerm?' | Name search: '+searchTerm:'');
+  const body=all.map((item,index)=>{
+    const parent=displayValue(item.primary_parent_name)+(item.primary_parent_relation?' ('+item.primary_parent_relation+')':'');
+    const values=[index+1,dateText(item.submitted_at),item.student_name,item.register_number,item.admission_year,item.year_of_study,item.student_mobile,parent,item.primary_parent_mobile];
+    return '<tr>'+values.map(value=>'<td>'+escapeHtml(displayValue(value))+'</td>').join('')+'</tr>';
+  }).join('');
+  const root=document.createElement('section');
+  root.id='pdfPrintFallback';
+  root.innerHTML='<h1>INDIRA GANDHI MEDICAL COLLEGE HOSPITAL AND RESEARCH INSTITUTE</h1>'+
+    '<h2>DEPARTMENT OF GENERAL SURGERY</h2>'+
+    '<h3>Student Information Register</h3>'+
+    '<p>'+escapeHtml(filterLabel)+' | Records: '+all.length+'</p>'+
+    '<p>Generated: '+escapeHtml(new Date().toLocaleString('en-IN'))+' | CONFIDENTIAL — For authorized staff only</p>'+
+    '<table><thead><tr><th>S.No.</th><th>Submitted</th><th>Student Name</th><th>Register No.</th><th>Batch</th><th>Year</th><th>Student Mobile</th><th>Parent / Guardian</th><th>Parent Mobile</th></tr></thead><tbody>'+body+'</tbody></table>'+
+    '<p class="pdf-print-note">In the print dialog, choose “Save as PDF” as the destination to save this report.</p>';
+  const style=document.createElement('style');
+  style.id='pdfPrintFallbackStyle';
+  style.textContent='@media screen{#pdfPrintFallback{position:fixed;inset:0;z-index:999999;overflow:auto;background:#fff;color:#111;padding:24px;font:14px Arial,sans-serif}#pdfPrintFallback h1{font-size:18px}#pdfPrintFallback h2{font-size:15px}#pdfPrintFallback h3{font-size:14px}#pdfPrintFallback table{width:100%;border-collapse:collapse}#pdfPrintFallback th,#pdfPrintFallback td{border:1px solid #777;padding:5px;text-align:left}#pdfPrintFallback .pdf-print-note{font-weight:bold}}@media print{@page{size:A4 landscape;margin:10mm}body>*:not(#pdfPrintFallback){display:none!important}#pdfPrintFallback{display:block!important;position:static!important;overflow:visible!important;padding:0!important;background:#fff!important;color:#000!important;font:9px Arial,sans-serif}#pdfPrintFallback h1{font-size:14px}#pdfPrintFallback h2{font-size:11px}#pdfPrintFallback h3{font-size:10px}#pdfPrintFallback table{width:100%;border-collapse:collapse;font-size:7px}#pdfPrintFallback thead{display:table-header-group}#pdfPrintFallback tr{break-inside:avoid}#pdfPrintFallback th,#pdfPrintFallback td{border:1px solid #555;padding:3px;text-align:left;overflow-wrap:anywhere}#pdfPrintFallback .pdf-print-note{font-weight:bold}}';
+  document.head.appendChild(style);
+  document.body.appendChild(root);
+  const cleanup=()=>{root.remove();style.remove();window.removeEventListener('afterprint',cleanup);};
+  window.addEventListener('afterprint',cleanup,{once:true});
+  window.print();
+  setTimeout(cleanup,60000);
+}
+
 function openDetails(item){
   activeDetail=item;
   $('detailTitle').textContent='Details · '+(item.student_name||'Student');
@@ -337,13 +404,19 @@ $('pdfExportButton').addEventListener('click',async()=>{
   btn.disabled=true;
   btn.textContent='Preparing PDF…';
   try{
-    if(!window.jspdf?.jsPDF)throw Error('PDF library did not load. Check your internet connection and refresh the page.');
+    let pdfReady=true;
+    try{await ensurePdfLibraries();}catch(libraryError){pdfReady=false;console.warn('PDF libraries unavailable; using browser print fallback.',libraryError);}
     const {data:{user},error:authError}=await db.auth.getUser();
     if(authError||user?.app_metadata?.gs_student_intake_admin!==true)throw Error('Staff session expired. Sign in again.');
     const all=await fetchFilteredForPdf();
     if(!all.length)throw Error('No student records match the current filters.');
     const batch=$('batchFilter').value;
     const searchTerm=query.trim();
+    if(!pdfReady){
+      status('Opening print dialog. Choose Save as PDF to download the report.');
+      printStudentRecordsAsPdf(all,batch,searchTerm);
+      return;
+    }
     const {jsPDF}=window.jspdf;
     const pdf=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
     pdf.setFont('helvetica','bold');
