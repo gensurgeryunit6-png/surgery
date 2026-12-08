@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="igmcri-build" content="1796627502"><meta name="robots" content="noindex">
+<meta name="igmcri-build" content="1796709888"><meta name="robots" content="noindex">
 <title>Session Attendance · Faculty · Department of General Surgery – IGMCRI</title>
 <style>
 :root{--navy:#0F2F40;--navy2:#173F55;--teal:#0E7C86;--tint:#E6F4F1;--ink:#14212B;--ink3:#5B6B76;--line:#D9E2E7;--bg:#F3F6F8;--card:#fff;--err:#B3261E;--errt:#FCEDEA;--amb:#FFF6E0}
@@ -99,6 +99,10 @@ html.embed header .t,html.embed header a{display:none}html.embed header{padding-
     <div class="filters"><div class="f"><label for="rBatch">Batch</label><select id="rBatch"></select></div><div class="f"><label for="rFile">CSV or Excel file</label><input type="file" id="rFile" accept=".csv,.txt,.xlsx,.xls"></div></div>
     <div class="f"><label for="rText">Or paste the list — one student per line: register number, name</label><textarea id="rText" rows="7" placeholder="22MB001, Anitha R&#10;22MB002, Bala K"></textarea></div>
     <button class="btn" type="button" id="rGo" style="margin-top:10px">Upload class list (replaces this batch)</button><div class="msg hide" id="rMsg" role="status"></div></div>
+  <div class="card"><h3 style="margin-top:0">Linked Google accounts</h3><p style="margin-top:0;font-size:14px">Each student marks attendance with their own Google account. The first account used for a register number is linked to it; after that, no other account can mark for that student, and one account cannot mark two students. Entries that created a new link are flagged <span class="pill">New link</span> in the session list. If a student reports that someone else linked their name, or they changed account, unlink it here.</p>
+    <div id="lInfo" style="font-size:14px;margin-bottom:10px"></div>
+    <div class="filters"><div class="f"><label for="lReg">Register number</label><input id="lReg" autocomplete="off" autocapitalize="characters" placeholder="e.g. 25MB001"></div></div>
+    <button class="btn ghost" type="button" id="lFind" style="margin-top:6px">Find linked account</button><div class="msg hide" id="lMsg" role="status"></div></div>
 </section>
 </main></div>
 <div id="proj" class="hide" role="dialog" aria-modal="true" aria-label="Attendance QR"><button class="btn ghost px" type="button" id="projX">Close ✕</button><h1 id="pT"></h1><div class="pq" id="pQ"></div><div class="pc" id="pC"></div><div class="pn" id="pN"></div><div class="pr" id="pR"></div><div style="color:var(--ink3)">Scan the QR · enter your register number and the 4-digit code</div></div>
@@ -185,7 +189,7 @@ $('cs').addEventListener('submit',function(e){e.preventDefault();var m=$('cMsg')
 function loadTopics(){/* optional: dashboard schedule isn't loaded on this page */}
 /* ---------- attendance rows + reports ---------- */
 function loadRows(ids){return call({action:'attRows',ids:ids}).then(function(j){if(!j.ok)return [];var g={};(j.rows||[]).forEach(function(r){(g[r.session_id]=g[r.session_id]||[]).push(r);});ids.forEach(function(i){S.rows[i]=(g[i]||[]).sort(function(a,b){return a.attendance_timestamp<b.attendance_timestamp?-1:1;});});return j.rows;});}
-function reportRows(ids){var out=[];ids.forEach(function(id){var o=byId(id);(S.rows[id]||[]).forEach(function(r){out.push({reg:r.student_register_number,name:r.student_name,batch:o?o.academic_batch:'',session:o?(o.session_title+(o.topic?' — '+o.topic:'')):id,faculty:o?o.faculty_name:'',date:o?dmy(o.session_date):'',time:t12(String(r.attendance_timestamp).slice(11,16)),ver:r.verified==='yes'?'On class list':'To verify'});});});return out;}
+function reportRows(ids){var out=[];ids.forEach(function(id){var o=byId(id);(S.rows[id]||[]).forEach(function(r){out.push({reg:r.student_register_number,name:r.student_name,batch:o?o.academic_batch:'',session:o?(o.session_title+(o.topic?' — '+o.topic:'')):id,faculty:o?o.faculty_name:'',date:o?dmy(o.session_date):'',time:t12(String(r.attendance_timestamp).slice(11,16)),ver:(r.verified==='yes'?'On class list':'To verify')+(r.new_link==='yes'?' · New account link':'')});});});return out;}
 var COLS=[['S.No.',null],['Register Number','reg'],['Student Name','name'],['Batch','batch'],['Session','session'],['Date','date'],['Attendance Time','time'],['Verification','ver']];
 function table(ids){var R=reportRows(ids);return {head:COLS.map(function(c){return c[0];}),body:R.map(function(r,i){return COLS.map(function(c){return c[1]?r[c[1]]:String(i+1);});})};}
 function fname(ids){var o=ids.length===1?byId(ids[0]):null;return 'Attendance_'+(o?(o.session_date+'_'+o.session_title+'_'+o.academic_batch.split(' ')[0]).replace(/[^\w-]+/g,'_'):today()+'_'+ids.length+'_sessions');}
@@ -216,7 +220,7 @@ function download(kind,ids){if(!ids.length){flash('Nothing to download — no se
 function flash(t){var m=$('hMsg');m.textContent=t;m.classList.remove('hide');setTimeout(function(){m.classList.add('hide');},6000);if(S.tab==='live')alertLive(t);}
 function alertLive(t){var d=document.createElement('div');d.className='msg err';d.textContent=t;$('live').parentNode.insertBefore(d,$('live'));setTimeout(function(){d.remove();},6000);}
 function view(id,el){loadRows([id]).then(function(){var R=S.rows[id]||[];el.innerHTML='<div class="tw" style="max-height:340px;margin-top:6px"><table class="t"><thead><tr><th>#</th><th>Register no.</th><th>Name</th><th>Time</th><th></th></tr></thead><tbody>'+
-  (R.length?R.map(function(r,i){return '<tr><td>'+(i+1)+'</td><td>'+esc(r.student_register_number)+'</td><td>'+esc(r.student_name)+'</td><td>'+t12(String(r.attendance_timestamp).slice(11,16))+'</td><td>'+(r.verified==='yes'?'':'<span class="pill">To verify</span>')+'</td></tr>';}).join(''):'<tr><td colspan="5">No one has marked attendance yet.</td></tr>')+'</tbody></table></div>';});}
+  (R.length?R.map(function(r,i){return '<tr><td>'+(i+1)+'</td><td>'+esc(r.student_register_number)+'</td><td>'+esc(r.student_name)+'</td><td>'+t12(String(r.attendance_timestamp).slice(11,16))+'</td><td>'+(r.verified==='yes'?'':'<span class="pill">To verify</span> ')+(r.new_link==='yes'?'<span class="pill" title="First time this student marked with this Google account">New link</span>':'')+'</td></tr>';}).join(''):'<tr><td colspan="5">No one has marked attendance yet.</td></tr>')+'</tbody></table></div>';});}
 /* ---------- clicks ---------- */
 document.addEventListener('click',function(e){var b=e.target.closest('[data-proj],[data-png],[data-pqr],[data-copy],[data-view],[data-dl],[data-regen],[data-regenx],[data-regengo],[data-close],[data-tab],[data-hdl],[data-hview]');if(!b)return;var d=b.dataset;
   if(d.tab){S.tab=d.tab;document.querySelectorAll('nav.tabs button').forEach(function(x){x.classList.toggle('on',x===b);});['live','hist','roster'].forEach(function(t){$('t-'+t).classList.toggle('hide',t!==d.tab);});if(d.tab==='hist')renderHist();if(d.tab==='live')refresh();return;}
@@ -251,13 +255,20 @@ $('hAll').addEventListener('change',function(){var c=this.checked;document.query
 /* ---------- class lists ---------- */
 var BATCHES=['2025 Batch · Phase 2','2024 Batch · Phase 3 Part 1','2023 Batch · Phase 3 Part 2','2022 Batch · Phase 3 Part 2','CRRI / Interns','Postgraduates'];
 $('rBatch').innerHTML=BATCHES.map(function(b){return '<option>'+esc(b)+'</option>';}).join('');
-function rosterInfo(){call({action:'attRosterInfo'}).then(function(j){if(!j.ok)return;var k=Object.keys(j.batches||{});$('rInfo').innerHTML=k.length?'<b>On file:</b> '+k.map(function(b){return esc(b)+' — '+j.batches[b];}).join(' · '):'<b>No class lists uploaded yet.</b> Until then, every student enters their name and is flagged “To verify”.';}).catch(function(){});}
+function rosterInfo(){call({action:'attRosterInfo'}).then(function(j){if(!j.ok)return;var lc=$('lInfo').closest('.card');if(lc)lc.classList.toggle('hide',j.linked===undefined);$('lInfo').innerHTML='<b>'+(j.linked||0)+'</b> student'+(j.linked===1?'':'s')+' linked so far.';var k=Object.keys(j.batches||{});$('rInfo').innerHTML=k.length?'<b>On file:</b> '+k.map(function(b){return esc(b)+' — '+j.batches[b];}).join(' · '):'<b>No class lists uploaded yet.</b> Until then, every student enters their name and is flagged “To verify”.';}).catch(function(){});}
 function parseList(txt){return txt.split(/\r?\n/).map(function(l){var p=l.split(/\t|,|;/).map(function(x){return x.trim().replace(/^"|"$/g,'');});return p.length>=2?{reg:p[0],name:p.slice(1).join(' ').trim()}:null;}).filter(function(r){return r&&/[0-9]/.test(r.reg)&&r.name&&!/^register/i.test(r.reg);});}
 $('rFile').addEventListener('change',function(){var f=this.files[0];if(!f)return;
   if(/\.xlsx?$/i.test(f.name)){loadJs(['https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js']).then(function(){var r=new FileReader();r.onload=function(){var wb=XLSX.read(r.result,{type:'array'});$('rText').value=XLSX.utils.sheet_to_csv(wb.Sheets[wb.SheetNames[0]]);};r.readAsArrayBuffer(f);});}
   else{var r=new FileReader();r.onload=function(){$('rText').value=r.result;};r.readAsText(f);}});
 $('rGo').addEventListener('click',function(){var rows=parseList($('rText').value),m=$('rMsg');if(!rows.length){m.className='msg err';m.textContent='No students found. Use one line per student: register number, name.';return;}
   this.disabled=true;var me=this;call({action:'attRoster',batch:$('rBatch').value,rows:rows}).then(function(j){m.className=j.ok?'msg ok':'msg err';m.textContent=j.ok?j.count+' students saved for '+$('rBatch').value+'.':'Could not save ('+j.error+').';if(j.ok){$('rText').value='';rosterInfo();}}).catch(function(){m.className='msg err';m.textContent='No connection.';}).finally(function(){me.disabled=false;});});
+$('lFind').addEventListener('click',function(){var reg=$('lReg').value.trim().toUpperCase().replace(/\s+/g,''),m=$('lMsg');if(!reg)return;m.className='msg';m.textContent='Checking…';
+  call({action:'attLinkFind',reg:reg}).then(function(j){if(!j.ok){m.className='msg err';m.textContent='Could not check ('+j.error+').';return;}
+    if(!j.email){m.className='msg ok';m.textContent=reg+' is not linked to any account yet.';return;}
+    m.className='msg ok';m.innerHTML=esc(reg)+(j.name?' ('+esc(j.name)+')':'')+' is linked to <b>'+esc(j.email)+'</b> since '+esc(String(j.linked_at).replace('T',' ').slice(0,16))+'. <button type="button" class="btn ghost sm" id="lUn" style="margin-left:6px">Unlink</button><span id="lUn2" class="hide"> Sure? <button type="button" class="btn sm" id="lUnY">Yes, unlink</button></span>';
+    $('lUn').onclick=function(){$('lUn2').classList.remove('hide');this.classList.add('hide');};
+    $('lUnY').onclick=function(){call({action:'attUnlink',reg:reg}).then(function(k){m.className=k.ok?'msg ok':'msg err';m.textContent=k.ok?reg+' unlinked. The student can link their own account the next time they mark attendance.':'Could not unlink ('+k.error+').';rosterInfo();});};
+  });});
 start();
 })();
 </script>

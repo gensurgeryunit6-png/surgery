@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="igmcri-build" content="1796627502"><meta name="robots" content="noindex">
+<meta name="igmcri-build" content="1796709888"><meta name="robots" content="noindex">
 <title>Mark attendance · Department of General Surgery · IGMCRI</title>
 <style>
 :root{--navy:#0F2F40;--teal:#0E7C86;--tint:#E6F4F1;--ink:#14212B;--ink3:#5B6B76;--line:#D9E2E7;--err:#B3261E;--errt:#FCEDEA;--bg:#F3F6F8}
@@ -16,6 +16,7 @@ input:focus,select:focus{outline:3px solid rgba(14,124,134,.25);border-color:var
 #code{letter-spacing:.5em;text-align:center;font-size:26px;font-weight:800}
 .btn{display:block;width:100%;margin-top:18px;border:0;border-radius:12px;background:var(--teal);color:#fff;font:inherit;font-weight:800;font-size:17px;padding:16px;cursor:pointer;letter-spacing:.03em}
 .btn[disabled]{opacity:.6}.msg{margin-top:12px;border-radius:10px;padding:11px 13px;font-size:14.5px;line-height:1.4}.msg.err{background:var(--errt);color:var(--err)}.msg.info{background:#FFF6E0;color:#6B4A00}
+.gb{min-height:44px;margin:8px 0 2px;display:flex;justify-content:center}.gok{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;background:#EEF7F6;border-radius:10px;padding:10px 12px;margin:6px 0 4px}.lnk{background:none;border:0;color:var(--teal);font:inherit;font-size:13px;font-weight:700;text-decoration:underline;cursor:pointer;padding:0}.me{font-size:20px;font-weight:800;margin:4px 0 0}.warnN{color:#8A5A00;background:#FFF6E0;border-radius:8px;padding:8px 10px}
 .hide{display:none}.note{font-size:12.5px;color:var(--ink3);margin:10px 0 0;line-height:1.45}
 .ok{text-align:center;padding:26px 18px}.ok .tick{width:64px;height:64px;border-radius:50%;background:var(--tint);color:var(--teal);font-size:36px;line-height:64px;margin:0 auto 10px;font-weight:900}
 .ok h2{margin:0 0 12px;font-size:19px;letter-spacing:.02em;color:#0B5A4C}.ok p{margin:4px 0;font-size:15px}.ok .who{font-size:20px;font-weight:800}
@@ -26,27 +27,50 @@ input:focus,select:focus{outline:3px solid rgba(14,124,134,.25);border-color:var
 <div class="card ses" id="ses"><b>Loading the session…</b></div>
 <form class="card hide" id="f" novalidate>
 <p class="note hide" id="passNote" style="margin:0 0 4px;color:#0B5A4C;font-weight:600"></p>
+<div id="gW"><label>Step 1 · Sign in with your Google account</label><div id="gbtn" class="gb"></div><p class="note" id="gNote">Your attendance is tied to your own Google account. Do not sign in for anyone else.</p></div>
+<div id="gOk" class="hide gok"><span>Signed in as <b id="gEmail"></b></span><button type="button" id="gSw" class="lnk">Use another account</button></div>
+<div id="rest" class="hide">
+<div id="linkedW" class="hide"><label>Marking attendance for</label><div class="me" id="meName"></div><p class="note">This Google account is linked to you. If this is not you, report to the Department of General Surgery office.</p></div>
+<div id="idW"><p class="note warnN" id="firstNote">First time: choose your own name. Your Google account will be linked to it and cannot be used for anyone else.</p>
 <label for="bat">Batch</label><select id="bat"></select>
 <div id="pickW"><label for="stu">Your name</label><select id="stu"><option value="">Select your name</option></select>
 <p class="note">Name not in the list? Report to the Department of General Surgery office.</p></div>
 <div id="manW" class="hide"><label for="reg">Student register number</label><input id="reg" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" maxlength="20" placeholder="e.g. 22MB001">
 <label for="name">Your full name</label><input id="name" autocomplete="name" maxlength="80" placeholder="As in college records">
 <p class="note">The class list for this batch is not available yet, so the faculty will verify your entry. Report to the department office if your name is missing.</p></div>
+</div>
 <label for="code">4-digit session code</label><input id="code" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="one-time-code" placeholder="••••">
 <p class="note">The code is shown by the faculty in class. It is different from the QR code.</p>
 <button class="btn" id="go" type="submit">MARK ATTENDANCE</button>
 <div class="msg hide" id="msg" role="alert"></div>
+</div>
 </form>
 <div class="card ok hide" id="done" role="status"><div class="tick">✓</div><h2 id="doneH">ATTENDANCE RECORDED SUCCESSFULLY</h2><p class="who" id="dName"></p><p id="dSes"></p><p id="dTime"></p><p class="note" id="dNote"></p></div>
 <div class="card stop hide" id="stop"><h2 id="stopH"></h2><p class="note" id="stopP"></p></div>
 </main>
-<script src="../config.js"></script>
+<script src="../config.js"></script><script src="gsignin.js"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i);},API=(window.IGMCRI_CONFIG||{}).api||'',Q=new URLSearchParams(location.search),T=Q.get('s')||'',K=Q.get('k')||'',PASS='',PASS_AT=0;
 var BATCHES=['2025 Batch · Phase 2','2024 Batch · Phase 3 Part 1','2023 Batch · Phase 3 Part 2','2022 Batch · Phase 3 Part 2','CRRI / Interns','Postgraduates'],ROSTER={},DV='';
 try{if(K&&history.replaceState)history.replaceState(null,'',location.pathname+'?s='+T);}catch(e){}   // a copied address has no live key
 try{DV=localStorage.getItem('igmcri-dev')||'';if(!DV){DV=(Date.now().toString(36)+Math.random().toString(36).slice(2,12));localStorage.setItem('igmcri-dev',DV);}}catch(e){}
+var CRED='',LINKED=null;
+function gStart(){   /* only ask for Google sign-in if the server supports account linking */
+  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'attWho',cred:''})}).then(function(r){return r.json();}).then(function(j){
+    if(j&&j.error==='unknown_action'){NOG=true;$('gW').classList.add('hide');$('gOk').classList.add('hide');$('rest').classList.remove('hide');$('linkedW').classList.add('hide');$('idW').classList.remove('hide');$('firstNote').classList.add('hide');($('bat').value?($('manW').classList.contains('hide')?$('stu'):$('reg')):$('bat')).focus();}
+    else gStart2();}).catch(function(){gStart2();});}
+var NOG=false;
+function gStart2(){$('gW').classList.remove('hide');$('gOk').classList.add('hide');$('rest').classList.add('hide');
+  if(typeof igmcriGoogleButton!=='function'){$('gNote').textContent='Google sign-in could not load. Check your internet and scan again.';return;}
+  igmcriGoogleButton($('gbtn'),function(cred){gotCred(cred);},function(){$('gNote').textContent='Google sign-in is blocked in this browser. Open the link in Chrome and scan again.';});}
+function gotCred(cred){$('gNote').textContent='Checking your account…';
+  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'attWho',cred:cred,t:T})}).then(function(r){return r.json();}).then(function(j){
+    if(!j.ok){$('gNote').textContent=j.error==='google_domain'?'Use your college Google account (not '+(j.email||'this one')+').':'Could not verify your Google account. Try again.';return;}
+    CRED=cred;$('gEmail').textContent=j.email;$('gW').classList.add('hide');$('gOk').classList.remove('hide');$('rest').classList.remove('hide');
+    LINKED=j.reg?{reg:j.reg,name:j.name}:null;$('linkedW').classList.toggle('hide',!LINKED);$('idW').classList.toggle('hide',!!LINKED);
+    if(LINKED){$('meName').textContent=(j.name||'')+' · '+j.reg;$('code').focus();}else($('bat').value?($('manW').classList.contains('hide')?$('stu'):$('reg')):$('bat')).focus();
+  }).catch(function(){$('gNote').textContent='No connection. Check your internet and try again.';});}
 var esc=function(v){return String(v==null?'':v).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
 function dmy(d){return d?d.slice(8,10)+'-'+d.slice(5,7)+'-'+d.slice(0,4):'';}
 function t12(t){if(!t)return '';var h=+t.slice(0,2),m=t.slice(3,5);return ((h%12)||12)+':'+m+(h<12?' AM':' PM');}
@@ -67,23 +91,25 @@ fetch(API+'?action=attSession&t='+T+(K?'&k='+encodeURIComponent(K):''),{cache:'n
   var lastB='',lastR='';try{lastB=localStorage.getItem('igmcri-att-batch')||'';lastR=localStorage.getItem('igmcri-att-reg')||'';}catch(e){}
   $('bat').innerHTML='<option value="">Select your batch</option>'+bl.map(function(b){return '<option>'+esc(b)+'</option>';}).join('');
   $('bat').value=bl.indexOf(lastB)>=0?lastB:(bl.indexOf(s.batch)>=0?s.batch:'');fillNames(lastR);
-  $('f').classList.remove('hide');($('bat').value?($('stu').value||$('reg').value?$('code'):($('manW').classList.contains('hide')?$('stu'):$('reg'))):$('bat')).focus();
+  $('f').classList.remove('hide');gStart();
 }).catch(function(){$('ses').innerHTML='<b>Could not load the session</b>';stop('No connection','Check your internet connection and scan the QR code again.');});
 $('code').addEventListener('input',function(){this.value=this.value.replace(/\D/g,'').slice(0,4);});
 function fillNames(pick){var b=$('bat').value,L=ROSTER[b]||[];
   $('stu').innerHTML='<option value="">'+(b?'Select your name':'Select your batch first')+'</option>'+L.map(function(x){return '<option value="'+esc(x[0])+'">'+esc(x[1])+' · '+esc(x[0])+'</option>';}).join('');
   var man=!!b&&!L.length;$('pickW').classList.toggle('hide',man);$('manW').classList.toggle('hide',!man);
   if(pick&&L.some(function(x){return x[0]===pick;}))$('stu').value=pick;else if(man&&pick)$('reg').value=pick;}
+$('gSw').addEventListener('click',function(){CRED='';LINKED=null;try{igmcriGoogleSignOut();}catch(e){}$('gbtn').innerHTML='';gStart();$('gNote').textContent='Choose your own Google account.';});
 $('bat').addEventListener('change',function(){fillNames('');$('msg').className='msg hide';});
 $('f').addEventListener('submit',function(e){e.preventDefault();
-  var man=!$('manW').classList.contains('hide'),needName=man,reg=man?$('reg').value.trim().toUpperCase().replace(/\s+/g,''):$('stu').value,code=$('code').value,name=$('name').value.trim();
-  if(!$('bat').value){msg('Select your batch.');$('bat').focus();return;}
-  if(!man&&!reg){msg('Select your name from the list. If it is not there, report to the department office.');$('stu').focus();return;}
+  if(!CRED&&!NOG){msg('Sign in with your Google account first.');return;}
+  var man=!LINKED&&!$('manW').classList.contains('hide'),needName=man,reg=LINKED?LINKED.reg:man?$('reg').value.trim().toUpperCase().replace(/\s+/g,''):$('stu').value,code=$('code').value,name=$('name').value.trim();
+  if(!LINKED&&!$('bat').value){msg('Select your batch.');$('bat').focus();return;}
+  if(!LINKED&&!man&&!reg){msg('Select your name from the list. If it is not there, report to the department office.');$('stu').focus();return;}
   if(man&&!/^[A-Z0-9\/\-]{3,20}$/.test(reg)){msg('Enter your register number (letters and numbers only).');$('reg').focus();return;}
   if(needName&&name.length<3){msg('Enter your full name.');$('name').focus();return;}
   if(!/^\d{4}$/.test(code)){msg('Enter the 4-digit session code shown in class.');$('code').focus();return;}
   $('go').disabled=true;$('go').textContent='Marking…';
-  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'attMark',t:T,reg:reg,code:code,name:needName?name:'',pass:PASS,dv:DV})})
+  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'attMark',t:T,reg:reg,code:code,name:needName?name:'',pass:PASS,dv:DV,cred:CRED})})
   .then(function(r){return r.json();}).then(function(j){
     if(j.ok){try{localStorage.setItem('igmcri-att-reg',reg);localStorage.setItem('igmcri-att-batch',$('bat').value);}catch(e){}
       $('f').classList.add('hide');$('done').classList.remove('hide');
@@ -94,6 +120,10 @@ $('f').addEventListener('submit',function(e){e.preventDefault();
     var E={wrong_code:'Incorrect session code.'+(j.left!=null?(j.left>0?' '+j.left+' attempt'+(j.left>1?'s':'')+' left.':' This was the last attempt.'):''),too_many_attempts:'Too many incorrect codes. Try again after 10 minutes or ask the faculty.',session_locked:'Too many incorrect attempts on this session. Ask the faculty for help.',
       not_in_roster:'',bad_name:'Enter your full name.',bad_reg:'Check your register number.',bad_code_format:'Enter the 4-digit code.',not_found:'This session no longer exists.'};
     if(j.error==='not_in_roster'){msg('Enter your full name as well.','info');$('name').focus();return;}
+    if(j.error==='account_other'){msg('This Google account ('+(j.email||'')+') is already linked to '+j.other+'. Mark with your own account. If this is wrong, report to the department office.');return;}
+    if(j.error==='reg_other'){msg('This name is linked to another Google account. Sign in with the account you used before. If you never marked attendance before, report to the department office at once.');return;}
+    if(j.error==='google_needed'){CRED='';gStart();msg('Your Google sign-in expired. Sign in again.');return;}
+    if(j.error==='google_domain'){msg('Use your college Google account.');return;}
     if(j.error==='device_used'){stop('Already marked from this phone','This phone has already marked attendance for another student in this session. Each student must mark from their own phone.');return;}
     if(j.error==='scan_expired'){stop('Your scan has expired','You have 5 minutes after scanning to mark attendance. Scan the QR on the screen again.');return;}
     if(j.error==='closed'){stop(j.status==='expired'?'This session has ended':'This session is closed','Attendance can no longer be marked for this session.');return;}

@@ -5110,6 +5110,15 @@ html.as-open,html.as-open body{overflow:hidden}
 .ia-t .ia-n.man{border-color:#0e7c86;background:#e8f6f7;font-weight:700}
 .ia-t td.mv{white-space:nowrap}.ia-t td.mv .sh-btn{padding:4px 9px;min-width:0}
 .ia-doc{background:#fff;padding:10px;font-family:"Times New Roman",serif;color:#000}
+/* Official letters */
+.lt-wrap{overflow-x:auto;background:#e9edf1;border-radius:10px;padding:12px}
+.lt-sheet{background:#fff;max-width:760px;min-width:520px;margin:0 auto;padding:34px 40px;box-shadow:0 1px 6px rgba(0,0,0,.15)}
+.lt-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:0 10px}
+.lt-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+@media(max-width:640px){.lt-grid{grid-template-columns:1fr 1fr}.lt-grid .sh-f:first-child{grid-column:1/-1}.lt-grid2{grid-template-columns:1fr}.lt-sheet{padding:22px 20px}}
+.lt-prev{margin-top:14px}.lt-prev summary{cursor:pointer;font-weight:700;margin-bottom:8px}
+#maSheet textarea{width:100%;font:inherit;line-height:1.45}
+#maSheet .lt-page,#maSheet .lt-page *{font-family:"Times New Roman",Times,serif!important}
 </style>
 <script>/* Theatre Board layout tweaks: move KPI strip under the title, add an IST date block. */
 (function(){
@@ -6009,6 +6018,120 @@ html.as-open,html.as-open body{overflow:hidden}
       '<button type="button" class="sh-btn primary wide" data-iasave="1" style="margin-top:12px"'+(bad||!S.rows.length?' disabled':'')+'><i class="fas fa-save"></i> Save allotment</button><div class="sh-msg" role="status"></div>';
     return {title:d.id?'Edit allotment':'New allotment',body:body};
   };
+  /* ---------- Official letters: reference-numbered register with letterhead, editing, Word/PDF ----------
+     Letters are kept on the server (Letters tab, admin only). Until the server knows the letters actions,
+     or when offline, they are kept on this device and uploaded automatically later (marked "Not uploaded"). */
+  var LT_FROM='Dr. Simon David Dasiah,\nProfessor & Head,\nDepartment of General Surgery,\nIndira Gandhi Medical College & Research Institute,\nPuducherry.';
+  var LT_SIGN='Dr. Simon David Dasiah\nProfessor & Head\nDepartment of General Surgery\nIGMC & RI, Puducherry';
+  var LT_SEED={id:'ltr-2026-0010',ref:'IGMCRI/OFF/LTR/2026/0812/0010',date:'2026-12-08',status:'Draft',
+    from:'',to:'The Director,\nIndira Gandhi Medical College & Research Institute,\nKathirkamam,\nPuducherry – 605 009.',through:'',
+    subject:'Request for provision of a Smart TV for the Clinical Demonstration Room, Department of General Surgery – reg.',refline:'',salutation:'Respected Sir/Madam,',
+    body:'The Department of General Surgery conducts daily clinical demonstrations, bedside case discussions and small-group teaching for MBBS students (Phase 2 and Phase 3), interns and postgraduate residents in the Clinical Demonstration Room. At present the room has no display facility, which limits the use of clinical photographs, radiology images, operative videos and presentations during these sessions.\n\nThe Competency Based Medical Education curriculum emphasises case-based and skill-based learning supported by audio-visual aids. A Smart TV in the demonstration room will allow faculty to show imaging, procedure videos and e-learning material directly during teaching, and will also support the department’s QR-based session attendance system.\n\nI therefore request you to kindly sanction and provide one Smart TV for the Clinical Demonstration Room with the following minimum features:\n1. 55 to 65 inch 4K UHD display\n2. Built-in Wi-Fi with screen mirroring from laptops and mobile phones\n3. HDMI and USB ports\n4. Wall-mount bracket with installation\n5. Onsite warranty\n\nThe department will ensure proper upkeep and use of the equipment. I request you to kindly consider this favourably.',
+    closing:'Thanking you,\nYours faithfully,',sign:LT_SIGN,encl:'',copyto:'The Medical Superintendent, IGMC & RI, Puducherry\nOffice file',notes:''};
+  var LT_MODE='?';   // 'server' | 'local' | '?'
+  function LT(){var d=load();if(!d.letters){d.letters={list:[JSON.parse(JSON.stringify(LT_SEED))],pending:{}};d.letters.pending[LT_SEED.id]=1;save();}if(!d.letters.pending)d.letters.pending={};return d.letters;}
+  function ltById(id){return LT().list.filter(function(x){return x.id===id;})[0];}
+  function ltSerial(ref){var m=String(ref||'').match(/\/(\d{3,})\s*$/);return m?parseInt(m[1],10):0;}
+  function ltNextRef(date){var y=(date||today()).slice(0,4),dm=(date||today()).slice(8,10)+(date||today()).slice(5,7),mx=0;
+    LT().list.forEach(function(x){if(String(x.ref).indexOf('/'+y+'/')>0)mx=Math.max(mx,ltSerial(x.ref));});
+    return 'IGMCRI/OFF/LTR/'+y+'/'+dm+'/'+String(mx+1).padStart(4,'0');}
+  function ltDmy(s){return s?s.slice(8,10)+'.'+s.slice(5,7)+'.'+s.slice(0,4):'';}
+  function ltLines(t){return esc(t||'').replace(/\n/g,'<br>');}
+  function ltBody(t){return String(t||'').split(/\n\s*\n/).map(function(p){var L=p.split('\n');
+      if(L.length>1&&L.every(function(x){return /^\s*(\d+[.)]|[-•])\s+/.test(x);}))return '<ol class="lt-ol">'+L.map(function(x){return '<li>'+esc(x.replace(/^\s*(\d+[.)]|[-•])\s+/,''))+'</li>';}).join('')+'</ol>';
+      var i=L.findIndex(function(x){return /^\s*\d+[.)]\s+/.test(x);});
+      if(i>0&&L.slice(i).every(function(x){return /^\s*(\d+[.)]|[-•])\s+/.test(x);}))return '<p>'+L.slice(0,i).map(esc).join('<br>')+'</p><ol class="lt-ol">'+L.slice(i).map(function(x){return '<li>'+esc(x.replace(/^\s*(\d+[.)]|[-•])\s+/,''))+'</li>';}).join('')+'</ol>';
+      return '<p>'+L.map(esc).join('<br>')+'</p>';}).join('');}
+  var LT_CSS='.lt-page{font-family:"Times New Roman",Times,serif;color:#000;font-size:12pt;line-height:1.36;background:#fff}'+
+    '.lt-lh{text-align:center;border-bottom:3px double #000;padding-bottom:5px;margin-bottom:8px}.lt-lh .a{font-weight:700;font-size:15.5pt;letter-spacing:.02em}.lt-lh .b{font-size:10.5pt;font-style:italic}.lt-lh .c{font-size:10.5pt}.lt-lh .d{font-weight:700;font-size:13pt;margin-top:4px;letter-spacing:.06em}'+
+    '.lt-rd{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:700;margin:4px 0 10px}'+
+    '.lt-blk{margin:0 0 7px}.lt-lbl{font-weight:700}.lt-sub{margin:8px 0 8px;display:flex;gap:8px}.lt-sub b{white-space:nowrap}.lt-sub span{font-weight:700;text-decoration:underline}'+
+    '.lt-body p{text-align:justify;text-indent:3em;margin:0 0 7px}.lt-ol{margin:0 0 7px 4.5em;padding:0}.lt-ol li{margin:0 0 2px}'+
+    '.lt-close{margin:10px 0 0 auto;width:max-content;max-width:50%}.lt-sig{margin:40px 0 0 auto;width:max-content;max-width:50%}.lt-foot{margin-top:12px;font-size:10.5pt}';
+  function ltHtml(l){
+    return '<div class="lt-page"><div class="lt-lh"><div class="a">INDIRA GANDHI MEDICAL COLLEGE &amp; RESEARCH INSTITUTE</div><div class="b">(A Government of Puducherry Institution)</div><div class="c">Kathirkamam, Puducherry – 605 009</div><div class="d">DEPARTMENT OF GENERAL SURGERY</div></div>'+
+      '<div class="lt-rd"><span>Ref. No.: '+esc(l.ref)+'</span><span>Date: '+esc(ltDmy(l.date))+'</span></div>'+
+      (l.from?'<div class="lt-blk"><div class="lt-lbl">From</div><div style="margin-left:3em">'+ltLines(l.from)+'</div></div>':'')+
+      '<div class="lt-blk"><div class="lt-lbl">To</div><div style="margin-left:3em">'+ltLines(l.to)+'</div></div>'+
+      (l.through?'<div class="lt-blk"><span class="lt-lbl">Through: </span>'+ltLines(l.through)+'</div>':'')+
+      '<div class="lt-blk">'+esc(l.salutation||'')+'</div>'+
+      '<div class="lt-sub"><b>Sub:</b><span>'+esc(l.subject)+'</span></div>'+
+      (l.refline?'<div class="lt-sub"><b>Ref:</b><span style="text-decoration:none;font-weight:400">'+ltLines(l.refline)+'</span></div>':'')+
+      '<div class="lt-body">'+ltBody(l.body)+'</div>'+
+      '<div class="lt-close">'+ltLines(l.closing)+'</div><div class="lt-sig">'+ltLines(l.sign).replace(/^([^<]*)/,'<b>$1</b>')+'</div>'+
+      (l.encl?'<div class="lt-foot"><b>Encl:</b> '+ltLines(l.encl)+'</div>':'')+
+      (l.copyto?'<div class="lt-foot"><b>Copy to:</b><ol style="margin:2px 0 0 1.6em;padding:0">'+String(l.copyto).split('\n').filter(function(x){return x.trim();}).map(function(x){return '<li>'+esc(x.trim())+'</li>';}).join('')+'</ol></div>':'')+'</div>';}
+  function ltWord(l){   /* Word ignores most CSS classes, so every block carries inline styles */
+    var F="font-family:'Times New Roman',serif;",P=function(st,h){return '<p style="margin:0pt 0pt 0pt 0pt;'+F+'font-size:12pt;line-height:118%;'+st+'">'+h+'</p>';},
+      lines=function(t){return esc(t||'').split('\n').join('<br>');},
+      body=String(l.body||'').split(/\n\s*\n/).map(function(p){var L=p.split('\n'),i=L.findIndex(function(x){return /^\s*(\d+[.)]|[-•])\s+/.test(x);});
+        var li=function(x,n){return P('margin:0 0 2pt 54pt;text-indent:-18pt',(x.match(/^\s*(\d+[.)])/)?x.match(/^\s*(\d+[.)])/)[1]:'•')+'&nbsp;&nbsp;'+esc(x.replace(/^\s*(\d+[.)]|[-•])\s+/,'')));};
+        if(i>=0&&L.slice(i).every(function(x){return /^\s*(\d+[.)]|[-•])\s+/.test(x);}))return (i>0?P('text-align:justify;text-indent:36pt;margin:0 0 6pt',L.slice(0,i).map(esc).join('<br>')):'')+L.slice(i).map(li).join('')+P('margin:0 0 4pt','');
+        return P('text-align:justify;text-indent:36pt;margin:0 0 7pt',L.map(esc).join('<br>'));}).join(''),
+      right=function(h,top){return '<table width="100%" cellspacing="0" cellpadding="0" style="margin-top:'+top+'pt"><tr><td width="55%"></td><td style="'+F+'font-size:12pt;line-height:135%">'+h+'</td></tr></table>';},
+      sl=String(l.sign||'').split('\n');
+    return P('text-align:center;font-size:15.5pt;font-weight:bold','INDIRA GANDHI MEDICAL COLLEGE &amp; RESEARCH INSTITUTE')+P('text-align:center;font-size:10.5pt;font-style:italic','(A Government of Puducherry Institution)')+P('text-align:center;font-size:10.5pt','Kathirkamam, Puducherry – 605 009')+
+      P('text-align:center;font-size:13pt;font-weight:bold;letter-spacing:1pt;margin-top:3pt;padding-bottom:4pt;border-bottom:double 3pt #000','DEPARTMENT OF GENERAL SURGERY')+
+      '<table width="100%" cellspacing="0" cellpadding="0" style="margin:6pt 0 9pt"><tr><td style="'+F+'font-size:12pt;font-weight:bold">Ref. No.: '+esc(l.ref)+'</td><td align="right" style="'+F+'font-size:12pt;font-weight:bold">Date: '+esc(ltDmy(l.date))+'</td></tr></table>'+
+      (l.from?P('font-weight:bold','From')+P('margin:0 0 6pt 36pt',lines(l.from)):'')+P('font-weight:bold','To')+P('margin:0 0 6pt 36pt',lines(l.to))+
+      (l.through?P('margin:0 0 6pt','<b>Through:</b> '+lines(l.through)):'')+P('margin:0 0 6pt',esc(l.salutation||''))+
+      P('margin:0 0 6pt 36pt;text-indent:-36pt','<b>Sub:</b>&nbsp;&nbsp;&nbsp;<b><u>'+esc(l.subject)+'</u></b>')+(l.refline?P('margin:0 0 6pt 36pt;text-indent:-36pt','<b>Ref:</b>&nbsp;&nbsp;&nbsp;'+lines(l.refline)):'')+
+      body+right(lines(l.closing),8)+right('<b>'+esc(sl[0]||'')+'</b>'+(sl.length>1?'<br>'+sl.slice(1).map(esc).join('<br>'):''),28)+
+      (l.encl?P('font-size:10.5pt;margin-top:10pt','<b>Encl:</b> '+lines(l.encl)):'')+
+      (l.copyto?P('font-size:10.5pt;margin-top:10pt;font-weight:bold','Copy to:')+String(l.copyto).split('\n').filter(function(x){return x.trim();}).map(function(x,n){return P('font-size:10.5pt;margin-left:18pt',(n+1)+'. '+esc(x.trim()));}).join(''):'');}
+  function ltFile(l){return 'Letter_'+String(l.ref).replace(/[^A-Za-z0-9]+/g,'_')+'_'+String(l.subject||'').replace(/[^A-Za-z0-9]+/g,'_').slice(0,40);}
+  function ltExport(kind,l){
+    var doc='<html><head><meta charset="utf-8"><title>'+esc(l.ref)+'</title><style>@page{size:A4;margin:14mm 18mm 12mm}body{margin:0}'+LT_CSS+'</style></head><body>'+ltHtml(l)+'</body></html>';
+    if(kind==='pdf'){var w=window.open('','_blank');if(!w){msg('Allow pop-ups to print or save as PDF.');return;}w.document.write(doc);w.document.close();setTimeout(function(){try{w.focus();w.print();}catch(e){}},450);return;}
+    if(kind==='doc'){var wd='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>@page WordSection1{size:595.3pt 841.9pt;margin:34pt 51pt 28pt}div.WordSection1{page:WordSection1}p{margin:0}</style></head><body><div class="WordSection1">'+ltWord(l)+'</div></body></html>';
+      var b=new Blob(['\ufeff',wd],{type:'application/msword'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=ltFile(l)+'.doc';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},3000);}}
+  function ltCan(){return !!(window.IGMCRI_USER||window.IGMCRI_PREVIEW);}
+  function ltUpload(){   /* push every letter not yet on the server */
+    var S=LT(),ids=Object.keys(S.pending);if(!ids.length||!window.IGMCRI_API||!window.IGMCRI_USER)return Promise.resolve();
+    return ids.reduce(function(p,id){return p.then(function(){var l=ltById(id);if(!l){delete S.pending[id];return;}
+      return window.IGMCRI_API('letterSave',{letter:l}).then(function(j){if(j.ok){delete S.pending[id];l.updated_at=j.updated_at;}else if(j.error==='unknown_action'){LT_MODE='local';throw 'stop';}else if(j.error==='ref_taken'){l.syncErr='Reference number already used on the server';}});});},Promise.resolve()).catch(function(){}).then(function(){save();});}
+  function ltSync(){
+    if(!window.IGMCRI_API||!window.IGMCRI_USER){LT_MODE='local';return Promise.resolve();}
+    return ltUpload().then(function(){if(LT_MODE==='local')return;return window.IGMCRI_API('letterList',{}).then(function(j){
+      if(!j.ok){if(j.error==='unknown_action')LT_MODE='local';return;}
+      LT_MODE='server';var S=LT(),keep=S.list.filter(function(x){return S.pending[x.id];});
+      S.list=j.letters.filter(function(x){return !S.pending[x.id];}).concat(keep);save();});}).catch(function(){LT_MODE='local';});}
+  function ltSorted(){return LT().list.slice().sort(function(a,b){return ltSerial(b.ref)-ltSerial(a.ref)||String(b.date).localeCompare(String(a.date));});}
+  SCREENS.letters=function(a){
+    if(!a._synced){a._synced=1;ltSync().then(function(){var t=stack[stack.length-1];if(t&&t.screen==='letters')rerender();});}
+    var q=String(a.q||'').toLowerCase(),L=ltSorted().filter(function(l){return !q||(l.ref+' '+l.subject+' '+l.to).toLowerCase().indexOf(q)>=0;}),P=LT().pending;
+    var body=(LT_MODE==='local'&&Object.keys(P).length?'<div class="sh-note"><b>Saved on this device.</b> '+Object.keys(P).length+' letter(s) will upload to the department server automatically once it is updated / you are online.</div>':'')+
+      (ltCan()?'<button type="button" class="sh-btn primary wide" data-go="letterEdit" data-arg="{}" style="margin:4px 0 12px"><i class="fas fa-plus"></i> New letter</button>':'<p class="sh-foot">Sign in to write letters.</p>')+
+      '<div class="sh-f"><label for="ltQ">Search reference no., subject or addressee</label><input id="ltQ" type="search" value="'+esc(a.q||'')+'" placeholder="e.g. 0010 or Smart TV"></div>'+
+      (L.length?L.map(function(l){return row({t:esc(l.subject||'(no subject)'),s:esc(l.ref)+' · '+esc(ltDmy(l.date))+' · '+esc(l.status||'Draft')+(P[l.id]?' · <span style="color:#a15c00">Not uploaded</span>':''),ic:'<i class="fas fa-envelope-open-text"></i>',attrs:'data-go="letterView" data-arg=\''+esc(JSON.stringify({id:l.id}))+'\'',r:'<i class="fas fa-chevron-right"></i>'});}).join(''):empty(q?'No letter matches.':'No letters yet.'))+
+      '<div class="sh-msg" role="status"></div><p class="sh-foot">Reference numbers follow IGMCRI/OFF/LTR/year/DDMM/serial; the serial continues through the year.</p>';
+    return {title:'Official letters',body:body};
+  };
+  SCREENS.letterView=function(a){
+    var l=ltById(a.id);if(!l)return {title:'Letter',body:empty('This letter was removed.')};
+    var body='<style>'+LT_CSS+'</style><div class="lt-wrap"><div class="lt-sheet">'+ltHtml(l)+'</div></div>'+
+      '<div class="sh-actions" style="margin-top:12px"><button type="button" class="sh-btn primary" data-ltexp="pdf"><i class="fas fa-file-pdf"></i> Print / PDF</button><button type="button" class="sh-btn" data-ltexp="doc"><i class="fas fa-file-word"></i> Word</button>'+
+      (ltCan()?'<button type="button" class="sh-btn" data-go="letterEdit" data-arg=\''+esc(JSON.stringify({id:l.id}))+'\'><i class="fas fa-pen"></i> Edit</button><button type="button" class="sh-btn" data-ltdup="1"><i class="fas fa-copy"></i> Use as template</button>':'')+'</div>'+
+      (ltCan()?'<div class="sh-confirm" id="cf_ltdel" hidden><p>Delete '+esc(l.ref)+'? The reference number stays recorded on the server.</p><button type="button" class="sh-btn danger" data-ltdel="'+esc(l.id)+'">Yes, delete</button> <button type="button" class="sh-btn" data-ltcx="1">Cancel</button></div><button type="button" class="sh-btn wide subtle" data-askdel="ltdel" style="margin-top:12px"><i class="fas fa-trash"></i> Delete</button>':'')+
+      '<div class="sh-msg" role="status"></div><p class="sh-foot">'+esc(l.status||'Draft')+(l.updated_at?' · saved '+esc(String(l.updated_at).replace('T',' ').slice(0,16)):'')+(l.updated_by?' by '+esc(l.updated_by):'')+(LT().pending[l.id]?' · not uploaded yet':'')+'</p>';
+    return {title:esc(l.ref),body:body};
+  };
+  SCREENS.letterEdit=function(a){
+    if(!a.d){var o=a.id&&ltById(a.id);a.d=o?JSON.parse(JSON.stringify(o)):(a.tpl?JSON.parse(JSON.stringify(a.tpl)):{from:'',to:'',through:'',subject:'',refline:'',salutation:'Respected Sir/Madam,',body:'',closing:'Thanking you,\nYours faithfully,',sign:LT_SIGN,encl:'',copyto:'Office file',notes:''});
+      if(!o){a.d.id=uid('ltr');a.d.date=today();a.d.status='Draft';a.d.ref=ltNextRef(a.d.date);a.d.autoRef=1;}}
+    var d=a.d,f=function(id,lbl,v,rows,ph){return '<div class="sh-f"><label for="'+id+'">'+lbl+'</label>'+(rows?'<textarea id="'+id+'" rows="'+rows+'"'+(ph?' placeholder="'+esc(ph)+'"':'')+'>'+esc(v||'')+'</textarea>':'<input id="'+id+'" value="'+esc(v||'')+'"'+(ph?' placeholder="'+esc(ph)+'"':'')+'>')+'</div>';},
+      sel=function(id,lbl,L,v){return '<div class="sh-f"><label for="'+id+'">'+lbl+'</label><select id="'+id+'">'+L.map(function(o){return '<option'+(o===v?' selected':'')+'>'+esc(o)+'</option>';}).join('')+(L.indexOf(v)<0&&v?'<option selected>'+esc(v)+'</option>':'')+'</select></div>';};
+    var body='<style>'+LT_CSS+'</style><div class="lt-grid">'+f('ltRef','Reference no.',d.ref)+'<div class="sh-f"><label for="ltDate">Date</label><input type="date" id="ltDate" value="'+esc(d.date)+'"></div>'+sel('ltStatus','Status',['Draft','Signed & sent','Filed'],d.status)+'</div>'+
+      f('ltTo','To',d.to,4,'The Director,\nIndira Gandhi Medical College & Research Institute,\nPuducherry.')+f('ltThrough','Through (optional)',d.through,0,'e.g. Proper channel')+f('ltFrom','From (optional — usually left blank; the signature shows the sender)',d.from,4,LT_FROM)+
+      sel('ltSal','Salutation',['Respected Sir/Madam,','Respected Sir,','Respected Madam,','Sir,','Madam,','Dear Sir/Madam,'],d.salutation)+
+      f('ltSub','Subject',d.subject,2,'Request for … – reg.')+f('ltRefl','Reference (optional)',d.refline,2,'e.g. Your letter No. … dated …')+
+      f('ltBody','Letter text (leave a blank line between paragraphs; lines starting 1. 2. become a numbered list)',d.body,12)+
+      '<div class="lt-grid2">'+f('ltClose','Closing',d.closing,2)+f('ltSign','Signatory',d.sign,4)+'</div>'+
+      f('ltEncl','Enclosures (optional)',d.encl,2)+f('ltCopy','Copy to (one per line)',d.copyto,3)+f('ltNotes','Office note (not printed)',d.notes,2)+
+      '<button type="button" class="sh-btn primary wide" data-ltsave="1" style="margin-top:10px"><i class="fas fa-save"></i> Save letter</button><div class="sh-msg" role="status"></div>'+
+      '<details class="lt-prev" open><summary>Preview</summary><div class="lt-wrap"><div class="lt-sheet" id="ltPrev">'+ltHtml(d)+'</div></div></details>';
+    return {title:a.id?'Edit letter':'New letter',body:body};
+  };
   /* sync with the spreadsheet (Roster tab) when signed in */
   var pushT={};
   function rosterPush(key){
@@ -6225,6 +6348,17 @@ html.as-open,html.as-open body{overflow:hidden}
     var top=stack[stack.length-1];
     if(b.dataset.go){var arg={};try{arg=JSON.parse(b.dataset.arg||'{}');}catch(x){}if(b.dataset.replace)replace(b.dataset.go,arg);else push(b.dataset.go,arg);return;}
     if(b.dataset.cat){top.arg.cat=b.dataset.cat;rerender();return;}
+    if(b.dataset.ltexp){var lx=ltById(top.arg.id);if(lx)ltExport(b.dataset.ltexp,lx);return;}
+    if(b.dataset.ltcx){rerender();return;}
+    if(b.dataset.ltdup){var lo=ltById(top.arg.id);if(lo){var tp=JSON.parse(JSON.stringify(lo));delete tp.id;delete tp.updated_at;delete tp.updated_by;delete tp.created_by;delete tp.syncErr;push('letterEdit',{tpl:tp});}return;}
+    if(b.dataset.ltdel){var LS=LT(),did=b.dataset.ltdel,dl=ltById(did);LS.list=LS.list.filter(function(x){return x.id!==did;});var wasPending=LS.pending[did];delete LS.pending[did];save();
+      if(!wasPending&&window.IGMCRI_API&&window.IGMCRI_USER)window.IGMCRI_API('letterDelete',{id:did}).catch(function(){});logChange('Letters','Letter','deleted','',dl?dl.ref:did,'');back();return;}
+    if(b.dataset.ltsave){var L0=top.arg.d;L0.ref=String(L0.ref||'').trim();if(!L0.ref){msg('Enter the reference number.');return;}if(!String(L0.subject||'').trim()){msg('Enter the subject.');return;}if(!String(L0.to||'').trim()){msg('Enter whom the letter is addressed to.');return;}
+      var LS2=LT(),clash=LS2.list.filter(function(x){return x.id!==L0.id&&String(x.ref).toUpperCase()===L0.ref.toUpperCase();})[0];if(clash){msg('Reference number '+L0.ref+' is already used for “'+clash.subject+'”.');return;}
+      var rec=JSON.parse(JSON.stringify(L0));delete rec.autoRef;delete rec.syncErr;rec.updated_at=new Date().toISOString();rec.updated_by=currentUser();
+      var ex=ltById(rec.id);if(ex)LS2.list[LS2.list.indexOf(ex)]=rec;else LS2.list.push(rec);LS2.pending[rec.id]=1;save();
+      logChange('Letters','Letter',ex?'edited':'created','',rec.ref,rec.subject);replace('letterView',{id:rec.id});
+      ltUpload().then(function(){var t=stack[stack.length-1];if(t&&t.screen==='letterView')rerender();var r2=ltById(rec.id);msg(r2&&r2.syncErr?r2.syncErr+'. Change the reference number.':LT().pending[rec.id]?'Saved on this device (will upload when the server is updated).':'Saved.',!(r2&&r2.syncErr));});return;}
     if(b.dataset.iaexp){var ix=IA().list.filter(function(y){return y.id===top.arg.id;})[0];if(ix)iaExport(b.dataset.iaexp,ix);return;}
     if(b.dataset.iadel){var A=IA();A.list=A.list.filter(function(y){return y.id!==b.dataset.iadel;});iaSave();logChange('Internal assessment','Allotment','deleted','','',b.dataset.iadel);back();return;}
     if(b.dataset.iamv){var mv=b.dataset.iamv.split('|'),io=top.arg.d.order,i0=+mv[0],j0=i0+(+mv[1]);if(j0>=0&&j0<io.length){var t0=io[i0];io[i0]=io[j0];io[j0]=t0;}rerender();return;}
@@ -6303,6 +6437,11 @@ html.as-open,html.as-open body{overflow:hidden}
     if(t.id==='logMod'&&e.type==='change'){top.arg.mod=t.value;rerender();return;}
     if(t.id==='docYear'&&e.type==='change'){top.arg.yr=+t.value;rerender();return;}
     if(t.id==='roMonth'&&e.type==='change'){top.arg.m=t.value;rerender();return;}
+    if(top&&top.screen==='letters'&&t.id==='ltQ'){top.arg.q=t.value;if(e.type==='change'||!t.value||t.value.length>1){var pos=t.selectionStart;rerender();var n=document.getElementById('ltQ');if(n){n.focus();try{n.setSelectionRange(pos,pos);}catch(x){}}}return;}
+    if(top&&top.screen==='letterEdit'){var LD=top.arg.d,M={ltRef:'ref',ltTo:'to',ltThrough:'through',ltFrom:'from',ltSal:'salutation',ltSub:'subject',ltRefl:'refline',ltBody:'body',ltClose:'closing',ltSign:'sign',ltEncl:'encl',ltCopy:'copyto',ltNotes:'notes',ltStatus:'status'};
+      if(t.id==='ltDate'){LD.date=t.value;if(LD.autoRef){LD.ref=ltNextRef(LD.date);var rf=document.getElementById('ltRef');if(rf)rf.value=LD.ref;}}
+      else if(M[t.id]){LD[M[t.id]]=t.value;if(t.id==='ltRef')delete LD.autoRef;}else return;
+      var pv=document.getElementById('ltPrev');if(pv)pv.innerHTML=ltHtml(LD);return;}
     if(top&&top.screen==='iaEdit'){var D=top.arg.d;
       if(t.id==='iaTitle'){D.title=t.value;return;}
       if(e.type!=='change')return;
@@ -6808,7 +6947,7 @@ html.as-open,html.as-open body{overflow:hidden}
   var MENU=[
     {t:'Downloads',ic:'fa-download',items:[['a','downloads','fa-download','All downloads'],['a','docCheck','fa-book-open','Annual department report',{doc:'annual'}],['a','docCheck','fa-university','University inspection (COA)',{doc:'coa'}]]},
     {t:'Clinical management',ic:'fa-procedures',items:[['a','regdash','fa-chart-bar','Register dashboard (live counts & downloads)'],['a','nfc','fa-wifi','NFC tags · Dressing register'],['a','roster','fa-clipboard-list','Duty roster'],['a','vacation','fa-umbrella-beach','Winter vacation 2026 (faculty)'],['m','inventory','fa-box-open','Supplies & stock'],['m','outwardLetterRegister','fa-envelope-open-text','Outward letter register']]},
-    {t:'Department administration',ic:'fa-sitemap',items:[['a','personnel','fa-address-book','Personnel directory'],['a','personEdit','fa-user-plus','Add personnel'],['a','units','fa-th','Unit allocation (S1–S6)'],['a','cadre','fa-layer-group','Cadre strength'],['a','calendar','fa-calendar-check','Department calendar & leave'],['a','entList','fa-user-nurse','Interns',{ent:'interns'}],['a','entList','fa-tools','Equipment inventory',{ent:'equipment'}],['a','entList','fa-clinic-medical','Special clinics',{ent:'clinics'}],['a','entList','fa-hospital','Department facilities',{ent:'facility'}]]},
+    {t:'Department administration',ic:'fa-sitemap',items:[['a','letters','fa-envelope-open-text','Official letters (ref. no.)'],['a','personnel','fa-address-book','Personnel directory'],['a','personEdit','fa-user-plus','Add personnel'],['a','units','fa-th','Unit allocation (S1–S6)'],['a','cadre','fa-layer-group','Cadre strength'],['a','calendar','fa-calendar-check','Department calendar & leave'],['a','entList','fa-user-nurse','Interns',{ent:'interns'}],['a','entList','fa-tools','Equipment inventory',{ent:'equipment'}],['a','entList','fa-clinic-medical','Special clinics',{ent:'clinics'}],['a','entList','fa-hospital','Department facilities',{ent:'facility'}]]},
     {t:'Academics',ic:'fa-graduation-cap',items:[['a','myRecord','fa-id-badge','My record'],['a','personnel','fa-user-md','Faculty profiles',{cat:'faculty'}],['a','acadList','fa-book','Publications',{type:'publication'}],['a','acadList','fa-users','Conferences',{type:'conference'}],['a','acadList','fa-chalkboard-teacher','CME & workshops',{type:'cme'}],['a','acadList','fa-flask','Research projects',{type:'research'}],['a','acadList','fa-vial','ICMR projects',{type:'research',icmr:1}],['a','acadList','fa-award','Awards',{type:'award'}],['a','acadList','fa-chalkboard','Academic activities',{type:'activity'}],['m','academicSchedule','fa-calendar-alt','PG activities & teaching schedule'],['a','ia','fa-tasks','Internal assessment · paper correction'],['m','universityExams','fa-file-signature','Examination documents'],['m','faculty','fa-folder-open','Faculty files'],['m','postgraduates','fa-folder','PG files']]},
     {t:'Document generation',ic:'fa-file-alt',items:[['a','downloads','fa-download','Downloads (all reports)'],['a','docCheck','fa-university','Pondicherry University COA',{doc:'coa'}],['a','docCheck','fa-file-medical','NMC Form B – staff',{doc:'nmc'}],['a','docCheck','fa-book-open','Annual department report',{doc:'annual'}]]},
     {t:'Admin & security',ic:'fa-shield-alt',items:[['l','sheet','fa-table','Open register spreadsheet (Google Sheets)'],['a','roles','fa-user-shield','Users & roles'],['a','log','fa-history','Change log'],['a','backup','fa-database','Backup & restore']]}
@@ -6985,7 +7124,7 @@ html.as-open,html.as-open body{overflow:hidden}
 
   window.MApp={refresh:function(){renderAll();if(window.Desk)Desk.render();},MENU:MENU,FORMS:FORMS,events:events,attendance:attendance,batches:Object.keys(BATCH_SIZE),counts:function(){return REGISTERS.filter(function(r){return r.stat;}).map(function(r){var lc=window.IGMCRI_COUNTS&&window.IGMCRI_COUNTS[r.stat];return {name:r.name,id:r.id,stat:r.stat,today:lc?lc.today:'–',month:lc?lc.month:'–',live:!!lc};});}};
   function init(){
-    var hr=function(){var h=location.hash.slice(1);if((h==='roster'||h==='regdash'||h==='ia')&&window.MAdmin){history.replaceState(null,'',location.pathname);MAdmin.open(h,{});}else if((h==='calendar'||h==='schedule')&&document.getElementById('mApp')){history.replaceState(null,'',location.pathname);go(h);}};setTimeout(hr,400);window.addEventListener('hashchange',hr);
+    var hr=function(){var h=location.hash.slice(1);if((h==='roster'||h==='regdash'||h==='ia'||h==='letters')&&window.MAdmin){history.replaceState(null,'',location.pathname);MAdmin.open(h,{});}else if((h==='calendar'||h==='schedule')&&document.getElementById('mApp')){history.replaceState(null,'',location.pathname);go(h);}};setTimeout(hr,400);window.addEventListener('hashchange',hr);
     if(document.getElementById('mApp'))return;
     shell();clock();renderAll();
     setInterval(clock,15000);
