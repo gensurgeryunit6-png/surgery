@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head>
+<meta name="igmcri-build" content="1796870217"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Attendance QR · Department of General Surgery – IGMCRI</title>
+<style>
+:root{--navy:#0F2D3F;--teal:#0E7C86;--ink3:#5B6B78}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#fff;color:var(--navy);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#v{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));text-align:center}
+.dep{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+h1{margin:0;font-size:clamp(18px,3vw,38px);line-height:1.2}
+.qr{width:min(60vh,86vw);aspect-ratio:1}.qr svg{width:100%;height:100%;display:block}
+.code{font-size:clamp(26px,5vw,62px);font-weight:900;letter-spacing:.2em}
+.cnt{font-size:clamp(15px,2.1vw,26px);font-weight:800;color:#0B5A4C}
+.due{font-size:clamp(13px,1.7vw,20px);font-weight:700;color:#0B5A4C}
+.hint{font-size:13px;color:var(--ink3)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.btn{font:inherit;font-weight:700;font-size:14px;border-radius:10px;padding:10px 16px;border:1px solid #CFD8DF;background:#fff;color:var(--navy);cursor:pointer}
+.btn.p{background:var(--teal);border-color:var(--teal);color:#fff}
+.msg{font-size:13px;color:#0B5A4C;min-height:18px}
+.big{font-size:22px;font-weight:800;margin:0 0 8px}
+:fullscreen .bar,:fullscreen .msg{display:none}
+</style></head><body>
+<div id="v"><div class="dep">Department of General Surgery · IGMCRI</div><p class="hint">Loading…</p></div>
+<script src="../config.js"></script><script src="qrcode-generator.js"></script>
+<script>
+(function(){
+var API=(window.IGMCRI_CONFIG||{}).api||'',Q=new URLSearchParams(location.search),SID=Q.get('s')||'',D=Q.get('d')||'',S=null,due=0,cache={};
+var $=function(i){return document.getElementById(i);};
+var esc=function(v){return String(v==null?'':v).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+function t12(t){if(!t)return '';var h=+t.slice(0,2),m=t.slice(3,5);return (h%12||12)+':'+m+(h<12?' AM':' PM');}
+function markUrl(){return new URL('mark.html?s='+S.token+(S.qr_k?'&k='+S.qr_k:''),location.href).href;}
+function qrSvg(u){if(cache[u])return cache[u];var q=qrcode(0,'M');q.addData(u);q.make();var n=q.getModuleCount(),m=2,p='';
+  for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(q.isDark(r,c))p+='M'+(c+m)+' '+(r+m)+'h1v1h-1z';
+  return cache[u]='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+(n+2*m)+' '+(n+2*m)+'" shape-rendering="crispEdges" role="img" aria-label="Attendance QR code"><rect width="100%" height="100%" fill="#fff"/><path d="'+p+'" fill="#0F2D3F"/></svg>';}
+function end(h,p){$('v').innerHTML='<div class="dep">Department of General Surgery · IGMCRI</div><p class="big">'+esc(h)+'</p><p class="hint">'+esc(p)+'</p>';}
+var built=false;
+function render(){
+  if(!built){built=true;
+    $('v').innerHTML='<div class="dep">Department of General Surgery · IGMCRI</div><h1 id="ti"></h1><div class="qr" id="qr"></div><div class="code" id="cd"></div><div class="cnt" id="ct"></div><div class="due" id="du"></div>'+
+      '<div class="hint">Scan the QR with your phone camera · choose your name · enter the 4-digit code</div>'+
+      '<div class="bar"><button class="btn p" type="button" id="sh">Share this screen link</button><button class="btn" type="button" id="fs">⛶ Full screen</button></div><div class="msg" id="mg" role="status"></div>';
+    $('sh').onclick=share;$('fs').onclick=function(){var e=document.documentElement;(e.requestFullscreen||e.webkitRequestFullscreen||function(){}).call(e);};}
+  $('ti').textContent=S.title+(S.topic?' · '+S.topic:'')+' · '+S.batch;
+  $('qr').innerHTML=qrSvg(markUrl());$('cd').textContent='CODE '+S.code;
+  $('ct').textContent='Attendance: '+(S.count||0)+' student'+(S.count===1?'':'s');}
+function share(){var u=location.href,t='Attendance QR — '+S.title+' ('+S.batch+'), '+t12(S.start)+'–'+t12(S.end)+'. Open on the projector / classroom screen.';
+  if(navigator.share){navigator.share({title:'Attendance QR',text:t,url:u}).catch(function(){});return;}
+  (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){$('mg').textContent='Link copied — paste it on the classroom computer or send it to the faculty taking the class.';}).catch(function(){$('mg').textContent=u;});}
+function load(){if(!API){end('Not set up','The attendance server address is missing.');return;}
+  fetch(API+'?action=attDisplay&s='+encodeURIComponent(SID)+'&d='+encodeURIComponent(D)).then(function(r){return r.json();}).then(function(j){
+    if(!j.ok){end('This link is not valid','The session code may have been changed. Open the new link from the attendance page.');stop();return;}
+    if(j.status!=='active'){end(j.status==='expired'?'This session has ended':'This session is closed',(j.title||'')+(j.batch?' · '+j.batch:''));stop();return;}
+    S=j;due=j.qr_k?Date.now()+j.qr_ms:0;render();
+  }).catch(function(){if($('mg'))$('mg').textContent='Connection lost — retrying…';});}
+var tick=null,poll=null;function stop(){clearInterval(tick);clearInterval(poll);}
+load();poll=setInterval(function(){if(!document.hidden)load();},6000);
+tick=setInterval(function(){if(!S||!due||!$('du'))return;var s=Math.ceil((due-Date.now())/1000);
+  if(s<=0){due=0;$('du').textContent='Changing QR…';load();return;}
+  $('du').textContent='🔄 QR changes in '+s+' s — scan the one on screen now';},500);
+try{if(navigator.wakeLock)navigator.wakeLock.request('screen').catch(function(){});}catch(e){}
+})();
+</script>
+</body></html>
