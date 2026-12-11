@@ -79,7 +79,7 @@ fetch(base+'version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ret
     if(!r.ok)throw new Error('server '+r.status);
     return r.json();
   }
-  window.IGMCRI_API=function(action,extra){var s=getS();var b=Object.assign({action:action,token:s&&s.token},extra||{});return call(b).then(function(j){if(!j.ok&&j.error==='not_signed_in'){if(s){setS(null);lock();signInView('Your session ended. Please sign in again.');}}return j;});};
+  window.IGMCRI_API=function(action,extra){var s=getS();var b=Object.assign({action:action,token:s&&s.token},extra||{});return call(b).then(function(j){if(!j.ok&&j.error==='not_signed_in'){if(s&&s.role!=='attendance'){setS(null);lock();signInView('Your session ended. Please sign in again.');}}return j;});};
 
   function gate(){var g=document.getElementById('authGate');if(!g){g=document.createElement('div');g.id='authGate';document.body.insertBefore(g,document.body.firstChild);}return g;}
   function view(html){gate().innerHTML='<div class="ag-card"><div class="ag-eb">IGMC &amp; RI · Department of General Surgery</div><h1>Surgery Dashboard</h1>'+html+'</div><p class="ag-foot">Access is limited to authorised department administrators.</p>';}
@@ -116,6 +116,7 @@ function igmcriGoogleSignOut(){try{if(window.google&&google.accounts&&google.acc
       if(!API()){gm.className='ag-msg err';gm.textContent='The app is not connected to the backend yet (config.js has no web app address).';return;}
       try{var j=await call({action:'googleLogin',credential:cred});
         if(!j.ok){gm.className='ag-msg err';gm.textContent=j.error==='not_authorised'?'The Google account '+(j.email||'')+' is not authorised for this dashboard.':j.error==='google_not_configured'?'Google sign-in is not set up in the backend script yet.':'Google sign-in failed. Please try again.';return;}
+        if(j.role==='attendance'){setS({token:j.token,email:j.email,role:'attendance',exp:Date.now()+(j.expires_in||43200)*1000-60000});gm.className='ag-msg ok';gm.innerHTML='This account has <b>attendance access only</b>. <a href="attendance/faculty.html">Open Session attendance →</a>';return;}
         setS({token:j.token,email:j.email,exp:Date.now()+(j.expires_in||43200)*1000-60000});unlock(j.email);}
       catch(err){gm.className='ag-msg err';gm.textContent='Could not reach the backend. Check the internet connection.';}
     },function(){var g=document.getElementById('agGoogle');if(g)g.innerHTML='<div class="ag-msg warn">Google sign-in is not available here. Use your password below.</div>';var d=document.getElementById('agPwd');if(d){d.hidden=false;d.open=true;}});
@@ -132,6 +133,7 @@ function igmcriGoogleSignOut(){try{if(window.google&&google.accounts&&google.acc
       try{
         var j=await call({action:'login',email:email,password:pw});
         if(!j.ok){msg(j.error==='locked'?'Too many wrong attempts. Wait 15 minutes and try again.':j.error==='invalid_login'?'Email or password is incorrect.':'Sign-in failed: '+j.error);return;}
+        if(j.role==='attendance'){setS({token:j.token,email:j.email,role:'attendance',exp:Date.now()+(j.expires_in||43200)*1000-60000});var mm=document.getElementById('agMsg');if(mm){mm.className='ag-msg ok';mm.innerHTML='This account has <b>attendance access only</b>. <a href="attendance/faculty.html">Open Session attendance →</a>';}return;}
         setS({token:j.token,email:j.email,exp:Date.now()+(j.expires_in||43200)*1000-60000});
         try{localStorage.setItem('ag-last-email',email);}catch(x){}
         unlock(j.email);
@@ -170,6 +172,7 @@ function igmcriGoogleSignOut(){try{if(window.google&&google.accounts&&google.acc
       window.IGMCRI_PREVIEW=true;unlock('');var t=document.createElement('div');t.id='agPreview';t.textContent='Preview · sign-in is skipped inside Claude.';document.body.appendChild(t);return;
     }
     var s=getS();
+    if(s&&s.email&&s.role==='attendance'){unlockGuest();return;}
     if(s&&s.email){unlock(s.email);if(/^#login$/.test(location.hash))history.replaceState(null,'',location.pathname);return;}
     setS(null);
     if(/^#login$/.test(location.hash)){signInView();return;}
