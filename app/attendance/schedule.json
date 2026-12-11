@@ -1,0 +1,1015 @@
+{
+"generated": "ug_2026_27",
+"classes": [
+{
+"date": "2026-11-20",
+"start": "14:00",
+"end": "16:30",
+"title": "Seminar",
+"type": "Seminars/Tutorials/SGD",
+"topic": "SU25.3 — Seminar: Carcinoma breast – clinical presentation, diagnosis, staging and management Tutorial: Breast carcinoma specimen identification, Modified radic…",
+"batch": "2023 Batch · Phase 3 Part 2",
+"faculty": "Dr Ray & Team"
+},
+{
+"date": "2026-11-26",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU25.3 — Describe the etiopathogenesis, clinical features, Investigations and principles of treatment of tumours of breast",
+"batch": "2023 Batch · Phase 3 Part 2",
+"faculty": "Dr Ray"
+},
+{
+"date": "2026-11-27",
+"start": "14:00",
+"end": "16:30",
+"title": "Seminar",
+"type": "Seminars/Tutorials/SGD",
+"topic": "SU 2 — Seminar: Shock – types and pathophysiology, principles of resuscitation Tutorial: Clinical Recognition of Shock at Bedside, Initial Management, Monitorin…",
+"batch": "2023 Batch · Phase 3 Part 2",
+"faculty": "Dr Keerthi Unit"
+},
+{
+"date": "2026-12-03",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU26.3 — Describe the clinical features of mediastinal diseases and the principles of management",
+"batch": "2023 Batch · Phase 3 Part 2",
+"faculty": "Dr Ashley"
+},
+{
+"date": "2026-12-04",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU12.1 — Enumerate the causes and consequences of malnutrition in the surgical patient",
+"batch": "2024 Batch · Phase 3 Part 1",
+"faculty": "Dr Ramchandar"
+},
+{
+"date": "2026-12-04",
+"start": "14:00",
+"end": "16:30",
+"title": "Test / Internal assessment",
+"type": "Theory IA - 2",
+"topic": "INTERNAL ASSESSMENT 2 – Transplantation; Minimal Invasive Surgery; Breast & Endocrine; Trauma",
+"batch": "2023 Batch · Phase 3 Part 2",
+"faculty": "Department of General Surgery"
+},
+{
+"date": "2026-12-07",
+"start": "14:00",
+"end": "16:30",
+"title": "Seminar",
+"type": "Seminar/Tutorials/SGD",
+"topic": "SU9.1 — Diagnostic imaging & tissue engineering",
+"batch": "2024 Batch · Phase 3 Part 1",
+"faculty": "Unit -1"
+},
+{
+"date": "2026-12-10",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU28.14 — Describe the clinical features, investigations tumors of large intestine",
+"batch": "2022 Batch · Phase 3 Part 2",
+"faculty": "Dr Basava"
+},
+{
+"date": "2026-12-10",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU26.4 — Describe the etiology, pathogenesis disease of lung",
+"batch": "2023 Batch · Phase 3 Part 2",
+"faculty": "Dr Ashley"
+},
+{
+"date": "2026-12-11",
+"start": "08:00",
+"end": "09:00",
+"title": "Self-directed learning",
+"type": "SDL",
+"topic": "SU12.2 — Describe and discuss the methods of estimation and replacement of the fluid and electrolyte requirements in the surgical patient",
+"batch": "2024 Batch · Phase 3 Part 1",
+"faculty": "Unit -2"
+},
+{
+"date": "2026-12-11",
+"start": "14:00",
+"end": "16:30",
+"title": "Seminar",
+"type": "Seminars/Tutorials/SGD",
+"topic": "SU28.14 — Seminar: Colorectal cancer Tutorial: APR specimen orientation, Steps of APR, Stoma site marking. MCQs:",
+"batch": "2022 Batch · Phase 3 Part 2",
+"faculty": "Dr Basava Unit"
+},
+{
+"date": "2026-12-11",
+"start": "14:00",
+"end": "16:30",
+"title": "Seminar",
+"type": "Seminars/Tutorials/SGD",
+"topic": "SU26.3 — Seminar: Mediastenum Tutorial: Mediastinal masses: specimen correlation, Chest X-ray mediastinal widening, CT chest mediastinum – compartmental approac…",
+"batch": "2023 Batch · Phase 3 Part 2",
+"faculty": "Dr Ashley Unit"
+},
+{
+"date": "2026-12-14",
+"start": "14:00",
+"end": "16:30",
+"title": "Seminar",
+"type": "Seminar/Tutorials/SGD",
+"topic": "SU9.1 — Endoscopy and Lasers in surgery",
+"batch": "2024 Batch · Phase 3 Part 1",
+"faculty": "Dr Ilanchezian"
+},
+{
+"date": "2026-12-15",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU5.3 — Discuss skin graft & Flap",
+"batch": "2025 Batch · Phase 2",
+"faculty": "Dr Govardhanan"
+},
+{
+"date": "2026-12-17",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU28.15 — Describe the principles of management of diseases of Appendix including appendicitis and its complications.",
+"batch": "2022 Batch · Phase 3 Part 2",
+"faculty": "Dr Jawahar"
+},
+{
+"date": "2026-12-17",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU26.4 — Describe the etiology, pathogenesis tumors of lung",
+"batch": "2023 Batch · Phase 3 Part 2",
+"faculty": "Dr Ashley"
+},
+{
+"date": "2026-12-18",
+"start": "08:00",
+"end": "09:00",
+"title": "Self-directed learning",
+"type": "SDL",
+"topic": "SU12.3 — Discuss the nutritional requirements of surgical patients, the methods of providing nutritional support and their complications",
+"batch": "2024 Batch · Phase 3 Part 1",
+"faculty": "Dr Pradeep"
+},
+{
+"date": "2026-12-18",
+"start": "14:00",
+"end": "16:30",
+"title": "Seminar",
+"type": "Seminars/Tutorials/SGD",
+"topic": "SU28.15 — Seminar: Appendicitis Tutorial: Inflamed appendix specimen, Open appendicectomy steps, Laparoscopic appendicectomy ports. MCQs:",
+"batch": "2022 Batch · Phase 3 Part 2",
+"faculty": "Dr Jawahar Unit"
+},
+{
+"date": "2026-12-18",
+"start": "14:00",
+"end": "16:30",
+"title": "Seminar",
+"type": "Seminars/Tutorials/SGD",
+"topic": "SU20.1 — Seminar: Head and neck cancer Tutorial: Cervical lymph node levels, MRND specimen orientation, Steps of Modified Radical Neck Dissection. MCQs:",
+"batch": "2023 Batch · Phase 3 Part 2",
+"faculty": "Dr Mima unit"
+},
+{
+"date": "2026-12-21",
+"start": "14:00",
+"end": "16:30",
+"title": "Seminar",
+"type": "Seminar/Tutorials/SGD",
+"topic": "SU9.2 — Principles of oncology",
+"batch": "2024 Batch · Phase 3 Part 1",
+"faculty": "Dr Adam"
+},
+{
+"date": "2026-12-22",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU5.1 — Factors affecting wound healing.",
+"batch": "2025 Batch · Phase 2",
+"faculty": "Dr Ram"
+},
+{
+"date": "2026-12-24",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU28.14 — Describe principles of management of tumors of large intestine",
+"batch": "2022 Batch · Phase 3 Part 2",
+"faculty": "Dr Basava"
+},
+{
+"date": "2026-12-24",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU21.1 — Describe surgical anatomy of the salivary glands, pathology of salivary glands",
+"batch": "2023 Batch · Phase 3 Part 2",
+"faculty": "Dr Selva"
+},
+{
+"date": "2026-12-25",
+"start": "14:00",
+"end": "16:30",
+"title": "Seminar",
+"type": "Seminars/Tutorials/SGD",
+"topic": "SU 10 — Seminar: Post-operative complications (General Surgery) Tutorial: NG tube, ET tube, LMA, drains MCQs:",
+"batch": "2022 Batch · Phase 3 Part 2",
+"faculty": "Dr Keerthi & Team"
+},
+{
+"date": "2026-12-28",
+"start": "14:00",
+"end": "16:30",
+"title": "Seminar",
+"type": "Seminar/Tutorials/SGD",
+"topic": "SU10 — Preoperative care including the high-risk surgical patient",
+"batch": "2024 Batch · Phase 3 Part 1",
+"faculty": "Unit -5"
+},
+{
+"date": "2026-12-29",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU5.3 — Differentiate the various types of wounds and chronic wound and management",
+"batch": "2025 Batch · Phase 2",
+"faculty": "Dr Ram"
+},
+{
+"date": "2026-12-31",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU21.2 — Enumerate the clinical presentation, appropriate investigations and describe the Principles of treatment of disorders of salivary glands",
+"batch": "2023 Batch · Phase 3 Part 2",
+"faculty": "Dr Selva"
+},
+{
+"date": "2027-01-04",
+"start": "14:00",
+"end": "16:30",
+"title": "Seminar",
+"type": "Seminar/Tutorials/SGD",
+"topic": "SU11 — Day case surgery & Pain relief",
+"batch": "2024 Batch · Phase 3 Part 1",
+"faculty": "Unit -2"
+},
+{
+"date": "2027-01-05",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU5.1 — Describe normal wound healing",
+"batch": "2025 Batch · Phase 2",
+"faculty": "Dr Ram"
+},
+{
+"date": "2027-01-07",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU28.16 — Describe applied anatomy of the rectum and anal canal.",
+"batch": "2022 Batch · Phase 3 Part 2",
+"faculty": "Dr Srivengatesh"
+},
+{
+"date": "2027-01-07",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU27.1 — Describe the etiopathogenesis, clinical features, investigations and principles of treatment of occlusive arterial disease.",
+"batch": "2023 Batch · Phase 3 Part 2",
+"faculty": "Dr Kapil"
+},
+{
+"date": "2027-01-08",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU4.1 — Describe Pathophysiology of Burns",
+"batch": "2024 Batch · Phase 3 Part 1",
+"faculty": "Dr Viswanathan"
+},
+{
+"date": "2027-01-08",
+"start": "14:00",
+"end": "15:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU28.17 — Describe the clinical features, investigations and principles of management of common anorectal diseases",
+"batch": "2022 Batch · Phase 3 Part 2",
+"faculty": "Dr Srivengatesh"
+},
+{
+"date": "2027-01-08",
+"start": "14:00",
+"end": "16:30",
+"title": "Seminar",
+"type": "Seminars/Tutorials/SGD",
+"topic": "SU20.1-21.2 — Tutorial: Parotid specimen anatomy, Parotidectomy steps (facial nerve), Submandibular gland excision MCQs:",
+"batch": "2023 Batch · Phase 3 Part 2",
+"faculty": "Dr Selva Unit"
+},
+{
+"date": "2027-01-08",
+"start": "15:00",
+"end": "16:30",
+"title": "Seminar",
+"type": "Seminars/Tutorials/SGD",
+"topic": "SU28.16-1.7 — Seminar: Anorectal diseases Tutorial: Hemorrhoid specimen. Fistula probe & instruments, Steps of fistulectomy and Hemorrhoidectomy. MCQs:",
+"batch": "2022 Batch · Phase 3 Part 2",
+"faculty": "Dr Srivengatesh Unit"
+},
+{
+"date": "2027-01-11",
+"start": "14:00",
+"end": "16:30",
+"title": "Test / Internal assessment",
+"type": "IA",
+"topic": "SU14.1,SU1, SU14.3, SU2 & 3, SU14.3, SU4, SU12.1, SU6, SU7.1 & 7.2, SU14 & 9.1, SU12.2, SU9.1, SU12.3, SU8.1, SU8.3",
+"batch": "2024 Batch · Phase 3 Part 1",
+"faculty": "Unit - 2"
+},
+{
+"date": "2027-01-12",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU9.1 — Choose appropriate biochemical, microbiological, pathological and interpret the investigative data in a surgical patient",
+"batch": "2025 Batch · Phase 2",
+"faculty": "Dr Govardhanan"
+},
+{
+"date": "2027-01-14",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU29.1& 29.2 — Describe the causes, investigations and principles of management Of Hematuria&of congenital anomalies of genitourinary system",
+"batch": "2022 Batch · Phase 3 Part 2",
+"faculty": "Dr vijayaganapathy"
+},
+{
+"date": "2027-01-14",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU27.3 & SU27.4 — Describe clinical features, investigations and principles of management of vasospastic disorders. Describe the types of gangrene and principle…",
+"batch": "2023 Batch · Phase 3 Part 2",
+"faculty": "Dr Kapil"
+},
+{
+"date": "2027-01-18",
+"start": "14:00",
+"end": "16:30",
+"title": "Seminar",
+"type": "Seminar/Tutorials/SGD",
+"topic": "SU10 — Postoperative care including perioperative optimisation",
+"batch": "2024 Batch · Phase 3 Part 1",
+"faculty": "Unit -3"
+},
+{
+"date": "2027-01-19",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU9.1 — Choose imaging investigations and endoscopic investigations and interpret the investigative data in a surgical patient",
+"batch": "2025 Batch · Phase 2",
+"faculty": "Dr Govardhanan"
+},
+{
+"date": "2027-01-21",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU29.3& SU 29.4 — Describe the Clinical features, Investigations and principles of management of urinary tract infection. Describe the clinical features, invest…",
+"batch": "2022 Batch · Phase 3 Part 2",
+"faculty": "Dr vijayaganapathy"
+},
+{
+"date": "2027-01-21",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU27.5&SU27.6 — Describe the applied anatomy of venous system of lower limb. Describe pathophysiology, clinical features, Investigations and principles of manag…",
+"batch": "2023 Batch · Phase 3 Part 2",
+"faculty": "Dr Kapil"
+},
+{
+"date": "2027-01-22",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU4.2 — Describe Clinical features, Diagnose of type and extent of burns",
+"batch": "2024 Batch · Phase 3 Part 1",
+"faculty": "Dr Viswanathan"
+},
+{
+"date": "2027-01-22",
+"start": "14:00",
+"end": "16:30",
+"title": "Test / Internal assessment",
+"type": "Test",
+"topic": "GIT – Small intestine, Large intestine, Anorectum, neonatal obstruction and Short gut syndrome, Nutrition in surgical patients, Post-operative complications and…",
+"batch": "2022 Batch · Phase 3 Part 2",
+"faculty": "Unit - 4"
+},
+{
+"date": "2027-01-22",
+"start": "14:00",
+"end": "16:30",
+"title": "Seminar",
+"type": "Seminars/Tutorials/SGD",
+"topic": "SU17 — Seminar: Peripheral arterial disease & Gangrene Tutorial: Doppler arterial waveforms, Amputation specimen & levels. Amputation instruments MCQs:",
+"batch": "2023 Batch · Phase 3 Part 2",
+"faculty": "Dr Kapil Unit"
+},
+{
+"date": "2027-01-25",
+"start": "14:00",
+"end": "16:30",
+"title": "Seminar",
+"type": "Seminar/Tutorials/SGD",
+"topic": "SU12 — Nutrition and fluid therapy",
+"batch": "2024 Batch · Phase 3 Part 1",
+"faculty": "Unit -4"
+},
+{
+"date": "2027-01-28",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU29.7 — Describe the principles of management of acute and chronic retention of urine",
+"batch": "2022 Batch · Phase 3 Part 2",
+"faculty": "Dr vijayaganapathy"
+},
+{
+"date": "2027-01-28",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU27.6 — Describe pathophysiology, clinical features, Investigations and principles of management of Varicose veins",
+"batch": "2023 Batch · Phase 3 Part 2",
+"faculty": "Dr Kapil"
+},
+{
+"date": "2027-01-29",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU4.2 — Describe the principle of management burns and plan appropriate treatment",
+"batch": "2024 Batch · Phase 3 Part 1",
+"faculty": "Dr Viswanathan"
+},
+{
+"date": "2027-01-29",
+"start": "14:00",
+"end": "15:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU29.5 — Describe the clinical features,investigations and principles of management of renal calculi",
+"batch": "2022 Batch · Phase 3 Part 2",
+"faculty": "Dr vijayaganapathy"
+},
+{
+"date": "2027-01-29",
+"start": "14:00",
+"end": "16:30",
+"title": "Seminar",
+"type": "Seminars/Tutorials/SGD",
+"topic": "SU27 — Tutorial: Varicose vein surgery instruments, Steps of Trendelenburg procedure, Compression therapy demonstration. MCQs:",
+"batch": "2023 Batch · Phase 3 Part 2",
+"faculty": "Dr Kapil Unit"
+},
+{
+"date": "2027-01-29",
+"start": "15:00",
+"end": "16:30",
+"title": "Seminar",
+"type": "Seminars/Tutorials/SGD",
+"topic": "SU29.5 — Seminar: Urolthiasis Tutorial: Renal stone specimens, PCNL instruments, Imaging correlation. MCQs:,",
+"batch": "2022 Batch · Phase 3 Part 2",
+"faculty": "Dr vijayganapathy Unit"
+},
+{
+"date": "2027-02-01",
+"start": "14:00",
+"end": "16:30",
+"title": "Seminar",
+"type": "Seminar/Tutorials/SGD",
+"topic": "SU4 — Burns",
+"batch": "2024 Batch · Phase 3 Part 1",
+"faculty": "Unit -5"
+},
+{
+"date": "2027-02-02",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU14.1 — Describe Aseptic techniques, sterilization and disinfection",
+"batch": "2025 Batch · Phase 2",
+"faculty": "Dr Keerthi"
+},
+{
+"date": "2027-02-04",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU29.6 &29.8 — Describe the clinical features, investigations and principles of management of urological malignancy",
+"batch": "2022 Batch · Phase 3 Part 2",
+"faculty": "Dr vijayaganapathy"
+},
+{
+"date": "2027-02-04",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU27.7 — Describe pathophysiology, clinical features, investigations and principles of management of Lymph edema, lymphangitis and Lymphomas",
+"batch": "2023 Batch · Phase 3 Part 2",
+"faculty": "Dr Kapil"
+},
+{
+"date": "2027-02-05",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU6.1 — Define and describe the aetiology and pathogenesis of surgical Infections",
+"batch": "2024 Batch · Phase 3 Part 1",
+"faculty": "Dr Ramchandar"
+},
+{
+"date": "2027-02-05",
+"start": "14:00",
+"end": "15:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU29.9& 29.11 — Describe the clinical features, investigations and principles of management of disorders of prostate&urethral strictures",
+"batch": "2022 Batch · Phase 3 Part 2",
+"faculty": "Dr vijayaganapathy"
+},
+{
+"date": "2027-02-05",
+"start": "14:00",
+"end": "16:30",
+"title": "Seminar",
+"type": "Seminars/Tutorials/SGD",
+"topic": "SU1 — Seminar: Metabolic response to injury Tutorial: ABG interpretation, Physiological parameters & monitoring in surgical stress MCQs:",
+"batch": "2023 Batch · Phase 3 Part 2",
+"faculty": "Dr Ramchander Unit"
+},
+{
+"date": "2027-02-05",
+"start": "15:00",
+"end": "16:30",
+"title": "Seminar",
+"type": "Seminars/Tutorials/SGD",
+"topic": "SU29.6 — Seminar: Uromalignancy Tutorial: Nephrectomy specimen, Imaging staging, Surgical principles. MCQs:",
+"batch": "2022 Batch · Phase 3 Part 2",
+"faculty": "Dr vijayganapathy Unit"
+},
+{
+"date": "2027-02-08",
+"start": "14:00",
+"end": "16:30",
+"title": "Seminar",
+"type": "Seminar/Tutorials/SGD",
+"topic": "SU15 — Biomedical waste management",
+"batch": "2024 Batch · Phase 3 Part 1",
+"faculty": "Unit -1"
+},
+{
+"date": "2027-02-09",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU7.1 & 7.2 — Describe the Planning and conduct of Surgical audit. Describe the principles and steps of clinical research in General Surgery",
+"batch": "2025 Batch · Phase 2",
+"faculty": "Dr Ram"
+},
+{
+"date": "2027-02-11",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU30.1 — Describe the clinical features, investigations and principles of management of phimosis, paraphimosis and carcinoma penis",
+"batch": "2022 Batch · Phase 3 Part 2",
+"faculty": "Dr Ganesan"
+},
+{
+"date": "2027-02-11",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU28.1 — Describe pathophysiology, clinical features, Investigations and principles of management of Inguinal Hernias",
+"batch": "2023 Batch · Phase 3 Part 2",
+"faculty": "Dr Ray"
+},
+{
+"date": "2027-02-12",
+"start": "08:00",
+"end": "09:00",
+"title": "Self-directed learning",
+"type": "SDL",
+"topic": "SU6.2 — Enumerate Prophylactic and therapeutic antibiotics. Plan appropriate management",
+"batch": "2024 Batch · Phase 3 Part 1",
+"faculty": "Unit -6"
+},
+{
+"date": "2027-02-12",
+"start": "14:00",
+"end": "15:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU30.2-5 — Describe the applied anatomy clinical features, investigations and principles of management of undescended testis &epidydimo-orchitis, varicocele & H…",
+"batch": "2022 Batch · Phase 3 Part 2",
+"faculty": "Dr Ashley"
+},
+{
+"date": "2027-02-12",
+"start": "14:00",
+"end": "16:30",
+"title": "Test / Internal assessment",
+"type": "Theory IA - 3",
+"topic": "INTERNAL ASSESSMENT 3 – CTVS and Head & Neck, Metabolic response to injury",
+"batch": "2023 Batch · Phase 3 Part 2",
+"faculty": "Department of General Surgery"
+},
+{
+"date": "2027-02-12",
+"start": "15:00",
+"end": "16:30",
+"title": "Seminar",
+"type": "Seminars/Tutorials/SGD",
+"topic": "SU30 — Seminar: Testes Tutorial: Testicular tumor specimen, Orchidectomy steps, Doppler scrotum interpretation. MCQs:",
+"batch": "2022 Batch · Phase 3 Part 2",
+"faculty": "Dr Ashley Unit"
+},
+{
+"date": "2027-02-15",
+"start": "14:00",
+"end": "16:30",
+"title": "Seminar",
+"type": "Seminar/Tutorials/SGD",
+"topic": "SU13 — Transplantation",
+"batch": "2024 Batch · Phase 3 Part 1",
+"faculty": "Unit -3"
+},
+{
+"date": "2027-02-16",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU8.1 — Describe the principles of Ethics as it pertains to General Surgery",
+"batch": "2025 Batch · Phase 2",
+"faculty": "Dr Govardhanan"
+},
+{
+"date": "2027-02-18",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU30.6 — Describe the applied anatomy clinical features, investigations and principles of management tumours of testis",
+"batch": "2022 Batch · Phase 3 Part 2",
+"faculty": "Dr Ashley"
+},
+{
+"date": "2027-02-18",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU28.1 — Describe pathophysiology, clinical features, Investigations and principles of management of ventral Hernias",
+"batch": "2023 Batch · Phase 3 Part 2",
+"faculty": "Dr Ray"
+},
+{
+"date": "2027-02-19",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU10.1 — Describe the principles of perioperative management of common surgical procedures",
+"batch": "2024 Batch · Phase 3 Part 1",
+"faculty": "Dr Basava"
+},
+{
+"date": "2027-02-19",
+"start": "14:00",
+"end": "16:30",
+"title": "Seminar",
+"type": "Seminars/Tutorials/SGD",
+"topic": "Topic to be announced",
+"batch": "2022 Batch · Phase 3 Part 2",
+"faculty": ""
+},
+{
+"date": "2027-02-19",
+"start": "15:00",
+"end": "16:30",
+"title": "Seminar",
+"type": "Seminars/Tutorials/SGD",
+"topic": "SU 28.2 — Seminar: hernia Tutorial: Hernia meshes – types & uses, Open inguinal hernia repair steps, Identification of hernia instruments MCQs:",
+"batch": "2023 Batch · Phase 3 Part 2",
+"faculty": "Dr Ray Unit"
+},
+{
+"date": "2027-02-22",
+"start": "14:00",
+"end": "16:30",
+"title": "Seminar",
+"type": "Seminar/Tutorials/SGD",
+"topic": "SU18 — Seminar/Tutorial (topic not given in the schedule)",
+"batch": "2024 Batch · Phase 3 Part 1",
+"faculty": "Unit -4"
+},
+{
+"date": "2027-02-25",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "Topic to be announced",
+"batch": "2022 Batch · Phase 3 Part 2",
+"faculty": ""
+},
+{
+"date": "2027-02-25",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU28.3 — Describe causes, clinical features, complications and principles of management of peritonitis",
+"batch": "2023 Batch · Phase 3 Part 2",
+"faculty": "Dr Selva"
+},
+{
+"date": "2027-02-26",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU11.1 — Describe principles of Preoperative assessment",
+"batch": "2024 Batch · Phase 3 Part 1",
+"faculty": "Dr Basava"
+},
+{
+"date": "2027-02-26",
+"start": "14:00",
+"end": "16:30",
+"title": "Seminar",
+"type": "Seminars/Tutorials/SGD",
+"topic": "Topic to be announced",
+"batch": "2022 Batch · Phase 3 Part 2",
+"faculty": ""
+},
+{
+"date": "2027-02-26",
+"start": "14:00",
+"end": "16:30",
+"title": "Self-directed learning",
+"type": "SDL",
+"topic": "SU28.2 — Describe pathophysiology, clinical features, Investigations and principles of management of Hernias.",
+"batch": "2023 Batch · Phase 3 Part 2",
+"faculty": "Dr Ray Unit"
+},
+{
+"date": "2027-03-01",
+"start": "14:00",
+"end": "16:30",
+"title": "Seminar",
+"type": "Seminar/Tutorials/SGD",
+"topic": "SU19 — Cleft lip and palate",
+"batch": "2024 Batch · Phase 3 Part 1",
+"faculty": "Unit -5"
+},
+{
+"date": "2027-03-04",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "Topic to be announced",
+"batch": "2022 Batch · Phase 3 Part 2",
+"faculty": ""
+},
+{
+"date": "2027-03-04",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU28.4 — Describe pathophysiology, clinical features, investigations and principles of management of Intra-abdominal abscess",
+"batch": "2023 Batch · Phase 3 Part 2",
+"faculty": "Dr Selva"
+},
+{
+"date": "2027-03-05",
+"start": "08:00",
+"end": "09:00",
+"title": "Self-directed learning",
+"type": "SDL",
+"topic": "SU11.2 — Enumerate the principles of general, regional, and local Anaesthesia.",
+"batch": "2024 Batch · Phase 3 Part 1",
+"faculty": "Unit -6"
+},
+{
+"date": "2027-03-05",
+"start": "14:00",
+"end": "16:30",
+"title": "Seminar",
+"type": "Seminars/Tutorials/SGD",
+"topic": "Topic to be announced",
+"batch": "2022 Batch · Phase 3 Part 2",
+"faculty": ""
+},
+{
+"date": "2027-03-05",
+"start": "14:00",
+"end": "16:30",
+"title": "Seminar",
+"type": "Seminars/Tutorials/SGD",
+"topic": "SU28 — Seminar: Peritonitis&Intra-abdominal abscess Tutorial: Erect abdomen X-ray, Drain placement demonstration, Exploratory laparotomy steps MCQs:",
+"batch": "2023 Batch · Phase 3 Part 2",
+"faculty": "Dr SelvaUnit"
+},
+{
+"date": "2027-03-08",
+"start": "14:00",
+"end": "16:30",
+"title": "Seminar",
+"type": "Seminar/Tutorials/SGD",
+"topic": "SU18 — Skin tumors",
+"batch": "2024 Batch · Phase 3 Part 1",
+"faculty": "Unit -1"
+},
+{
+"date": "2027-03-11",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "Topic to be announced",
+"batch": "2022 Batch · Phase 3 Part 2",
+"faculty": ""
+},
+{
+"date": "2027-03-12",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU11.5 — Describe principles of providing post-operative pain relief. Describe management of chronic pain.",
+"batch": "2024 Batch · Phase 3 Part 1",
+"faculty": "Dr Indrajit"
+},
+{
+"date": "2027-03-12",
+"start": "14:00",
+"end": "16:30",
+"title": "Seminar",
+"type": "Seminars/Tutorials/SGD",
+"topic": "Topic to be announced",
+"batch": "2022 Batch · Phase 3 Part 2",
+"faculty": ""
+},
+{
+"date": "2027-03-15",
+"start": "14:00",
+"end": "16:30",
+"title": "Seminar",
+"type": "Seminar/Tutorials/SGD",
+"topic": "SU16 — Minimally invasive General Surgery",
+"batch": "2024 Batch · Phase 3 Part 1",
+"faculty": "Unit -2"
+},
+{
+"date": "2027-03-18",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "Topic to be announced",
+"batch": "2022 Batch · Phase 3 Part 2",
+"faculty": ""
+},
+{
+"date": "2027-03-19",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU18.1 — Describe the pathogenesis, clinical features cutaneous and subcutaneous infections.",
+"batch": "2024 Batch · Phase 3 Part 1",
+"faculty": "Dr Ramchandar"
+},
+{
+"date": "2027-03-19",
+"start": "14:00",
+"end": "16:30",
+"title": "Seminar",
+"type": "Seminars/Tutorials/SGD",
+"topic": "Topic to be announced",
+"batch": "2022 Batch · Phase 3 Part 2",
+"faculty": ""
+},
+{
+"date": "2027-03-25",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "Topic to be announced",
+"batch": "2022 Batch · Phase 3 Part 2",
+"faculty": ""
+},
+{
+"date": "2027-03-26",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "SU9.2 — Biological nature of cancer and causes of cancer",
+"batch": "2024 Batch · Phase 3 Part 1",
+"faculty": "Dr Govardhanan"
+},
+{
+"date": "2027-03-26",
+"start": "14:00",
+"end": "16:30",
+"title": "Seminar",
+"type": "Seminars/Tutorials/SGD",
+"topic": "Topic to be announced",
+"batch": "2022 Batch · Phase 3 Part 2",
+"faculty": ""
+},
+{
+"date": "2027-04-01",
+"start": "08:00",
+"end": "09:00",
+"title": "Lecture",
+"type": "LGD",
+"topic": "Topic to be announced",
+"batch": "2022 Batch · Phase 3 Part 2",
+"faculty": ""
+},
+{
+"date": "2027-04-02",
+"start": "14:00",
+"end": "16:30",
+"title": "Seminar",
+"type": "Seminars/Tutorials/SGD",
+"topic": "Topic to be announced",
+"batch": "2022 Batch · Phase 3 Part 2",
+"faculty": ""
+}
+]
+}

@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="igmcri-build" content="1796974206"><meta name="robots" content="noindex">
+<meta name="igmcri-build" content="1796979098"><meta name="robots" content="noindex">
 <title>Session Attendance · Faculty · Department of General Surgery – IGMCRI</title>
 <style>
 :root{--navy:#0F2F40;--navy2:#173F55;--teal:#0E7C86;--tint:#E6F4F1;--ink:#14212B;--ink3:#5B6B76;--line:#D9E2E7;--bg:#F3F6F8;--card:#fff;--err:#B3261E;--errt:#FCEDEA;--amb:#FFF6E0}
@@ -38,7 +38,8 @@ form.cs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220p
 .f.w2{grid-column:span 2}@media(max-width:560px){.f.w2{grid-column:auto}.sc{grid-template-columns:1fr}.qr{width:100%;max-width:240px;margin:0 auto}}
 .seg{display:flex;gap:6px;flex-wrap:wrap}.seg label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff;cursor:pointer;font-weight:600;font-size:14px;color:var(--ink)}
 .seg input{width:auto;accent-color:var(--teal)}
-.msg{border-radius:10px;padding:10px 12px;font-size:14px;margin:10px 0}.msg.err{background:var(--errt);color:var(--err)}.msg.ok{background:var(--tint);color:#0B5A4C}.hide{display:none!important}
+.msg{border-radius:10px;padding:10px 12px;font-size:14px;margin:10px 0}.msg.err{background:var(--errt);color:var(--err)}.msg.ok{background:var(--tint);color:#0B5A4C}#ttList .tt{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #E6ECF0}#ttList .tt:first-child{border-top:0}#ttList .tt .tm{min-width:92px;font-weight:800;font-variant-numeric:tabular-nums}#ttList .tt .bd{flex:1;min-width:0}#ttList .tt .bd b{display:block}#ttList .tt .bd small{display:block;color:var(--ink3);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ttList .tt .ac{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.ttnav{display:flex;align-items:center;gap:8px}.ttnav b{min-width:150px;text-align:center;font-size:14px}.pill.ok{background:#E3F4EF;color:#0B5A4C}@media(max-width:560px){#ttList .tt{flex-wrap:wrap}#ttList .tt .tm{min-width:0}#ttList .tt .ac{width:100%;justify-content:flex-start}}
+.hide{display:none!important}
 table.t{width:100%;border-collapse:collapse;font-size:13.5px}table.t th,table.t td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}table.t th{background:#F7F9FA;font-size:12px;color:var(--ink3);position:sticky;top:0}
 .tw{overflow:auto;max-height:60vh;border:1px solid var(--line);border-radius:12px;background:#fff}
 .filters{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:10px;margin-bottom:12px}
@@ -64,7 +65,10 @@ html.embed header .t,html.embed header a{display:none}html.embed header{padding-
 <main>
 <section id="t-live">
   <div class="bar"><h2>Live sessions <small id="liveInfo" style="font-weight:500;color:var(--ink3);font-size:13px"></small></h2><button class="btn big" id="newBtn" type="button">＋ CREATE NEW SESSION</button></div>
-  <div class="sm-only" id="smHead" style="margin:0 0 12px"><h2 style="margin:0 0 4px">Start a class session</h2><p style="margin:0;font-size:14px;color:var(--ink3)">Fill in the class details and press <b>Create session &amp; show QR</b>. The QR opens full screen for the projector.</p></div>
+  <div class="sm-only" id="smHead" style="margin:0 0 12px"><h2 style="margin:0 0 4px">Start a class session</h2><p style="margin:0;font-size:14px;color:var(--ink3)">Press <b>▶ Go live</b> on today’s class below — the dynamic QR opens full screen for the projector. For any other class, fill in the form.</p></div>
+  <div class="card" id="ttCard" style="margin-bottom:14px"><div class="bar" style="margin:0 0 6px"><h2 style="margin:0">Timetable classes <small style="font-weight:500;color:var(--ink3);font-size:13px">one click to go live</small></h2>
+    <div class="ttnav"><button class="btn ghost sm" type="button" data-ttd="-1" aria-label="Previous day">◀</button><b id="ttDay"></b><button class="btn ghost sm" type="button" data-ttd="1" aria-label="Next day">▶</button></div></div>
+    <div id="ttList"></div><p style="margin:8px 0 0;font-size:12px;color:var(--ink3)">From the department UG class schedule. <b>Go live</b> creates the session with a dynamic QR and a new 4-digit code and opens it full screen. For a class not in the timetable, use <i>Create new session</i>.</p></div>
   <div class="card hide" id="newCard" style="margin-bottom:14px"><div class="bar" style="margin:0"><h2>New session</h2><button class="btn ghost sm" type="button" id="newCancel">Cancel</button></div>
     <form class="cs" id="cs" novalidate>
       <div class="f"><label for="cTitle">Session title</label><select id="cTitle"><option>Lecture</option><option>Clinical Class</option><option>Seminar</option><option>Practical</option><option value="__o">Other…</option></select></div>
@@ -138,7 +142,7 @@ function showSignin(m){$('app').classList.add('hide');$('signin').classList.remo
 $('out').addEventListener('click',function(){var s=sess();if(s)fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'logout',token:s.token})}).catch(function(){});setSess(null);try{igmcriGoogleSignOut();}catch(e){}showSignin();});
 /* ---------- state ---------- */
 var S={sessions:[],rows:{},tab:'live',poll:null,regen:{},armed:{}};
-function start(){var s=sess();if(!s){showSignin();return;}
+function start(){var s=sess();if(!s){showSignin();return;}if(!TT.list)ttLoad();
   $('signin').classList.add('hide');$('app').classList.remove('hide');$('out').classList.remove('hide');$('who').textContent=s.email;
   if(!$('cFac').value)$('cFac').value=s.name||'';resetForm();refresh(true);if(!S.poll)S.poll=setInterval(function(){if(!document.hidden&&S.tab==='live')refresh();},5000);
   loadTopics();rosterInfo();}
@@ -158,13 +162,42 @@ function card(o){var a=o.status==='active',rg=S.regen[o.id];
     '<button class="btn sm" type="button" data-view="'+o.id+'">View attendance</button><button class="btn ghost sm" type="button" data-dl="xlsx:'+o.id+'">Excel</button><button class="btn ghost sm" type="button" data-dl="csv:'+o.id+'">CSV</button><button class="btn ghost sm" type="button" data-dl="pdf:'+o.id+'">PDF</button><button class="btn ghost sm" type="button" data-dl="print:'+o.id+'">Print attendance</button>'+
     (a?'<button class="btn ghost sm" type="button" data-regen="'+o.id+'">Regenerate code</button><button class="btn red sm'+(S.armed[o.id]?' arm':'')+'" type="button" data-close="'+o.id+'">'+(S.armed[o.id]?'Tap again to close':'Close session')+'</button>':'')+'</div>'+
     '<div class="vw" id="vw_'+o.id+'" style="grid-column:1/-1"></div></div>';}
-function renderLive(){var SM=document.documentElement.classList.contains('startm'),act=S.sessions.filter(function(x){return x.status==='active'&&(!SM||(S.mine||[]).indexOf(x.id)>=0);}),t=today(),done=S.sessions.filter(function(x){return x.status!=='active'&&x.session_date===t;});
+function renderLive(){renderTT();var SM=document.documentElement.classList.contains('startm'),act=S.sessions.filter(function(x){return x.status==='active'&&(!SM||(S.mine||[]).indexOf(x.id)>=0);}),t=today(),done=S.sessions.filter(function(x){return x.status!=='active'&&x.session_date===t;});
   var focus=document.activeElement&&document.activeElement.id,fv=focus&&$(focus)?$(focus).value:null,open={};document.querySelectorAll('.vw').forEach(function(v){if(v.innerHTML)open[v.id]=v.innerHTML;});
   $('liveInfo').textContent=act.length?act.length+' active · '+act.reduce(function(a,x){return a+(x.count||0);},0)+' marked':'';
   $('live').innerHTML=act.length?act.map(card).join(''):SM?'':'<div class="card empty">No active session. Press <b>CREATE NEW SESSION</b> to start one — the QR and 4-digit code appear here.</div>';
   $('todayClosed').innerHTML=done.length?'<h3 style="font-size:15px;margin:0 0 8px">Ended today</h3><div class="grid">'+done.map(card).join('')+'</div>':'';
   Object.keys(open).forEach(function(k){if($(k))$(k).innerHTML=open[k];});if(focus&&$(focus)){$(focus).focus();if(fv!=null)$(focus).value=fv;}
   if(S.projId)proj(S.projId);}
+/* ---- timetable: one-click sessions ---- */
+var TT={list:null,day:today(),busy:{}};
+function ttKey(c){return c.date+'|'+c.start+'|'+c.batch+'|'+c.title;}
+function ttMap(){try{return JSON.parse(localStorage.getItem('att-tt')||'{}');}catch(e){return {};}}
+function ttFind(c){var m=ttMap(),id=m[ttKey(c)],o=id&&byId(id);if(o)return o;
+  return S.sessions.filter(function(x){return x.session_date===c.date&&x.academic_batch===c.batch&&x.session_title===c.title&&(x.end_time===c.end||x.start_time===c.start);})[0];}
+function ttNow(){var d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes());}
+function ttAdd(t,m){var p=t.split(':'),x=Math.min(1439,(+p[0])*60+(+p[1])+m);return pad(Math.floor(x/60))+':'+pad(x%60);}
+function renderTT(){var el=$('ttList');if(!el)return;var dd=new Date(TT.day+'T12:00:00');
+  $('ttDay').textContent=(TT.day===today()?'Today · ':TT.day===addDays(today(),1)?'Tomorrow · ':'')+dd.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
+  if(!TT.list){el.innerHTML='<p style="color:var(--ink3);font-size:14px">Loading the timetable…</p>';return;}
+  var L=TT.list.filter(function(c){return c.date===TT.day;});
+  if(!L.length){el.innerHTML='<p style="color:var(--ink3);font-size:14px;margin:6px 0">No timetable classes on this day.</p>';return;}
+  var isToday=TT.day===today(),now=ttNow();
+  el.innerHTML=L.map(function(c,i){var o=ttFind(c),act='';
+    if(o&&o.status==='active')act='<span class="pill ok">● Live · '+(o.count||0)+'</span><button class="btn navy sm" type="button" data-proj="'+o.id+'">⛶ Show QR</button>'+(o.disp?'<button class="btn sm" type="button" data-share="'+o.id+'">🔗 Share</button>':'');
+    else if(o)act='<span class="pill">✓ Done · '+(o.count||0)+' present</span>';
+    else if(!isToday)act='<span class="pill">'+(TT.day<today()?'Not taken':'Goes live on the day')+'</span>';
+    else act='<button class="btn sm" type="button" data-ttgo="'+i+'"'+(TT.busy[ttKey(c)]?' disabled':'')+'>'+(TT.busy[ttKey(c)]?'Starting…':'▶ Go live')+'</button>';
+    return '<div class="tt"><div class="tm">'+t12(c.start)+'<br><small style="font-weight:600;color:var(--ink3)">to '+t12(c.end)+'</small></div><div class="bd"><b>'+esc(c.title)+' · '+esc(c.batch)+'</b><small title="'+esc(c.topic)+'">'+esc(c.topic||'')+'</small>'+(c.faculty?'<small>'+esc(c.faculty)+'</small>':'')+'</div><div class="ac">'+act+'</div></div>';}).join('');}
+function ttGo(i){var c=TT.list.filter(function(x){return x.date===TT.day;})[i];if(!c)return;var k=ttKey(c),now=ttNow();
+  var start=now<c.start?now:c.start,end=now>=c.end?ttAdd(now,30):c.end;TT.busy[k]=1;renderTT();
+  call({action:'attCreate',s:{title:c.title,topic:c.topic,batch:c.batch,date:c.date,start:start,end:end,faculty_name:c.faculty||'',code:'',qr_mode:'dynamic'}}).then(function(j){delete TT.busy[k];
+    if(!j.ok){renderTT();flash('Could not start the session ('+j.error+').');return;}
+    var id=j.session&&j.session.id,m=ttMap();m[k]=id;try{localStorage.setItem('att-tt',JSON.stringify(m));}catch(e){}
+    if(document.documentElement.classList.contains('startm'))(S.mine=S.mine||[]).push(id);
+    refresh().then(function(){if(id&&byId(id))proj(id);});}).catch(function(){delete TT.busy[k];renderTT();flash('No connection. Try again.');});}
+function ttLoad(){fetch('schedule.json?v='+Date.now()).then(function(r){return r.json();}).then(function(j){TT.list=j.classes||[];renderTT();}).catch(function(){TT.list=[];renderTT();});}
+document.addEventListener('click',function(e){var g=e.target.closest('[data-ttgo]');if(g){ttGo(+g.dataset.ttgo);return;}var d=e.target.closest('[data-ttd]');if(d){TT.day=addDays(TT.day,+d.dataset.ttd);renderTT();}});
 function byId(id){return S.sessions.filter(function(x){return x.id===id;})[0];}
 function proj(id){var o=byId(id);if(!o||o.status!=='active'){$('proj').classList.add('hide');S.projId=null;return;}S.projId=id;$('pT').textContent=o.session_title+(o.topic?' · '+o.topic:'')+' · '+o.academic_batch;
   $('pQ').innerHTML=qrSvg(o.secure_session_token,o.qr_k);$('pC').textContent='CODE '+o.session_code;$('pN').textContent='Attendance: '+(o.count||0)+' students';$('pR').innerHTML=o.qr_k?'🔄 QR changes in <b data-due="'+o.qr_due+'">'+Math.ceil(o.qr_ms/1000)+'</b> s — scan the one on screen now':'';$('proj').classList.remove('hide');}
