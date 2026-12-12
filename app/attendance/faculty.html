@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="igmcri-build" content="1796979098"><meta name="robots" content="noindex">
+<meta name="igmcri-build" content="1797062088"><meta name="robots" content="noindex">
 <title>Session Attendance · Faculty · Department of General Surgery – IGMCRI</title>
 <style>
 :root{--navy:#0F2F40;--navy2:#173F55;--teal:#0E7C86;--tint:#E6F4F1;--ink:#14212B;--ink3:#5B6B76;--line:#D9E2E7;--bg:#F3F6F8;--card:#fff;--err:#B3261E;--errt:#FCEDEA;--amb:#FFF6E0}
@@ -105,6 +105,11 @@ html.embed header .t,html.embed header a{display:none}html.embed header{padding-
     <div class="filters"><div class="f"><label for="rBatch">Batch</label><select id="rBatch"></select></div><div class="f"><label for="rFile">CSV or Excel file</label><input type="file" id="rFile" accept=".csv,.txt,.xlsx,.xls"></div></div>
     <div class="f"><label for="rText">Or paste the list — one student per line: register number, name</label><textarea id="rText" rows="7" placeholder="22MB001, Anitha R&#10;22MB002, Bala K"></textarea></div>
     <button class="btn" type="button" id="rGo" style="margin-top:10px">Upload class list (replaces this batch)</button><div class="msg hide" id="rMsg" role="status"></div></div>
+  <div class="card hide" id="autoCard"><h3 style="margin-top:0">Automatic QR e-mail before class</h3><p style="margin-top:0;font-size:14px">A few minutes before each timetable class, the system starts the session (dynamic QR) and e-mails the <b>QR screen link</b> and the code. Send it only to faculty / department addresses, never to students.</p>
+    <label style="display:flex;gap:8px;align-items:center;font-weight:700;margin-bottom:8px"><input type="checkbox" id="auOn" style="width:20px;height:20px"> Send automatically</label>
+    <div class="filters"><div class="f" style="flex:2"><label for="auTo">Send to (e-mail IDs, comma separated)</label><input id="auTo" autocomplete="off" placeholder="surgeryigmcri@gmail.com"></div>
+      <div class="f"><label for="auMin">Minutes before class</label><input id="auMin" type="number" min="1" max="30" value="5"></div></div>
+    <button class="btn" type="button" id="auSave" style="margin-top:8px">Save</button><div class="msg hide" id="auMsg" role="status"></div><p id="auInfo" style="font-size:12px;color:var(--ink3);margin:8px 0 0"></p></div>
   <div class="card"><h3 style="margin-top:0">Linked Google accounts</h3><p style="margin-top:0;font-size:14px">Each student marks attendance with their own Google account. The first account used for a register number is linked to it; after that, no other account can mark for that student, and one account cannot mark two students. Entries that created a new link are flagged <span class="pill">New link</span> in the session list. If a student reports that someone else linked their name, or they changed account, unlink it here.</p>
     <div id="lInfo" style="font-size:14px;margin-bottom:10px"></div>
     <div class="filters"><div class="f"><label for="lReg">Register number</label><input id="lReg" autocomplete="off" autocapitalize="characters" placeholder="e.g. 25MB001"></div></div>
@@ -298,7 +303,7 @@ $('hAll').addEventListener('change',function(){var c=this.checked;document.query
 /* ---------- class lists ---------- */
 var BATCHES=['2025 Batch · Phase 2','2024 Batch · Phase 3 Part 1','2023 Batch · Phase 3 Part 2','2022 Batch · Phase 3 Part 2','CRRI / Interns','Postgraduates'];
 $('rBatch').innerHTML=BATCHES.map(function(b){return '<option>'+esc(b)+'</option>';}).join('');
-function rosterInfo(){call({action:'attRosterInfo'}).then(function(j){if(!j.ok)return;var lc=$('lInfo').closest('.card');if(lc)lc.classList.toggle('hide',j.linked===undefined);$('lInfo').innerHTML='<b>'+(j.linked||0)+'</b> student'+(j.linked===1?'':'s')+' linked so far.';var k=Object.keys(j.batches||{});$('rInfo').innerHTML=k.length?'<b>On file:</b> '+k.map(function(b){return esc(b)+' — '+j.batches[b];}).join(' · '):'<b>No class lists uploaded yet.</b> Until then, every student enters their name and is flagged “To verify”.';}).catch(function(){});}
+function rosterInfo(){autoLoad();call({action:'attRosterInfo'}).then(function(j){if(!j.ok)return;var lc=$('lInfo').closest('.card');if(lc)lc.classList.toggle('hide',j.linked===undefined);$('lInfo').innerHTML='<b>'+(j.linked||0)+'</b> student'+(j.linked===1?'':'s')+' linked so far.';var k=Object.keys(j.batches||{});$('rInfo').innerHTML=k.length?'<b>On file:</b> '+k.map(function(b){return esc(b)+' — '+j.batches[b];}).join(' · '):'<b>No class lists uploaded yet.</b> Until then, every student enters their name and is flagged “To verify”.';}).catch(function(){});}
 function parseList(txt){return txt.split(/\r?\n/).map(function(l){var p=l.split(/\t|,|;/).map(function(x){return x.trim().replace(/^"|"$/g,'');});return p.length>=2?{reg:p[0],name:p.slice(1).join(' ').trim()}:null;}).filter(function(r){return r&&/[0-9]/.test(r.reg)&&r.name&&!/^register/i.test(r.reg);});}
 $('rFile').addEventListener('change',function(){var f=this.files[0];if(!f)return;
   if(/\.xlsx?$/i.test(f.name)){loadJs(['https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js']).then(function(){var r=new FileReader();r.onload=function(){var wb=XLSX.read(r.result,{type:'array'});$('rText').value=XLSX.utils.sheet_to_csv(wb.Sheets[wb.SheetNames[0]]);};r.readAsArrayBuffer(f);});}
@@ -312,6 +317,11 @@ $('lFind').addEventListener('click',function(){var reg=$('lReg').value.trim().to
     $('lUn').onclick=function(){$('lUn2').classList.remove('hide');this.classList.add('hide');};
     $('lUnY').onclick=function(){call({action:'attUnlink',reg:reg}).then(function(k){m.className=k.ok?'msg ok':'msg err';m.textContent=k.ok?reg+' unlinked. The student can link their own account the next time they mark attendance.':'Could not unlink ('+k.error+').';rosterInfo();});};
   });});
+function autoShow(j){if(!j||!j.ok){return;}$('autoCard').classList.remove('hide');$('auOn').checked=!!j.on;$('auTo').value=j.to||'';$('auMin').value=j.min||5;
+  $('auInfo').textContent=(j.trigger?'Running — checks the timetable every 5 minutes.':'Not running yet — the one-time e-mail permission still has to be given in Apps Script.')+(j.last?' Last check: '+String(j.last).replace('T',' ').slice(0,16)+'.':'');}
+function autoLoad(){call({action:'attAutoCfg'}).then(autoShow).catch(function(){});}
+$('auSave').addEventListener('click',function(){var m=$('auMsg');m.className='msg';m.textContent='Saving…';
+  call({action:'attAutoCfg',cfg:{on:$('auOn').checked,to:$('auTo').value,min:+$('auMin').value||5}}).then(function(j){if(!j.ok){m.className='msg err';m.textContent=j.error==='no_valid_email'?'Enter at least one valid e-mail ID.':'Could not save ('+j.error+').';return;}m.className='msg ok';m.textContent='Saved.';autoShow(j);});});
 start();
 })();
 </script>
