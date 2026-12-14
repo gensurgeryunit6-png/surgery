@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="igmcri-build" content="1797062088">
+<meta name="igmcri-build" content="1797226608">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#102A43">
@@ -2587,7 +2587,7 @@ function showGoogle(){if(gReady)return;gReady=true;igmcriGoogleButton($('gbtn'),
   if(!API){m.className='msg err';m.textContent='This page is not connected to the backend yet.';return;}
   try{const j=await call({action:'googleLogin',credential:cred});
     if(!j.ok){m.className='msg err';m.textContent=j.error==='not_authorised'?'The Google account '+(j.email||'')+' is not authorised to view EGD reports.':j.error==='google_not_configured'?'Google sign-in is not set up in the backend script yet.':'Google sign-in failed. Please try again.';return;}
-    setSess({token:j.token,email:j.email,exp:Date.now()+(j.expires_in||43200)*1000-60000});m.className='msg';m.textContent='';showApp(j.email);load();}
+    setSess({token:j.token,email:j.email,role:j.role||'admin',scopes:j.scopes||[],exp:Date.now()+(j.expires_in||43200)*1000-60000});m.className='msg';m.textContent='';showApp(j.email);load();}
   catch(e){m.className='msg err';m.textContent='Could not reach the backend. Check the internet connection.';}
 },()=>{$('gbtn').innerHTML='<div class="msg warn" style="display:block">Google sign-in is not available here. Use your password below.</div>';$('pwdBox').hidden=false;$('pwdBox').open=true;});}
 function showSignin(note){showGoogle();$('app').hidden=true;$('who').hidden=true;$('signin').hidden=false;const m=$('smsg');m.className='msg'+(note?' warn':'');m.textContent=note||'';try{$('em').value=localStorage.getItem('ag-last-email')||'';}catch(e){}}
@@ -2599,7 +2599,7 @@ $('sf').addEventListener('submit',async e=>{e.preventDefault();const em=$('em').
   const b=$('sgo');b.disabled=true;b.textContent='Signing in…';
   try{const j=await call({action:'login',email:em,password:pw});
     if(!j.ok){m.className='msg err';m.textContent=j.error==='locked'?'Too many wrong attempts. Wait 15 minutes and try again.':'Email or password is incorrect.';return;}
-    setSess({token:j.token,email:j.email,exp:Date.now()+(j.expires_in||43200)*1000-60000});try{localStorage.setItem('ag-last-email',em);}catch(x){}
+    setSess({token:j.token,email:j.email,role:j.role||'admin',scopes:j.scopes||[],exp:Date.now()+(j.expires_in||43200)*1000-60000});try{localStorage.setItem('ag-last-email',em);}catch(x){}
     showApp(j.email);load();}
   catch(x){m.className='msg err';m.textContent='Could not reach the backend. Check the internet connection.';}
   finally{b.disabled=false;b.textContent='Sign in';}});
