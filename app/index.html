@@ -5122,6 +5122,28 @@ html.as-open,html.as-open body{overflow:hidden}
 .lt-prev{margin-top:14px}.lt-prev summary{cursor:pointer;font-weight:700;margin-bottom:8px}
 #maSheet textarea{width:100%;font:inherit;line-height:1.45}
 #maSheet .lt-page,#maSheet .lt-page *{font-family:"Times New Roman",Times,serif!important}
+/* Peripheral posting register */
+.pp-c{display:inline-block;min-width:38px;padding:3px 6px;border-radius:6px;color:#fff;font-weight:700;font-size:12px;text-align:center;font-family:var(--tb-mono,monospace)}
+.pp-c.e{background:#EEF1F5;color:#8A94A6}
+.pp-now{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:8px}
+.pp-nc{display:flex;gap:10px;align-items:center;background:#F6F8FB;border:1px solid #E3E8EF;border-radius:10px;padding:8px 10px}
+.pp-nc b{display:block;font-size:14px}.pp-nc small{display:block;color:#5B6585;font-size:12px}
+.pp-wrap{overflow-x:auto;border:1px solid #E3E8EF;border-radius:12px;background:#fff}
+.pp-grid{border-collapse:separate;border-spacing:0;font-size:13px;min-width:100%}
+.pp-grid th,.pp-grid td{padding:6px 5px;border-bottom:1px solid #EEF1F5;text-align:center;white-space:nowrap}
+.pp-grid thead th{font-size:11.5px;color:#5B6585;font-weight:700;background:#F6F8FB;position:sticky;top:0}
+.pp-grid thead th small{display:block;font-weight:500;color:#8A94A6}
+.pp-grid .st{position:sticky;left:0;background:#fff;z-index:1;text-align:left;padding-left:10px}
+.pp-grid .st2{position:sticky;left:46px;background:#fff;z-index:1;text-align:left;min-width:150px;box-shadow:2px 0 0 #E3E8EF}
+.pp-grid thead .st,.pp-grid thead .st2{background:#F6F8FB;z-index:2}
+.pp-grid .cur{background:#FFF7ED!important}
+.pp-grid select{font:inherit;font-weight:700;font-size:12px;border:0;border-radius:6px;padding:3px 2px;min-width:52px}
+.pp-legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;font-size:13px;color:#3B4660}
+.pp-mini{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0;font-size:13px}
+.pp-mo summary{cursor:pointer}.pp-mo summary small{color:#5B6585}
+.pp-mog{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:10px 0}
+.pp-mog label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}
+.pp-mog select{font:inherit;font-weight:500;padding:8px;border:1px solid #CFD8DF;border-radius:8px}
 </style>
 <script>/* Theatre Board layout tweaks: move KPI strip under the title, add an IST date block. */
 (function(){
@@ -5698,13 +5720,70 @@ html.as-open,html.as-open body{overflow:hidden}
   function fullDr(x,unit){var t=String(x||'').trim();if(!t)return '';var m=t.match(/^(dr\.?\s*)?([^()]+?)\s*(\(.*\))?$/i);if(!m)return t;
     var core=m[2].trim(),suf=m[3]?' '+m[3]:'',p=personFor(core,unit);return (p?p.name.replace(/^dr\.?\s*/i,'Dr. '):dr(core))+suf;}
   function fullCell(v,unit){return String(v||'').split(/\s*\/\s*/).map(function(x){return fullDr(x,unit);}).filter(Boolean).join(' / ');}
-  function fill(unit,col,turn){var L=(R().setup.units[unit]||{})[col]||[];if(!L.length)return '';if(col==='jr')return fullDr(L[turn%L.length],unit);return L.map(function(x){return fullDr(x,unit);}).join(' / ');}
+  function fill(unit,col,turn,m){var L=col==='jr'?jrList(unit,m||today().slice(0,7)):((R().setup.units[unit]||{})[col]||[]);if(!L.length)return '';if(col==='jr')return fullDr(L[turn%L.length],unit);return L.map(function(x){return fullDr(x,unit);}).join(' / ');}
+
+  /* ---------- Peripheral posting register (PG rotation chart) ----------
+     Stored with the roster set-up (synced like the roster). Two-way link with the duty roster:
+     the JR/PG column of a month takes the chart PG posted to each unit that month (other JRs in the unit list stay),
+     and changing a PG's posting from the roster (month panel or Units screen) writes back to the chart. */
+  var PP_SEED={"title":"PG Rotation, Department of Surgery (Jan 2026 to Dec 2028)","from":"2026-01","to":"2028-12","pgs":[{"id":"pg1","label":"PG1","name":"Dr Neha Jaju","cells":{"2026-01":"S1","2026-02":"S1","2026-03":"S1","2026-04":"S1","2026-05":"S1","2026-06":"S2","2026-07":"S2","2026-08":"S2","2026-09":"S2","2026-10":"S2","2026-11":"S3","2026-12":"S3","2027-01":"S3","2027-02":"S3","2027-03":"S3","2027-04":"URO","2027-05":"NS","2027-06":"Paed","2027-07":"GH","2027-08":"GH","2027-09":"GH","2027-10":"S4","2027-11":"S4","2027-12":"S4","2028-01":"S4","2028-02":"S4","2028-03":"S5","2028-04":"S5","2028-05":"S5","2028-06":"S5","2028-07":"S5","2028-08":"S6","2028-09":"S6","2028-10":"S6","2028-11":"S6","2028-12":"S6"},"short":"Neha"},{"id":"pg2","label":"PG2","name":"Dr Sai Narendran","cells":{"2026-01":"S2","2026-02":"S2","2026-03":"S2","2026-04":"S2","2026-05":"S2","2026-06":"S3","2026-07":"S3","2026-08":"S3","2026-09":"S3","2026-10":"S3","2026-11":"S4","2026-12":"S4","2027-01":"S4","2027-02":"S4","2027-03":"S4","2027-04":"Paed","2027-05":"URO","2027-06":"NS","2027-07":"GH","2027-08":"GH","2027-09":"GH","2027-10":"S5","2027-11":"S5","2027-12":"S5","2028-01":"S5","2028-02":"S5","2028-03":"S6","2028-04":"S6","2028-05":"S6","2028-06":"S6","2028-07":"S6","2028-08":"S1","2028-09":"S1","2028-10":"S1","2028-11":"S1","2028-12":"S1"},"short":"Sai"},{"id":"pg3","label":"PG3","name":"Dr Swathika","cells":{"2026-01":"S3","2026-02":"S3","2026-03":"S3","2026-04":"S3","2026-05":"S3","2026-06":"S4","2026-07":"S4","2026-08":"S4","2026-09":"S4","2026-10":"S4","2026-11":"S5","2026-12":"S5","2027-01":"S5","2027-02":"S5","2027-03":"S5","2027-04":"NS","2027-05":"Paed","2027-06":"URO","2027-07":"GH","2027-08":"GH","2027-09":"GH","2027-10":"S6","2027-11":"S6","2027-12":"S6","2028-01":"S6","2028-02":"S6","2028-03":"S1","2028-04":"S1","2028-05":"S1","2028-06":"S1","2028-07":"S1","2028-08":"S2","2028-09":"S2","2028-10":"S2","2028-11":"S2","2028-12":"S2"},"short":"Swathika"},{"id":"pg4","label":"PG4","name":"Dr Gayathri","cells":{"2026-01":"S4","2026-02":"S4","2026-03":"S4","2026-04":"S4","2026-05":"S4","2026-06":"S5","2026-07":"S5","2026-08":"S5","2026-09":"S5","2026-10":"S5","2026-11":"S6","2026-12":"S6","2027-01":"S6","2027-02":"S6","2027-03":"S6","2027-04":"GH","2027-05":"GH","2027-06":"GH","2027-07":"URO","2027-08":"NS","2027-09":"Paed","2027-10":"S1","2027-11":"S1","2027-12":"S1","2028-01":"S1","2028-02":"S1","2028-03":"S2","2028-04":"S2","2028-05":"S2","2028-06":"S2","2028-07":"S2","2028-08":"S3","2028-09":"S3","2028-10":"S3","2028-11":"S3","2028-12":"S3"},"short":"Gayathri"},{"id":"pg5","label":"PG5","name":"Dr Sundara Mugilan","cells":{"2026-01":"S5","2026-02":"S5","2026-03":"S5","2026-04":"S5","2026-05":"S5","2026-06":"S6","2026-07":"S6","2026-08":"S6","2026-09":"S6","2026-10":"S6","2026-11":"S1","2026-12":"S1","2027-01":"S1","2027-02":"S1","2027-03":"S1","2027-04":"GH","2027-05":"GH","2027-06":"GH","2027-07":"Paed","2027-08":"URO","2027-09":"NS","2027-10":"S2","2027-11":"S2","2027-12":"S2","2028-01":"S2","2028-02":"S2","2028-03":"S3","2028-04":"S3","2028-05":"S3","2028-06":"S3","2028-07":"S3","2028-08":"S4","2028-09":"S4","2028-10":"S4","2028-11":"S4","2028-12":"S4"},"short":"Sundara"},{"id":"pg6","label":"PG6","name":"Dr Harshitha","cells":{"2026-01":"S6","2026-02":"S6","2026-03":"S6","2026-04":"S6","2026-05":"S6","2026-06":"S1","2026-07":"S1","2026-08":"S1","2026-09":"S1","2026-10":"S1","2026-11":"S2","2026-12":"S2","2027-01":"S2","2027-02":"S2","2027-03":"S2","2027-04":"GH","2027-05":"GH","2027-06":"GH","2027-07":"NS","2027-08":"Paed","2027-09":"URO","2027-10":"S3","2027-11":"S3","2027-12":"S3","2028-01":"S3","2028-02":"S3","2028-03":"S4","2028-04":"S4","2028-05":"S4","2028-06":"S4","2028-07":"S4","2028-08":"S5","2028-09":"S5","2028-10":"S5","2028-11":"S5","2028-12":"S5"},"short":"Harshitha"}],"source":"Signed PG rotation chart (HOD, Department of Surgery), transcribed from the photo shared on 15 Dec 2026. GH is written as on the chart.","updated":"2026-12-15T12:45:00"};
+  var PP_CODES=[['S1','Surgery Unit I'],['S2','Surgery Unit II'],['S3','Surgery Unit III'],['S4','Surgery Unit IV'],['S5','Surgery Unit V'],['S6','Surgery Unit VI'],['URO','Urology'],['NS','Neurosurgery'],['Paed','Paediatric Surgery'],['GH','GH posting']];
+  var MON3=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function PP(){var S=R().setup;if(!S.pp||!S.pp.pgs){S.pp=JSON.parse(JSON.stringify(PP_SEED));save();}return S.pp;}
+  function ppMonths(){var p=PP(),out=[],y=+p.from.slice(0,4),m=+p.from.slice(5,7);while(true){var k=y+'-'+pad(m);out.push(k);if(k>=p.to||out.length>120)break;m++;if(m>12){m=1;y++;}}return out;}
+  function ppHas(m){var p=PP();return !!m&&m>=p.from&&m<=p.to;}
+  function ppName(code){var c=PP_CODES.filter(function(x){return x[0]===code;})[0];return c?c[1]:code;}
+  function ppIsUnit(code){return /^S[1-6]$/.test(code||'');}
+  function ppPgOf(nm){return PP().pgs.filter(function(p){return rosterIs(String(nm||'').replace(/^dr\.?\s*/i,''),p.name)||rosterIs(p.short,String(nm||''));})[0]||null;}
+  function jrList(unit,m){var base=((R().setup.units[unit]||{}).jr)||[];if(!ppHas(m))return base;
+    return base.filter(function(n){return !ppPgOf(n);}).concat(PP().pgs.filter(function(p){return p.cells[m]===unit;}).map(function(p){return p.short;}));}
+  function ppAway(m){return ppHas(m)?PP().pgs.filter(function(p){return p.cells[m]&&!ppIsUnit(p.cells[m]);}):[];}
+  function ppNote(m){var A=ppAway(m);if(!A.length)return '';return '<div class="ro-opd"><p>PGs on peripheral posting this month:</p><table>'+A.map(function(p){return '<tr><td>'+esc(fullDr(p.short))+'</td><td>:</td><td>'+esc(ppName(p.cells[m]))+'</td></tr>';}).join('')+'</table></div>';}
+  function ppApply(m){var M=R().months[m];if(!M||!M.rows)return;var turns={};
+    M.rows.forEach(function(r){var u=r.unit;turns[u]=turns[u]||0;if(!(r.ed&&r.ed.jr))r.jr=fill(u,'jr',turns[u],m);turns[u]++;});
+    M.updated=new Date().toISOString();M.by=currentUser();save();rosterPush('M'+m);}
+  function ppSet(pgid,m,val){   /* returns a note about any swap */
+    var P=PP(),p=P.pgs.filter(function(x){return x.id===pgid;})[0];if(!p||!ppHas(m))return '';var old=p.cells[m]||'',note='';if(old===val)return '';
+    if(ppIsUnit(val)){var o=P.pgs.filter(function(x){return x!==p&&x.cells[m]===val;})[0];if(o){o.cells[m]=old;note=fullDr(o.short)+' moved to '+(old||'—')+' (swap).';}}
+    p.cells[m]=val;P.updated=new Date().toISOString();P.by=currentUser();R().setup.updated=P.updated;save();rosterPush('setup');
+    logChange('Peripheral posting','Posting',fullDr(p.short)+' · '+m,old,val,'');ppApply(m);return note;}
+  var PP_COL={S1:'#16224A',S2:'#26346A',S3:'#1F4E79',S4:'#0E7C86',S5:'#0B5A4C',S6:'#3D4E8C',URO:'#B45309',NS:'#6D28D9',Paed:'#BE185D',GH:'#15803D'};
+  function ppChip(c){return c?'<span class="pp-c" style="background:'+(PP_COL[c]||'#5B6585')+'">'+esc(c)+'</span>':'<span class="pp-c e">—</span>';}
+  function ppCan(){return !!(window.IGMCRI_USER||window.IGMCRI_PREVIEW);}
+  function ppDoc(){var P=PP(),M=ppMonths(),yrs={};M.forEach(function(m){yrs[m.slice(0,4)]=(yrs[m.slice(0,4)]||0)+1;});
+    var head='<tr><th rowspan="2">PG</th><th rowspan="2">Name</th>'+Object.keys(yrs).map(function(y,i){return '<th colspan="'+yrs[y]+'">Year '+(i+1)+' ('+y+')</th>';}).join('')+'</tr><tr>'+M.map(function(m){return '<th>'+MON3[+m.slice(5,7)-1]+'-'+m.slice(2,4)+'</th>';}).join('')+'</tr>';
+    return '<div class="ro-head"><div class="ro-i">Indira Gandhi Medical College &amp; Research Institute — Department of Surgery</div><div class="ro-d">'+esc(P.title)+'</div></div>'+
+      '<table class="ro-t pp-t"><thead>'+head+'</thead><tbody>'+P.pgs.map(function(p){return '<tr><td>'+esc(p.label)+'</td><td style="text-align:left;white-space:nowrap">'+esc(p.name)+'</td>'+M.map(function(m){return '<td>'+esc(p.cells[m]||'')+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>'+
+      '<table class="pp-lg"><tr>'+PP_CODES.map(function(c){return '<td><b>'+c[0]+'</b> '+c[1]+'</td>';}).join('')+'</tr></table>'+(P.source?'<p class="pp-src">Source: '+esc(P.source)+'</p>':'')+RSIGN;}
+  function ppExport(kind){var P=PP(),M=ppMonths();
+    if(kind==='csv'){var q=function(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
+      var L=[['INDIRA GANDHI MEDICAL COLLEGE & RESEARCH INSTITUTE — DEPARTMENT OF SURGERY'],[P.title],['PG','Name'].concat(M.map(function(m){return MON3[+m.slice(5,7)-1]+'-'+m.slice(2,4);}))].concat(P.pgs.map(function(p){return [p.label,p.name].concat(M.map(function(m){return p.cells[m]||'';}));})).concat([[],['Legend']]).concat(PP_CODES.map(function(c){return ['',c[0],c[1]];})).concat([[],['Source: '+(P.source||'')]]);
+      var b=new Blob(['﻿'+L.map(function(r){return r.map(q).join(',');}).join('\r\n')],{type:'text/csv'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Peripheral_Posting_PG_Rotation_'+P.from+'_to_'+P.to+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},3000);return;}
+    var w=window.open('','_blank');if(!w){msg('Allow pop-ups to print or save as PDF.');return;}
+    w.document.write('<html><head><meta charset="utf-8"><title>Peripheral posting – PG rotation</title><style>@page{size:A4 landscape;margin:8mm}body{font-family:Arial,sans-serif;color:#000}'+RO_CSS+'.pp-t th,.pp-t td{font-size:7.5pt;padding:3px 2px;text-align:center}.pp-lg{margin-top:8px;font-size:8pt;border-collapse:collapse}.pp-lg td{padding:2px 10px 2px 0}.pp-src{font-size:8pt;color:#333}</style></head><body>'+ppDoc()+'</body></html>');w.document.close();setTimeout(function(){try{w.print();}catch(e){}},400);}
+  SCREENS.pp=function(a){
+    var P=PP(),M=ppMonths(),cur=today().slice(0,7),yrs=[];M.forEach(function(m){var y=m.slice(0,4);if(yrs.indexOf(y)<0)yrs.push(y);});
+    var y=a.y||(yrs.indexOf(cur.slice(0,4))>=0?cur.slice(0,4):yrs[0]),ed=!!a.ed&&ppCan(),shown=y==='all'?M:M.filter(function(m){return m.slice(0,4)===y;});
+    var now=ppHas(cur)?'<div class="pp-now">'+P.pgs.map(function(p){var c=p.cells[cur],nx=M[M.indexOf(cur)+1],ch=M.slice(M.indexOf(cur)+1).filter(function(m){return p.cells[m]!==c;})[0];
+        return '<div class="pp-nc">'+ppChip(c)+'<div><b>'+esc(p.name)+'</b><small>'+esc(p.label)+' · '+esc(ppName(c))+(ch?' · next: '+esc(ppName(p.cells[ch]))+' from '+MON3[+ch.slice(5,7)-1]+' '+ch.slice(0,4):'')+'</small></div></div>';}).join('')+'</div>':'';
+    var body='<div class="sh-card"><b>'+esc(P.title)+'</b><div class="sh-foot" style="margin:4px 0 0">'+(ppHas(cur)?'This month ('+MON3[+cur.slice(5,7)-1]+' '+cur.slice(0,4)+'):':'')+'</div>'+now+'</div>'+
+      '<div class="sh-chips" style="margin-top:12px">'+yrs.map(function(v,i){return '<button type="button" class="sh-chip'+(v===y?' on':'')+'" data-ppy="'+v+'">Year '+(i+1)+' · '+v+'</button>';}).join('')+'<button type="button" class="sh-chip'+(y==='all'?' on':'')+'" data-ppy="all">All 3 years</button></div>'+
+      '<div class="pp-wrap"><table class="pp-grid"><thead><tr><th class="st">PG</th><th class="st2">Name</th>'+shown.map(function(m){return '<th class="'+(m===cur?'cur':'')+'">'+MON3[+m.slice(5,7)-1]+'<small>'+m.slice(2,4)+'</small></th>';}).join('')+'</tr></thead><tbody>'+
+      P.pgs.map(function(p){return '<tr><th class="st">'+esc(p.label)+'</th><th class="st2">'+esc(p.name)+'</th>'+shown.map(function(m){var c=p.cells[m]||'';
+        return '<td class="'+(m===cur?'cur':'')+'">'+(ed?'<select data-ppcell="'+esc(p.id)+'|'+m+'" aria-label="'+esc(p.name)+' '+m+'" style="background:'+(PP_COL[c]||'#fff')+';color:'+(c?'#fff':'#1B2440')+'">'+'<option value=""></option>'+PP_CODES.map(function(o){return '<option'+(o[0]===c?' selected':'')+'>'+o[0]+'</option>';}).join('')+'</select>':ppChip(c))+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div>'+
+      '<div class="pp-legend">'+PP_CODES.map(function(c){return '<span>'+ppChip(c[0])+' '+esc(c[1])+'</span>';}).join('')+'</div>'+
+      (ed?'<p class="sh-foot">Editing: changes save at once. Choosing a unit already taken that month swaps the two PGs. The duty roster’s JR/PG column for that month updates too (hand-edited cells are kept).</p>':'')+
+      '<div class="sh-actions" style="margin-top:12px"><button type="button" class="sh-btn" data-ppexp="pdf"><i class="fas fa-print"></i> Print / PDF</button><button type="button" class="sh-btn" data-ppexp="csv"><i class="fas fa-file-excel"></i> Excel (CSV)</button>'+
+      (ppCan()?'<button type="button" class="sh-btn'+(ed?' primary':'')+'" data-ppedit="1"><i class="fas fa-'+(ed?'check':'pen')+'"></i> '+(ed?'Done editing':'Edit postings')+'</button><button type="button" class="sh-btn" data-go="roster" data-arg="{}"><i class="fas fa-calendar-alt"></i> Duty roster</button>':'')+'</div>'+
+      (P.source?'<p class="sh-foot">Source: '+esc(P.source)+(P.updated?' · updated '+esc(String(P.updated).slice(0,10)):'')+'</p>':'')+'<div class="sh-msg" role="status"></div>';
+    return {title:'Peripheral posting · PG rotation',body:body,after:function(){if(!a.pulled&&window.IGMCRI_USER){a.pulled=1;rosterPull(function(){if(stack.length&&stack[stack.length-1].screen==='pp')rerender();});}}};
+  };
   function genMonth(m,keepEdits){
     var y=+m.slice(0,4),mo=+m.slice(5,7),days=new Date(y,mo,0).getDate(),old=R().months[m],turns={},rows=[];
     for(var i=1;i<=days;i++){
       var ds=m+'-'+pad(i),prev=old&&old.rows&&old.rows[i-1],u=(keepEdits&&prev&&prev.ed&&prev.ed.unit)?prev.unit:unitFor(ds);
       turns[u]=(turns[u]||0);var r={date:ds,unit:u,ed:{}};
-      RCOLS.forEach(function(c){var k=c[0];if(keepEdits&&prev&&prev.ed&&prev.ed[k]){r[k]=prev[k];r.ed[k]=1;}else r[k]=fill(u,k,turns[u]);});
+      RCOLS.forEach(function(c){var k=c[0];if(keepEdits&&prev&&prev.ed&&prev.ed[k]){r[k]=prev[k];r.ed[k]=1;}else r[k]=fill(u,k,turns[u],m);});
       if(keepEdits&&prev&&prev.ed&&prev.ed.unit)r.ed.unit=1;
       applyVac(r);turns[u]++;rows.push(r);
     }
@@ -5731,7 +5810,7 @@ html.as-open,html.as-open body{overflow:hidden}
     return '<div class="ro-head"><div class="ro-i">Indira Gandhi Medical College &amp; Research Institute</div><div class="ro-d">Department of Surgery: '+MONTHS[mo-1]+' -'+y+'</div></div>'+
       '<table class="ro-t"><thead><tr><th>DATE</th><th>DAY</th><th>DUTY</th><th>JR/PG</th><th>SR/ FACULTY ON DUTY</th><th>SENIOR FACULTY ON CALL</th></tr></thead><tbody>'+
       rows.map(function(r,i){var wd=new Date(r.date+'T12:00:00').getDay(),h=(window.IGMCRI_HOLIDAYS||[]).some(function(x){return x.date===r.date;});
-        return '<tr class="'+(wd===0?'sun':'')+(h&&editable?' hol':'')+'"><td>'+ddmmyy(r.date)+'</td><td>'+WD[wd]+'</td>'+c(r,'unit',i)+c(r,'jr',i)+c(r,'duty',i)+c(r,'senior',i)+'</tr>';}).join('')+'</tbody></table>'+(opdOf(m)?opdNote(opdOf(m)):vacNote(rows));
+        return '<tr class="'+(wd===0?'sun':'')+(h&&editable?' hol':'')+'"><td>'+ddmmyy(r.date)+'</td><td>'+WD[wd]+'</td>'+c(r,'unit',i)+c(r,'jr',i)+c(r,'duty',i)+c(r,'senior',i)+'</tr>';}).join('')+'</tbody></table>'+(opdOf(m)?opdNote(opdOf(m)):vacNote(rows))+ppNote(m);
   }
   /* OPD cover (e.g. senior residents covering each unit's OPD during the winter vacation) — stored on the month as opd:{from,to,units:{S1:'Dr. …'}} */
   function opdOf(m){var mo=(R().months||{})[m];return (mo&&mo.opd&&mo.opd.units&&Object.keys(mo.opd.units).some(function(u){return mo.opd.units[u];}))?mo.opd:(PUBOPD[m]||null);}
@@ -5859,7 +5938,7 @@ html.as-open,html.as-open body{overflow:hidden}
     if(M&&M.rows){M.rows=M.rows.map(function(r){
       if(!vacHalf(r.date))return r;
       var u=r.unit,t=0;M.rows.forEach(function(x){if(x.date<r.date&&x.unit===u)t++;});
-      var n={date:r.date,unit:u,ed:r.ed||{}};RCOLS.forEach(function(c){var k=c[0];n[k]=n.ed[k]?r[k]:fill(u,k,t);});
+      var n={date:r.date,unit:u,ed:r.ed||{}};RCOLS.forEach(function(c){var k=c[0];n[k]=n.ed[k]?r[k]:fill(u,k,t,m);});
       return applyVac(n);});
       M.updated=new Date().toISOString();M.by=currentUser();save();rosterPush('M'+m);}
     else genMonth(m,true);
@@ -5875,6 +5954,7 @@ html.as-open,html.as-open body{overflow:hidden}
       var iss=rosterIssues(m),bad=iss.filter(function(x){return x.k==='bad';});
       body+='<div class="ro-bar">'+pill(mo.status==='final'?'Final':'Draft',mo.status==='final'?'c-academic':'c-leave')+'<small>Updated '+esc(new Date(mo.updated).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))+(mo.by?' · '+esc(mo.by):'')+'</small></div>'+
         (iss.length?'<details class="ro-iss"'+(bad.length?' open':'')+'><summary>'+(bad.length?bad.length+' clash'+(bad.length>1?'es':'')+' with leave · ':'')+iss.filter(function(x){return x.k==='info';}).length+' holiday'+(iss.length-bad.length===1?'':'s')+' this month</summary><ul>'+iss.map(function(x){return '<li class="'+x.k+'">'+esc(x.t)+'</li>';}).join('')+'</ul></details>':'')+
+        (ppHas(m)?'<details class="sh-card pp-mo"><summary><b>PG postings · '+MON3[+m.slice(5,7)-1]+' '+m.slice(0,4)+'</b> <small>from the peripheral posting register — change here or there</small></summary><div class="pp-mog">'+PP().pgs.map(function(p){return '<label>'+esc(p.name)+'<select data-ppcell="'+esc(p.id)+'|'+m+'">'+PP_CODES.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===p.cells[m]?' selected':'')+'>'+o[0]+' · '+o[1]+'</option>';}).join('')+'</select></label>';}).join('')+'</div><button type="button" class="sh-btn small" data-go="pp" data-arg="{}"><i class="fas fa-random"></i> Open peripheral posting register</button></details>':'')+
         '<p class="sh-foot" style="margin:6px 0 8px">Tap any cell to edit. Edited cells are kept when the roster is refreshed.</p><div class="ro-wrap">'+rosterTable(m,true)+'</div>'+
         '<div class="sh-actions" style="margin-top:12px"><button type="button" class="sh-btn" data-roexp="html" data-m="'+m+'"><i class="fas fa-print"></i> Print / PDF</button><button type="button" class="sh-btn" data-roexp="doc" data-m="'+m+'"><i class="fas fa-file-word"></i> Word</button><button type="button" class="sh-btn wa" data-roexp="wa" data-m="'+m+'"><i class="fab fa-whatsapp"></i> WhatsApp</button></div>'+
         (mo.status==='final'?'<button type="button" class="sh-btn wide" data-rostat="draft" data-m="'+m+'"><i class="fas fa-lock-open"></i> Reopen as draft</button>':'<button type="button" class="sh-btn primary wide" data-rostat="final" data-m="'+m+'"><i class="fas fa-check"></i> Mark as final (shows on the website)</button>')+
@@ -5908,7 +5988,7 @@ html.as-open,html.as-open body{overflow:hidden}
   function rosterMove(spec,to){
     var a=spec.split('|'),u=a[0],k=a[1],i=+a[2],S=R().setup,L=S.units[u][k],nm=L[i];if(nm==null)return;
     L.splice(i,1);var label=dr(nm)+': '+u+' '+k;
-    if(to!=='del'){var b=to.split('|');(S.units[b[0]][b[1]]=S.units[b[0]][b[1]]||[]).push(nm);var p=matchPerson(nm);if(p&&b[0]!==u)setUnit(p.id,b[0],'Duty roster');logChange('Duty roster','Move',dr(nm),u+' · '+k,b[0]+' · '+b[1],'');}
+    if(to!=='del'){var b=to.split('|');(S.units[b[0]][b[1]]=S.units[b[0]][b[1]]||[]).push(nm);var cm=today().slice(0,7),pgx=k==='jr'&&b[1]==='jr'&&ppPgOf(nm);if(pgx&&ppHas(cm))ppSet(pgx.id,cm,b[0]);var p=matchPerson(nm);if(p&&b[0]!==u)setUnit(p.id,b[0],'Duty roster');logChange('Duty roster','Move',dr(nm),u+' · '+k,b[0]+' · '+b[1],'');}
     else{(S.excluded=S.excluded||[]);if(S.excluded.indexOf(nm)<0)S.excluded.push(nm);logChange('Duty roster','Remove',label,'','','Kept off the roster');}
     S.updated=new Date().toISOString();save();rosterPush('setup');refreshDrafts();
   }
@@ -6305,6 +6385,9 @@ html.as-open,html.as-open body{overflow:hidden}
         '<div class="rd-last">'+(c.last?'Last entry: '+esc(new Date(c.last+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})):'No entries yet')+'</div>'+
         todayHtml(R)+rangeRow(R.k)+
         '<div class="rd-dl"><button type="button" class="sh-btn small" data-go="regview" data-arg=\''+JSON.stringify({k:R.k,r:'month'})+'\'><i class="fas fa-table"></i> View entries</button><button type="button" class="sh-btn small" data-rdl="'+R.k+'|today"><i class="fas fa-download"></i> Today</button><button type="button" class="sh-btn small" data-rdl="'+R.k+'|month"><i class="fas fa-download"></i> This month</button><button type="button" class="sh-btn small" data-rdl="'+R.k+'|all"><i class="fas fa-file-excel"></i> All</button></div></div>';}).join('');
+    var ppc=today().slice(0,7);body+='<div class="rd-card"><div class="rd-top"><span class="sh-ic"><i class="fas fa-random"></i></span><b>Peripheral posting register</b></div><div class="rd-sub">PG rotation '+esc(PP().from.slice(0,4))+'–'+esc(PP().to.slice(0,4))+' · linked with the duty roster</div>'+
+      (ppHas(ppc)?'<div class="pp-mini">'+PP().pgs.map(function(p){return '<span>'+ppChip(p.cells[ppc])+' '+esc(p.name.replace(/^Dr\.?\s*/,''))+'</span>';}).join('')+'</div>':'')+
+      '<div class="rd-dl"><button type="button" class="sh-btn small" data-go="pp" data-arg="{}"><i class="fas fa-table"></i> Open register</button></div></div>';
     body+='<div class="rd-card"><b style="display:block;margin-bottom:6px">All registers together</b>'+rangeRow('*')+'<button type="button" class="sh-btn wide" data-rdl="*|all" style="margin-top:8px"><i class="fas fa-file-download"></i> Download every register (all entries)</button></div>';
     body+='<p class="sh-foot">Downloads are spreadsheet files (.csv) that open in Excel or Google Sheets. '+(signed?'':'Downloading needs sign-in, because the files contain patient details. ')+'Entries are made only on the separate register forms; this page shows what has been entered. Counts update live from the register spreadsheet.</p><div class="sh-msg" role="status"></div>';
     return {title:'Register dashboard',body:body};
@@ -6362,6 +6445,9 @@ html.as-open,html.as-open body{overflow:hidden}
       var ex=ltById(rec.id);if(ex)LS2.list[LS2.list.indexOf(ex)]=rec;else LS2.list.push(rec);LS2.pending[rec.id]=1;save();
       logChange('Letters','Letter',ex?'edited':'created','',rec.ref,rec.subject);replace('letterView',{id:rec.id});
       ltUpload().then(function(){var t=stack[stack.length-1];if(t&&t.screen==='letterView')rerender();var r2=ltById(rec.id);msg(r2&&r2.syncErr?r2.syncErr+'. Change the reference number.':LT().pending[rec.id]?'Saved on this device (will upload when the server is updated).':'Saved.',!(r2&&r2.syncErr));});return;}
+    if(b.dataset.ppy){top.arg.y=b.dataset.ppy;rerender();return;}
+    if(b.dataset.ppedit){top.arg.ed=!top.arg.ed;rerender();return;}
+    if(b.dataset.ppexp){ppExport(b.dataset.ppexp);return;}
     if(b.dataset.iaexp){var ix=IA().list.filter(function(y){return y.id===top.arg.id;})[0];if(ix)iaExport(b.dataset.iaexp,ix);return;}
     if(b.dataset.iadel){var A=IA();A.list=A.list.filter(function(y){return y.id!==b.dataset.iadel;});iaSave();logChange('Internal assessment','Allotment','deleted','','',b.dataset.iadel);back();return;}
     if(b.dataset.iamv){var mv=b.dataset.iamv.split('|'),io=top.arg.d.order,i0=+mv[0],j0=i0+(+mv[1]);if(j0>=0&&j0<io.length){var t0=io[i0];io[i0]=io[j0];io[j0]=t0;}rerender();return;}
@@ -6454,6 +6540,7 @@ html.as-open,html.as-open body{overflow:hidden}
       if(t.dataset.ian){if(t.value==='')delete D.man[t.dataset.ian];else D.man[t.dataset.ian]=Math.max(0,parseInt(t.value,10)||0);rerender();return;}}
     if((t.id==='vacInc1'||t.id==='vacInc2')&&e.type==='change'&&top.arg.plan){top.arg.plan[t.id==='vacInc1'?'inc1':'inc2']=t.value;top.arg.dirty=1;rerender();return;}
     if(t.dataset&&t.dataset.rc!=null&&e.type==='input'){var mm=top.arg.m||(document.getElementById('roMonth')||{}).value,row=R().months[mm].rows[+t.dataset.rc],k=t.dataset.rk;row[k]=t.textContent.trim();(row.ed=row.ed||{})[k]=1;t.classList.add('ed');R().months[mm].updated=new Date().toISOString();R().months[mm].by=currentUser();save();rosterPush('M'+mm);return;}
+    if(t.dataset&&t.dataset.ppcell&&e.type==='change'){var pc=t.dataset.ppcell.split('|'),nt=ppSet(pc[0],pc[1],t.value);rerender();msg('Saved. '+(nt?nt+' ':'')+'Duty roster for '+pc[1]+' updated.',true);return;}
     if(t.dataset&&t.dataset.romv&&e.type==='change'&&t.value){rosterMove(t.dataset.romv,t.value);rerender();msg('Moved. Draft rosters updated.',true);return;}
     if((t.id==='roSunDate'||t.id==='roSunUnit')&&e.type==='change'){var sd=document.getElementById('roSunDate').value;if(!sd||new Date(sd+'T12:00:00').getDay()!==0){msg('Pick a Sunday.');return;}R().setup.anchor={date:sd,unit:document.getElementById('roSunUnit').value};R().setup.updated=new Date().toISOString();logChange('Duty roster','Sunday rotation',sd,'',R().setup.anchor.unit,'');save();rosterPush('setup');refreshDrafts();msg('Sunday rotation updated in draft rosters.',true);return;}
     if(t.id==='restoreAdmin'&&e.type==='change'&&t.files[0]){var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!Array.isArray(d.personnel))throw 0;mem=d;load();logChange('Backup','Restore','Administration data restored','',d.personnel.length+' personnel','From backup file');save();msg('Restored '+d.personnel.length+' personnel records.',true);}catch(x){msg('That file is not an administration backup.');}};r.readAsText(t.files[0]);}
@@ -6531,12 +6618,13 @@ html.as-open,html.as-open body{overflow:hidden}
   /* ---------- public API for the app shell ---------- */
   window.MAdmin={
     open:function(screen,arg){stack=[];push(screen,arg);},
+    current:function(){return stack.length?stack[0].screen:null;},
     importPersonnel:importPersonnel,
     cadre:cadre,
     calendarOn:function(ds){return load().calendar.filter(function(e){return e.date<=ds&&(e.endDate||e.date)>=ds;});},
     close:function(){close();},
     counts:function(){return CNT.data;},
-    dutyFor:function(ds){var d=window.MAdmin.dutyOn(ds);if(d)return d;if(!window.IGMCRI_USER&&!window.IGMCRI_PREVIEW)return null;var u=unitFor(ds);return {unit:u,jr:fill(u,'jr',0),duty:fill(u,'duty',0),senior:fill(u,'senior',0),planned:true};},
+    dutyFor:function(ds){var d=window.MAdmin.dutyOn(ds);if(d)return d;if(!window.IGMCRI_USER&&!window.IGMCRI_PREVIEW)return null;var u=unitFor(ds);return {unit:u,jr:fill(u,'jr',0,ds.slice(0,7)),duty:fill(u,'duty',0),senior:fill(u,'senior',0),planned:true};},
     unitFor:function(ds){return unitFor(ds);},
     dutyOn:function(ds){var m=ds.slice(0,7),mo=load().roster&&load().roster.months&&load().roster.months[m],i=+ds.slice(8,10)-1,r;if(mo&&window.IGMCRI_USER)r=mo.rows[i];else{if(!(m in PUB))pubFetch(m,function(){if(window.MApp&&MApp.refresh)MApp.refresh();});r=PUB[m]&&PUB[m][i];}return r?{unit:r.unit,jr:r.jr,duty:r.duty,senior:r.senior}:null;},
     vacationOn:function(ds){return vacOff(ds);},
@@ -6950,7 +7038,7 @@ html.as-open,html.as-open body{overflow:hidden}
   var MENU=[
     {t:'Downloads',ic:'fa-download',items:[['a','downloads','fa-download','All downloads'],['a','docCheck','fa-book-open','Annual department report',{doc:'annual'}],['a','docCheck','fa-university','University inspection (COA)',{doc:'coa'}]]},
     {t:'Clinical management',ic:'fa-procedures',items:[['a','regdash','fa-chart-bar','Register dashboard (live counts & downloads)'],['a','nfc','fa-wifi','NFC tags · Dressing register'],['a','roster','fa-clipboard-list','Duty roster'],['a','vacation','fa-umbrella-beach','Winter vacation 2026 (faculty)'],['m','inventory','fa-box-open','Supplies & stock'],['m','outwardLetterRegister','fa-envelope-open-text','Outward letter register']]},
-    {t:'Department administration',ic:'fa-sitemap',items:[['a','letters','fa-envelope-open-text','Official letters (ref. no.)'],['a','personnel','fa-address-book','Personnel directory'],['a','personEdit','fa-user-plus','Add personnel'],['a','units','fa-th','Unit allocation (S1–S6)'],['a','cadre','fa-layer-group','Cadre strength'],['a','calendar','fa-calendar-check','Department calendar & leave'],['a','entList','fa-user-nurse','Interns',{ent:'interns'}],['a','entList','fa-tools','Equipment inventory',{ent:'equipment'}],['a','entList','fa-clinic-medical','Special clinics',{ent:'clinics'}],['a','entList','fa-hospital','Department facilities',{ent:'facility'}]]},
+    {t:'Department administration',ic:'fa-sitemap',items:[['a','pp','fa-random','Peripheral posting (PG rotation)'],['a','letters','fa-envelope-open-text','Official letters (ref. no.)'],['a','personnel','fa-address-book','Personnel directory'],['a','personEdit','fa-user-plus','Add personnel'],['a','units','fa-th','Unit allocation (S1–S6)'],['a','cadre','fa-layer-group','Cadre strength'],['a','calendar','fa-calendar-check','Department calendar & leave'],['a','entList','fa-user-nurse','Interns',{ent:'interns'}],['a','entList','fa-tools','Equipment inventory',{ent:'equipment'}],['a','entList','fa-clinic-medical','Special clinics',{ent:'clinics'}],['a','entList','fa-hospital','Department facilities',{ent:'facility'}]]},
     {t:'Academics',ic:'fa-graduation-cap',items:[['a','myRecord','fa-id-badge','My record'],['a','personnel','fa-user-md','Faculty profiles',{cat:'faculty'}],['a','acadList','fa-book','Publications',{type:'publication'}],['a','acadList','fa-users','Conferences',{type:'conference'}],['a','acadList','fa-chalkboard-teacher','CME & workshops',{type:'cme'}],['a','acadList','fa-flask','Research projects',{type:'research'}],['a','acadList','fa-vial','ICMR projects',{type:'research',icmr:1}],['a','acadList','fa-award','Awards',{type:'award'}],['a','acadList','fa-chalkboard','Academic activities',{type:'activity'}],['m','academicSchedule','fa-calendar-alt','PG activities & teaching schedule'],['a','ia','fa-tasks','Internal assessment · paper correction'],['m','universityExams','fa-file-signature','Examination documents'],['m','faculty','fa-folder-open','Faculty files'],['m','postgraduates','fa-folder','PG files']]},
     {t:'Document generation',ic:'fa-file-alt',items:[['a','downloads','fa-download','Downloads (all reports)'],['a','docCheck','fa-university','Pondicherry University COA',{doc:'coa'}],['a','docCheck','fa-file-medical','NMC Form B – staff',{doc:'nmc'}],['a','docCheck','fa-book-open','Annual department report',{doc:'annual'}]]},
     {t:'Admin & security',ic:'fa-shield-alt',items:[['l','sheet','fa-table','Open register spreadsheet (Google Sheets)'],['a','roles','fa-user-shield','Users & roles'],['a','log','fa-history','Change log'],['a','backup','fa-database','Backup & restore']]}
@@ -7127,7 +7215,7 @@ html.as-open,html.as-open body{overflow:hidden}
 
   window.MApp={refresh:function(){renderAll();if(window.Desk)Desk.render();},MENU:MENU,FORMS:FORMS,events:events,attendance:attendance,batches:Object.keys(BATCH_SIZE),counts:function(){return REGISTERS.filter(function(r){return r.stat;}).map(function(r){var lc=window.IGMCRI_COUNTS&&window.IGMCRI_COUNTS[r.stat];return {name:r.name,id:r.id,stat:r.stat,today:lc?lc.today:'–',month:lc?lc.month:'–',live:!!lc};});}};
   function init(){
-    var hr=function(){var h=location.hash.slice(1);if((h==='roster'||h==='regdash'||h==='ia'||h==='letters')&&window.MAdmin){history.replaceState(null,'',location.pathname);MAdmin.open(h,{});}else if((h==='calendar'||h==='schedule')&&document.getElementById('mApp')){history.replaceState(null,'',location.pathname);go(h);}};setTimeout(hr,400);window.addEventListener('hashchange',hr);
+    var hr=function(){var h=location.hash.slice(1);if((h==='roster'||h==='regdash'||h==='ia'||h==='letters'||h==='pp')&&window.MAdmin){history.replaceState(null,'',location.pathname);MAdmin.open(h,{});}else if((h==='calendar'||h==='schedule')&&document.getElementById('mApp')){history.replaceState(null,'',location.pathname);go(h);}};setTimeout(hr,400);window.addEventListener('hashchange',hr);
     if(document.getElementById('mApp'))return;
     shell();clock();renderAll();
     setInterval(clock,15000);
@@ -7331,6 +7419,15 @@ html.dk-on #maSheet{z-index:200}
 #dDesk .dk-sess .ic{width:40px;height:40px;border-radius:10px;background:#0F2F40;color:#fff;display:grid;place-items:center;font-size:18px;flex:0 0 auto}
 #dDesk .dk-sess .tx{flex:1;min-width:0}#dDesk .dk-sess b{display:block;font-size:13.5px;letter-spacing:.06em}#dDesk .dk-sess small{color:#5B6B76;font-size:12.5px}
 #dDesk .dk-sess .go{font-weight:700;color:#0E7C86;font-size:13px}#dDesk .dk-sess:hover{box-shadow:0 0 0 2px rgba(14,124,134,.35)}
+/* ==== frozen top bar: panels open full window underneath it (desktop) ==== */
+html.dk-on #dDesk .dk-top{position:fixed;top:0;left:0;right:0;z-index:420}
+html.dk-on #dDesk{padding-top:var(--dkTop,66px)}
+html.dk-on .dk-menu{z-index:430!important;top:calc(var(--dkTop,66px) + 4px)!important}
+html.dk-on #maSheet{top:var(--dkTop,66px)!important;left:0!important;right:0!important;width:100%!important;max-width:none!important;border-radius:0!important;box-shadow:none!important;z-index:400!important}
+html.dk-on.sh-open body::after{display:none!important}
+html.dk-on #maSheet .sh-body{padding-left:max(24px,calc((100% - 1320px) / 2))!important;padding-right:max(24px,calc((100% - 1320px) / 2))!important}
+html.dk-on #attSpace{top:var(--dkTop,66px)!important;z-index:400!important}
+html.dk-on #attSpace .as-bar .as-back{display:none}
 </style>
 <script>/* ==== IGMCRI desktop dashboard (≥ 761px): Navy live layout ====
    Same data and functions as the phone app; different layout. */
@@ -7383,6 +7480,14 @@ html.dk-on #maSheet{z-index:200}
     document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeMenu();hidePop();}});
     document.addEventListener('mousedown',function(e){var h=document.documentElement;if(h.classList.contains('sh-open')&&h.classList.contains('dk-on')&&!e.target.closest('#maSheet')&&!e.target.closest('#modalOverlay')&&!e.target.closest('#authGate')&&window.MAdmin&&MAdmin.close){var sh=document.getElementById('maSheet');if(sh&&e.clientX<sh.getBoundingClientRect().left){e.preventDefault();MAdmin.close();}}},true);
     document.addEventListener('click',function(e){if(st.menu&&!e.target.closest('#dkMenu')&&!e.target.closest('[data-dk^="menu:"]'))closeMenu();if(st.pin&&!e.target.closest('[data-day]')&&!e.target.closest('#dkPop'))hidePop();});
+    /* frozen top bar: panels open full window below it; the bar shows which section is open */
+    var topEl=d.querySelector('.dk-top');function setTop(){if(topEl&&topEl.offsetHeight)document.documentElement.style.setProperty('--dkTop',topEl.offsetHeight+'px');}
+    setTop();window.addEventListener('resize',setTop);setTimeout(setTop,800);
+    function syncNav(){var h=document.documentElement,cur=(h.classList.contains('sh-open')&&window.MAdmin&&MAdmin.current)?MAdmin.current():null,k='home';
+      if(h.classList.contains('as-open'))k='menu:acad';
+      else if(cur)k=/^(regdash|regview|pp)$/.test(cur)?'regdash':/^(roster|rosterUnits|vacation)$/.test(cur)?'roster':cur==='downloads'?'downloads':/^(calendar|academic|ia|iaView|iaEdit|ugclasses|classes|timetable)/i.test(cur)?'menu:acad':'menu:admin';
+      d.querySelectorAll('.dk-nav [data-dk]').forEach(function(b){b.classList.toggle('on',b.dataset.dk===k);});}
+    try{new MutationObserver(syncNav).observe(document.documentElement,{attributes:true,attributeFilter:['class']});}catch(x){}
   }
 
   /* ---------- menus (same items as the phone app's More) ---------- */
@@ -7397,7 +7502,7 @@ html.dk-on #maSheet{z-index:200}
     var col=function(t,items){return '<div class="dk-mcol"><h3>'+esc(t)+'</h3>'+items.map(item).join('')+'</div>';};
     if(kind==='regs')return col('Registers',F.map(function(f){return ['h',f[0],f[1],f[2]];}))+col('Register logs & clinical',sec('Clinical management').items);
     if(kind==='acad')return col('Academics',sec('Academics').items.slice(0,6))+col('More academics',sec('Academics').items.slice(6).concat([['h','https://gensurgeryunit6-png.github.io/test1/academic.html','fa-external-link-alt','Full academic timetable']]));
-    return col('Registers',[['a','regdash','fa-chart-bar','Register dashboard'],['h','EGD_Reports.html','fa-folder-open','EGD reports (reporting)']].concat(sec('Clinical management').items.filter(function(x){return x[1]!=='regdash'&&x[1]!=='roster';})))+col('Department administration',sec('Department administration').items)+col('Documents',sec('Document generation').items)+col('Admin & security',sec('Admin & security').items);
+    return col('Registers',[['a','regdash','fa-chart-bar','Register dashboard'],['h','EGD_Reports.html','fa-folder-open','EGD reports (reporting)'],['a','pp','fa-random','Peripheral posting register']].concat(sec('Clinical management').items.filter(function(x){return x[1]!=='regdash'&&x[1]!=='roster';})))+col('Department administration',sec('Department administration').items)+col('Documents',sec('Document generation').items)+col('Admin & security',sec('Admin & security').items);
   }
   function openMenu(kind,btn){
     var m=document.getElementById('dkMenu');
@@ -7412,7 +7517,7 @@ html.dk-on #maSheet{z-index:200}
   function onClick(e){
     var b=e.target.closest('button,a');if(!b)return;
     var k=b.dataset.dk;
-    if(b.dataset.adm&&window.MAdmin){var a={};try{a=JSON.parse(b.dataset.arg||'{}');}catch(x){}closeMenu();MAdmin.open(b.dataset.adm,a);return;}
+    if(b.dataset.adm&&window.MAdmin){var a={};try{a=JSON.parse(b.dataset.arg||'{}');}catch(x){}closeMenu();if(window.IGMCRI_closeAtt)IGMCRI_closeAtt();MAdmin.open(b.dataset.adm,a);return;}
     if(b.dataset.mod){closeMenu();if(typeof openModule==='function')openModule(b.dataset.mod);return;}
     if(b.dataset.day){var ds=b.dataset.day;if(st.pin===ds){hidePop();if(window.MAdmin)MAdmin.open('calendar',{m:ds.slice(0,7),d:ds});}else{st.pin=ds;showPop(b,ds);}return;}
     if(b.dataset.batch){st.batch=b.dataset.batch;try{localStorage.setItem('dk-batch',st.batch);}catch(x){}renderAtt();return;}
@@ -7420,7 +7525,8 @@ html.dk-on #maSheet{z-index:200}
     if(!k)return;
     if(k.indexOf('menu:')===0){openMenu(k.slice(5),b);return;}
     closeMenu();
-    if(k==='home'){window.scrollTo({top:0,behavior:'smooth'});return;}
+    if(k==='home'){if(window.MAdmin&&MAdmin.close&&document.documentElement.classList.contains('sh-open'))MAdmin.close();if(window.IGMCRI_closeAtt)IGMCRI_closeAtt();window.scrollTo({top:0,behavior:'smooth'});return;}
+    if(/^(roster|downloads|regdash)$/.test(k)&&window.IGMCRI_closeAtt)IGMCRI_closeAtt();
     if(k==='roster'&&window.MAdmin){MAdmin.open('roster',{});return;}
     if(k==='downloads'&&window.MAdmin){MAdmin.open('downloads',{});return;}
     if(k==='regdash'&&window.MAdmin){MAdmin.open('regdash',{});return;}
