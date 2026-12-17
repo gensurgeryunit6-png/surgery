@@ -181,8 +181,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-of
 <body>
 <header><div class="hd">
 <div class="eyebrow">IGMC &amp; RI · Department of General Surgery</div>
-<h1>EGD Reports</h1>
-<p class="sub">Oesophagogastroduodenoscopy report management</p>
+<h1>Scopy Reports</h1>
+<p class="sub">EGD and colonoscopy report management</p>
 <div class="who" id="who" hidden><span id="whoTxt"></span><button type="button" id="signOut">Sign out</button></div>
 </div></header>
 <main>
@@ -214,7 +214,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-of
   </section>
   <section id="list" hidden>
     <div class="tools"><input id="q" type="search" placeholder="Search name, IP no, report no, endoscopist, impression" aria-label="Search reports">
-      <select id="fl" aria-label="Filter"><option value="">All</option><option value="ab">Abnormal</option><option value="no">Normal</option><option value="today">Today</option></select></div>
+      <select id="fl" aria-label="Filter"><option value="">All</option><option value="ab">Abnormal</option><option value="no">Normal</option><option value="today">Today</option><option value="egd">EGD only</option><option value="col">Colonoscopy only</option></select></div>
     <p class="req" id="cnt"></p>
     <div class="list" id="all"></div>
   </section>
@@ -2541,20 +2541,31 @@ function qrSvg(text,px){const q=qrcode(0,'M');q.addData(text);q.make();const n=q
 function egdBase(){const c=window.IGMCRI_CONFIG||{};if(c.site)return c.site.replace(/\/?$/,'/');return location.href.split('#')[0].split('?')[0].replace(/[^/]*$/,'');}
 function egdLink(r){return r.client_ref&&r.share_key?egdBase()+'EGD_View.html?r='+encodeURIComponent(r.client_ref)+'&k='+encodeURIComponent(r.share_key):'';}
 function egdDate(d){if(!d)return '';const x=new Date(String(d).slice(0,10)+'T12:00:00');return isNaN(x)?d:x.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});}
+const COLSEG=[["ti","Terminal ileum"],["caecum","Caecum"],["ascending","Ascending colon & hepatic flexure"],["transverse","Transverse colon"],["descending","Descending colon & splenic flexure"],["sigmoid","Sigmoid colon"],["rectum","Rectum"],["anal","Anal canal"]];
+function isCol(r){return String(r&&r.procedure||'')==='Colonoscopy';}
 function egdReportHtml(r,photoSrc,opt){
   opt=opt||{};const e=v=>esc(v==null?'':v);
   const row=(a,b,c,d)=>'<tr><td class="k">'+a+'</td><td>'+(b||'—')+'</td><td class="k">'+c+'</td><td>'+(d||'—')+'</td></tr>';
-  const photos=(r.photos||[]),link=egdLink(r);
+  const photos=(r.photos||[]),link=egdLink(r),col=isCol(r),c=(col&&r.colon&&typeof r.colon==='object')?r.colon:{};
   const qr=link&&opt.qr!==false?'<div class="qrb">'+qrSvg(link,opt.print?104:120)+'<div><b>Scan to view this report'+(photos.length?' with '+photos.length+' image'+(photos.length>1?'s':''):'')+'</b><br>Keep this code private. It opens only this report.</div></div>':'';
+  const has=v=>v!==undefined&&v!==null&&v!=='';
+  const colBody=()=>{
+    const bb=has(c.bbps_total)?'Boston Bowel Preparation Scale '+e(c.bbps_total)+'/9 (right '+e(c.bbps_r)+', transverse '+e(c.bbps_t)+', left '+e(c.bbps_l)+')':'';
+    return '<h4>Bowel preparation</h4><p>'+([c.prep_agent?e(c.prep_agent):'',bb].filter(Boolean).join(' · ')||'Not recorded')+'</p>'+
+     '<h4>Extent of examination</h4><p>'+e(c.extent||'Not recorded')+(c.extent_note?' · '+e(c.extent_note):'')+(c.landmarks?' · Landmarks seen: '+e(c.landmarks):'')+(has(c.withdrawal)?' · Withdrawal time '+e(c.withdrawal)+' min':'')+'</p>'+
+     (c.pr?'<h4>Per-rectal examination</h4><p>'+e(c.pr)+'</p>':'')+
+     COLSEG.map(g=>c[g[0]]?'<h4>'+g[1]+'</h4><p>'+e(c[g[0]])+'</p>':'').join('')+
+     (c.polyps&&c.polyps!=='None'?'<h4>Polyps</h4><p>'+e(c.polyps)+(c.polyp_detail?' · '+e(c.polyp_detail):'')+'</p>':'<h4>Polyps</h4><p>None seen</p>');
+  };
   return '<div class="rep">'+
    '<div class="rh"><div class="i1">INDIRA GANDHI MEDICAL COLLEGE &amp; RESEARCH INSTITUTE</div><div class="i2">(A Government of Puducherry Institution)</div><div class="i4">Vazhudhavur Road, Kathirkamam, Puducherry – 605 009</div><div class="i3">DEPARTMENT OF GENERAL SURGERY</div></div>'+
-   '<div class="rt">OESOPHAGOGASTRODUODENOSCOPY (EGD) REPORT</div>'+
+   '<div class="rt">'+(col?'COLONOSCOPY REPORT':'OESOPHAGOGASTRODUODENOSCOPY (EGD) REPORT')+'</div>'+
    '<table class="pt">'+row('Report no',e(r.report_no),'Date',e(egdDate(r.entry_date))+(r.entry_time?' · '+e(String(r.entry_time).slice(0,5)):''))+
      row('Patient',e(r.patient_name),'Age / Sex',e(r.age)+' / '+e(r.sex))+row('IP/OP no',e(r.ip_number),'Unit',r.unit?'Unit '+e(r.unit):'')+
-     row('Indication',e(r.indication),'Referred by',e(r.referred_by))+row('Endoscope',e(r.endoscope),'Sedation',e(r.sedation))+'</table>'+
-   REGIONS.map(g=>'<h4>'+g[1]+'</h4><p>'+e(r[g[0]]||'Not recorded')+'</p>').join('')+
+     row('Indication',e(r.indication),'Referred by',e(r.referred_by))+row(col?'Colonoscope':'Endoscope',e(r.endoscope),'Sedation',e(r.sedation))+'</table>'+
+   (col?colBody():REGIONS.map(g=>'<h4>'+g[1]+'</h4><p>'+e(r[g[0]]||'Not recorded')+'</p>').join(''))+
    '<h4>Biopsy</h4><p>'+e(r.biopsy||'No')+(r.biopsy_sites?' · '+e(r.biopsy_sites):'')+'</p>'+
-   (r.rut&&r.rut!=='Not done'?'<h4>Rapid urease test (H. pylori)</h4><p>'+e(r.rut)+'</p>':'')+
+   (!col&&r.rut&&r.rut!=='Not done'?'<h4>Rapid urease test (H. pylori)</h4><p>'+e(r.rut)+'</p>':'')+
    (r.therapeutic?'<h4>Therapeutic procedure</h4><p>'+e(r.therapeutic)+'</p>':'')+
    '<h4>Complications</h4><p>'+e(r.complications||'None')+'</p>'+
    '<div class="imp"><h4 style="margin-top:0">Impression</h4><p>'+e(r.impression)+'</p>'+(r.recommendations?'<h4>Recommendations</h4><p>'+e(r.recommendations)+'</p>':'')+'</div>'+
@@ -2610,7 +2621,7 @@ async function load(){
   catch(e){if(e.message!=='signed out'){$('recent').innerHTML=$('all').innerHTML='<div class="empty">Reports could not be loaded. Check the connection and reload.</div>';}}
 }
 const isAb=r=>String(r.abnormal)==='Yes'||r.abnormal===true;
-function rowHtml(r){return '<button type="button" class="rw" data-ref="'+esc(r.client_ref)+'"><b>'+esc(r.patient_name)+' · '+esc(r.age)+'/'+esc(String(r.sex||'').charAt(0))+'</b><small>'+esc(r.report_no)+' · '+esc(egdDate(r.entry_date))+(r.ip_number?' · IP '+esc(r.ip_number):'')+' · '+esc(r.endoscopist)+'</small><small>'+esc(String(r.impression||'').slice(0,90))+'</small><span class="tag'+(isAb(r)?' ab':'')+'">'+(isAb(r)?'Abnormal':'Normal')+'</span></button>';}
+function rowHtml(r){return '<button type="button" class="rw" data-ref="'+esc(r.client_ref)+'"><b>'+(isCol(r)?'Colonoscopy':'EGD')+' · '+esc(r.patient_name)+' · '+esc(r.age)+'/'+esc(String(r.sex||'').charAt(0))+'</b><small>'+esc(r.report_no)+' · '+esc(egdDate(r.entry_date))+(r.ip_number?' · IP '+esc(r.ip_number):'')+' · '+esc(r.endoscopist)+'</small><small>'+esc(String(r.impression||'').slice(0,90))+'</small><span class="tag'+(isAb(r)?' ab':'')+'">'+(isAb(r)?'Abnormal':'Normal')+'</span></button>';}
 function render(){
   const t=ist();
   $('sTotal').textContent=R.length;$('sToday').textContent=R.filter(r=>String(r.entry_date).slice(0,10)===t).length;
@@ -2620,12 +2631,12 @@ function render(){
   const cnt=months.map(m=>{const rs=R.filter(r=>String(r.entry_date).slice(0,7)===m);return {m,n:rs.length,a:rs.filter(isAb).length};});
   const max=Math.max(1,...cnt.map(c=>c.n));
   $('bars').innerHTML=cnt.map(c=>'<div class="bar" title="'+c.n+' reports, '+c.a+' abnormal"><small>'+c.n+'</small><div style="width:100%;max-width:38px;display:flex;flex-direction:column;height:'+Math.round(c.n/max*86)+'%;'+(c.n?'':'border-bottom:2px solid var(--line)')+'"><i class="ab" style="height:'+(c.n?c.a/c.n*100:0)+'%;border-radius:'+(c.a===c.n?'6px 6px 0 0':'6px 6px 0 0')+'"></i><i style="flex:1;border-radius:'+(c.a?'0':'6px 6px 0 0')+'"></i></div><em>'+new Date(c.m+'-01T12:00:00').toLocaleDateString('en-IN',{month:'short'})+'</em></div>').join('');
-  $('recent').innerHTML=R.slice(0,5).map(rowHtml).join('')||'<div class="empty">No EGD reports yet. Reports saved from the EGD report form appear here.</div>';
+  $('recent').innerHTML=R.slice(0,5).map(rowHtml).join('')||'<div class="empty">No reports yet. Reports saved from the scopy report form appear here.</div>';
   renderList();
 }
 function renderList(){
   const q=$('q').value.trim().toLowerCase(),f=$('fl').value,t=ist();
-  const L=R.filter(r=>(!q||[r.patient_name,r.ip_number,r.report_no,r.endoscopist,r.impression,r.indication].join(' ').toLowerCase().includes(q))&&(!f||(f==='ab'&&isAb(r))||(f==='no'&&!isAb(r))||(f==='today'&&String(r.entry_date).slice(0,10)===t)));
+  const L=R.filter(r=>(!q||[r.patient_name,r.ip_number,r.report_no,r.endoscopist,r.impression,r.indication,r.procedure||'EGD'].join(' ').toLowerCase().includes(q))&&(!f||(f==='ab'&&isAb(r))||(f==='no'&&!isAb(r))||(f==='today'&&String(r.entry_date).slice(0,10)===t)||(f==='egd'&&!isCol(r))||(f==='col'&&isCol(r))));
   $('cnt').textContent=L.length+' of '+R.length+' reports';
   $('all').innerHTML=L.map(rowHtml).join('')||'<div class="empty">'+(R.length?'No reports match.':'No EGD reports yet.')+'</div>';
 }

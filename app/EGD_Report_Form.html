@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#102A43">
 <meta name="robots" content="noindex,nofollow">
-<title>EGD Report · IGMCRI Surgery</title>
+<title>Scopy Report · IGMCRI Surgery</title>
 <script src="config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
@@ -42,6 +42,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-of
 .seg input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
 .seg input:focus-visible+span{outline:2px solid var(--teal);outline-offset:2px}
 .seg.badseg span{border-color:var(--err)}
+.seg.wrap{flex-wrap:wrap}.seg.wrap label{flex:1 1 30%}
+.proc span{min-height:56px;font-size:15px}
+.bbps{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:8px;align-items:end}
+.bbps label{font-size:12px;margin-bottom:4px}
+.bbps .tot{font-family:var(--mono);font-weight:600;font-size:15px;min-height:48px;display:flex;align-items:center;padding:0 6px;white-space:nowrap}
 .hide{display:none!important}
 .btn{width:100%;border:0;border-radius:12px;background:var(--navy);color:#fff;font:inherit;font-weight:700;font-size:16px;min-height:54px;margin-top:18px;cursor:pointer}
 .btn:disabled{opacity:.6}
@@ -136,8 +141,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-of
 <body>
 <header><div class="hd">
 <div class="eyebrow">IGMC &amp; RI · Department of General Surgery</div>
-<h1>EGD Report</h1>
-<p class="sub">Oesophagogastroduodenoscopy · Department of General Surgery</p>
+<h1>Scopy Report</h1>
+<p class="sub">EGD · Colonoscopy · Department of General Surgery</p>
 <div class="stamp"><b id="stDate"></b><div><span id="stTime"></span><small>IST · recorded automatically</small></div></div>
 </div></header>
 <main>
@@ -146,6 +151,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-of
 
 <form id="f" class="card" novalidate>
 <p class="req"><b style="color:var(--err)">*</b> required · photos are optional (up to 8)</p>
+<div class="sec">Procedure</div>
+<div class="seg proc" data-seg="proc" role="radiogroup" aria-label="Procedure"><label><input type="radio" name="proc" value="EGD" checked><span>EGD (upper GI)</span></label><label><input type="radio" name="proc" value="Colonoscopy"><span>Colonoscopy</span></label></div>
 <div class="sec">Patient</div>
 <div class="grid">
 <div class="f c4 prow"><div class="f"><label for="name">Patient name <b>*</b></label><input id="name" maxlength="120" autocomplete="off" autocapitalize="words" autofocus></div>
@@ -156,17 +163,18 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-of
 <div class="f c2"><label for="unit">Unit <b>*</b></label><select id="unit"><option value="">Select</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
 <div class="f c4"><label for="indication">Indication <b>*</b></label><input id="indication" maxlength="200" autocomplete="off" placeholder="e.g. Dyspepsia, upper GI bleed, dysphagia"></div>
 <div class="f c2"><label for="referred">Referred by</label><input id="referred" maxlength="120" autocomplete="off"></div>
-<div class="f c2"><label for="scope">Endoscope</label><input id="scope" maxlength="80" value="Video gastroscope" autocomplete="off"></div>
+<div class="f c2"><label for="scope" id="scopeLbl">Endoscope</label><input id="scope" maxlength="80" value="Video gastroscope" autocomplete="off"></div>
 <div class="f c4"><label>Sedation</label><div class="seg" data-seg="sedation" role="radiogroup"><label><input type="radio" name="sedation" value="Topical lignocaine"><span>Topical lignocaine</span></label><label><input type="radio" name="sedation" value="IV sedation"><span>IV sedation</span></label><label><input type="radio" name="sedation" value="None"><span>None</span></label></div></div>
 </div>
 <div class="sec">Pre-procedure</div>
 <button type="button" class="ckbtn" id="ckOpen"><span>☑ Pre-procedure checklist</span><span class="st" id="ckState">Not done</span></button>
 <div class="sec">Findings <button type="button" class="nbtn" id="allNormal" style="margin-left:8px">Mark all normal</button></div>
-<div class="grid"><div class="f c4"><div class="fhead"><label for="oesophagus">Oesophagus <b>*</b></label><button type="button" class="nbtn" data-normal="oesophagus">Normal</button></div><select class="addf" data-add="oesophagus" aria-label="Add a oesophagus finding"><option value="">＋ Add a finding…</option></select><textarea id="oesophagus" maxlength="1500" rows="3" placeholder="Choose findings above or type"></textarea></div><div class="f c4"><div class="fhead"><label for="gej">Gastro-oesophageal junction <b>*</b></label><button type="button" class="nbtn" data-normal="gej">Normal</button></div><select class="addf" data-add="gej" aria-label="Add a gastro-oesophageal junction finding"><option value="">＋ Add a finding…</option></select><textarea id="gej" maxlength="1500" rows="3" placeholder="Choose findings above or type"></textarea></div><div class="f c4"><div class="fhead"><label for="stomach">Stomach <b>*</b></label><button type="button" class="nbtn" data-normal="stomach">Normal</button></div><select class="addf" data-add="stomach" aria-label="Add a stomach finding"><option value="">＋ Add a finding…</option></select><textarea id="stomach" maxlength="1500" rows="3" placeholder="Choose findings above or type"></textarea></div><div class="f c4"><div class="fhead"><label for="duodenum">Duodenum <b>*</b></label><button type="button" class="nbtn" data-normal="duodenum">Normal</button></div><select class="addf" data-add="duodenum" aria-label="Add a duodenum finding"><option value="">＋ Add a finding…</option></select><textarea id="duodenum" maxlength="1500" rows="3" placeholder="Choose findings above or type"></textarea></div></div>
+<div id="egdFind"><div class="grid"><div class="f c4"><div class="fhead"><label for="oesophagus">Oesophagus <b>*</b></label><button type="button" class="nbtn" data-normal="oesophagus">Normal</button></div><select class="addf" data-add="oesophagus" aria-label="Add a oesophagus finding"><option value="">＋ Add a finding…</option></select><textarea id="oesophagus" maxlength="1500" rows="3" placeholder="Choose findings above or type"></textarea></div><div class="f c4"><div class="fhead"><label for="gej">Gastro-oesophageal junction <b>*</b></label><button type="button" class="nbtn" data-normal="gej">Normal</button></div><select class="addf" data-add="gej" aria-label="Add a gastro-oesophageal junction finding"><option value="">＋ Add a finding…</option></select><textarea id="gej" maxlength="1500" rows="3" placeholder="Choose findings above or type"></textarea></div><div class="f c4"><div class="fhead"><label for="stomach">Stomach <b>*</b></label><button type="button" class="nbtn" data-normal="stomach">Normal</button></div><select class="addf" data-add="stomach" aria-label="Add a stomach finding"><option value="">＋ Add a finding…</option></select><textarea id="stomach" maxlength="1500" rows="3" placeholder="Choose findings above or type"></textarea></div><div class="f c4"><div class="fhead"><label for="duodenum">Duodenum <b>*</b></label><button type="button" class="nbtn" data-normal="duodenum">Normal</button></div><select class="addf" data-add="duodenum" aria-label="Add a duodenum finding"><option value="">＋ Add a finding…</option></select><textarea id="duodenum" maxlength="1500" rows="3" placeholder="Choose findings above or type"></textarea></div></div></div>
+<div id="colFind" hidden><div class="grid"><div class="f c4"><label for="c_prep">Bowel preparation agent</label><input id="c_prep" maxlength="120" autocomplete="off" placeholder="e.g. PEG 4 L split dose"></div><div class="f c4"><label>Boston Bowel Preparation Scale (0–3 each) <b>*</b></label><div class="bbps"><div><label for="c_bbr">Right</label><select id="c_bbr"><option value="">–</option><option>0</option><option>1</option><option>2</option><option>3</option></select></div><div><label for="c_bbt">Transverse</label><select id="c_bbt"><option value="">–</option><option>0</option><option>1</option><option>2</option><option>3</option></select></div><div><label for="c_bbl">Left</label><select id="c_bbl"><option value="">–</option><option>0</option><option>1</option><option>2</option><option>3</option></select></div><div class="tot" id="c_bbTot" aria-live="polite">–/9</div></div></div><div class="f c4"><label>Extent reached <b>*</b></label><div class="seg wrap" data-seg="c_extent" role="radiogroup"><label><input type="radio" name="c_extent" value="Terminal ileum"><span>Terminal ileum</span></label><label><input type="radio" name="c_extent" value="Caecum"><span>Caecum</span></label><label><input type="radio" name="c_extent" value="Anastomosis"><span>Anastomosis</span></label><label><input type="radio" name="c_extent" value="Incomplete"><span>Incomplete</span></label></div></div><div class="f c4 hide" id="c_extWrap"><label for="c_extNote">Reached up to / reason incomplete <b>*</b></label><input id="c_extNote" maxlength="200" autocomplete="off" placeholder="e.g. Up to splenic flexure; poor preparation"></div><div class="f c4"><label>Caecal landmarks seen</label><div class="seg wrap"><label><input type="checkbox" name="c_land" value="Appendiceal orifice"><span>Appendiceal orifice</span></label><label><input type="checkbox" name="c_land" value="Ileocaecal valve"><span>Ileocaecal valve</span></label></div></div><div class="f c2"><label for="c_wd">Withdrawal time (min)</label><input id="c_wd" type="number" inputmode="decimal" min="0" max="180" step="0.5"></div></div><div class="grid"><div class="f c4"><div class="fhead"><label for="c_pr">Per-rectal examination</label><button type="button" class="nbtn" data-normal="c_pr">Normal</button></div><select class="addf" data-add="c_pr" aria-label="Add a per-rectal examination finding"><option value="">＋ Add a finding…</option></select><textarea id="c_pr" maxlength="1500" rows="2" placeholder="Choose findings above or type"></textarea></div><div class="f c4"><div class="fhead"><label for="c_ti">Terminal ileum</label><button type="button" class="nbtn" data-normal="c_ti">Normal</button></div><select class="addf" data-add="c_ti" aria-label="Add a terminal ileum finding"><option value="">＋ Add a finding…</option></select><textarea id="c_ti" maxlength="1500" rows="2" placeholder="Choose findings above or type"></textarea></div><div class="f c4"><div class="fhead"><label for="c_caecum">Caecum</label><button type="button" class="nbtn" data-normal="c_caecum">Normal</button></div><select class="addf" data-add="c_caecum" aria-label="Add a caecum finding"><option value="">＋ Add a finding…</option></select><textarea id="c_caecum" maxlength="1500" rows="2" placeholder="Choose findings above or type"></textarea></div><div class="f c4"><div class="fhead"><label for="c_ascending">Ascending colon & hepatic flexure</label><button type="button" class="nbtn" data-normal="c_ascending">Normal</button></div><select class="addf" data-add="c_ascending" aria-label="Add a ascending colon & hepatic flexure finding"><option value="">＋ Add a finding…</option></select><textarea id="c_ascending" maxlength="1500" rows="2" placeholder="Choose findings above or type"></textarea></div><div class="f c4"><div class="fhead"><label for="c_transverse">Transverse colon</label><button type="button" class="nbtn" data-normal="c_transverse">Normal</button></div><select class="addf" data-add="c_transverse" aria-label="Add a transverse colon finding"><option value="">＋ Add a finding…</option></select><textarea id="c_transverse" maxlength="1500" rows="2" placeholder="Choose findings above or type"></textarea></div><div class="f c4"><div class="fhead"><label for="c_descending">Descending colon & splenic flexure</label><button type="button" class="nbtn" data-normal="c_descending">Normal</button></div><select class="addf" data-add="c_descending" aria-label="Add a descending colon & splenic flexure finding"><option value="">＋ Add a finding…</option></select><textarea id="c_descending" maxlength="1500" rows="2" placeholder="Choose findings above or type"></textarea></div><div class="f c4"><div class="fhead"><label for="c_sigmoid">Sigmoid colon</label><button type="button" class="nbtn" data-normal="c_sigmoid">Normal</button></div><select class="addf" data-add="c_sigmoid" aria-label="Add a sigmoid colon finding"><option value="">＋ Add a finding…</option></select><textarea id="c_sigmoid" maxlength="1500" rows="2" placeholder="Choose findings above or type"></textarea></div><div class="f c4"><div class="fhead"><label for="c_rectum">Rectum</label><button type="button" class="nbtn" data-normal="c_rectum">Normal</button></div><select class="addf" data-add="c_rectum" aria-label="Add a rectum finding"><option value="">＋ Add a finding…</option></select><textarea id="c_rectum" maxlength="1500" rows="2" placeholder="Choose findings above or type"></textarea></div><div class="f c4"><div class="fhead"><label for="c_anal">Anal canal</label><button type="button" class="nbtn" data-normal="c_anal">Normal</button></div><select class="addf" data-add="c_anal" aria-label="Add a anal canal finding"><option value="">＋ Add a finding…</option></select><textarea id="c_anal" maxlength="1500" rows="2" placeholder="Choose findings above or type"></textarea></div><div class="f c4"><label>Polyps <b>*</b></label><div class="seg wrap" data-seg="c_polyps" role="radiogroup"><label><input type="radio" name="c_polyps" value="None"><span>None</span></label><label><input type="radio" name="c_polyps" value="1"><span>1</span></label><label><input type="radio" name="c_polyps" value="2"><span>2</span></label><label><input type="radio" name="c_polyps" value="3–5"><span>3–5</span></label><label><input type="radio" name="c_polyps" value="More than 5"><span>More than 5</span></label></div></div><div class="f c4 hide" id="c_polWrap"><label for="c_polDet">Polyp details <b>*</b></label><textarea id="c_polDet" maxlength="800" rows="2" placeholder="Site, size (mm), Paris class, removed by (cold snare / hot snare / forceps), retrieved yes/no"></textarea></div></div></div>
 <div class="sec">Procedures</div>
 <div class="grid">
 <div class="f c4"><label>Biopsy <b>*</b></label><div class="seg" data-seg="biopsy" role="radiogroup"><label><input type="radio" name="biopsy" value="No"><span>No</span></label><label><input type="radio" name="biopsy" value="Yes"><span>Yes</span></label></div></div>
-<div class="f c4"><label>Rapid urease test</label><div class="seg" data-seg="rut" role="radiogroup"><label><input type="radio" name="rut" value="Not done"><span>Not done</span></label><label><input type="radio" name="rut" value="Positive"><span>Positive</span></label><label><input type="radio" name="rut" value="Negative"><span>Negative</span></label></div></div>
+<div class="f c4" id="rutWrap"><label>Rapid urease test</label><div class="seg" data-seg="rut" role="radiogroup"><label><input type="radio" name="rut" value="Not done"><span>Not done</span></label><label><input type="radio" name="rut" value="Positive"><span>Positive</span></label><label><input type="radio" name="rut" value="Negative"><span>Negative</span></label></div></div>
 <div class="f c4 hide" id="sitesWrap"><label for="sites">Biopsy sites <b>*</b></label><input id="sites" maxlength="200" autocomplete="off" placeholder="e.g. Antrum ×2, body ×2"></div>
 <div class="f c4"><label for="thera">Therapeutic procedure</label><input id="thera" maxlength="300" autocomplete="off" placeholder="e.g. Band ligation ×3"></div>
 <div class="f c2"><label>Complications <b>*</b></label><div class="seg" data-seg="comp" role="radiogroup"><label><input type="radio" name="comp" value="None"><span>None</span></label><label><input type="radio" name="comp" value="Yes"><span>Yes</span></label></div></div>
@@ -185,7 +193,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-of
 <div class="f c2"><label for="faculty">Endoscopist <b>*</b></label><select id="faculty"><option value="">Select</option></select></div>
 <div class="f c2"><label for="pg">Assisted by</label><select id="pg"><option value="">None</option></select></div>
 </div>
-<button class="btn" id="go" type="submit">Save EGD report</button>
+<button class="btn" id="go" type="submit">Save report</button>
 </form>
 
 <div class="msg" id="msg" role="alert"></div>
@@ -2609,20 +2617,31 @@ function qrSvg(text,px){const q=qrcode(0,'M');q.addData(text);q.make();const n=q
 function egdBase(){const c=window.IGMCRI_CONFIG||{};if(c.site)return c.site.replace(/\/?$/,'/');return location.href.split('#')[0].split('?')[0].replace(/[^/]*$/,'');}
 function egdLink(r){return r.client_ref&&r.share_key?egdBase()+'EGD_View.html?r='+encodeURIComponent(r.client_ref)+'&k='+encodeURIComponent(r.share_key):'';}
 function egdDate(d){if(!d)return '';const x=new Date(String(d).slice(0,10)+'T12:00:00');return isNaN(x)?d:x.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});}
+const COLSEG=[["ti","Terminal ileum"],["caecum","Caecum"],["ascending","Ascending colon & hepatic flexure"],["transverse","Transverse colon"],["descending","Descending colon & splenic flexure"],["sigmoid","Sigmoid colon"],["rectum","Rectum"],["anal","Anal canal"]];
+function isCol(r){return String(r&&r.procedure||'')==='Colonoscopy';}
 function egdReportHtml(r,photoSrc,opt){
   opt=opt||{};const e=v=>esc(v==null?'':v);
   const row=(a,b,c,d)=>'<tr><td class="k">'+a+'</td><td>'+(b||'—')+'</td><td class="k">'+c+'</td><td>'+(d||'—')+'</td></tr>';
-  const photos=(r.photos||[]),link=egdLink(r);
+  const photos=(r.photos||[]),link=egdLink(r),col=isCol(r),c=(col&&r.colon&&typeof r.colon==='object')?r.colon:{};
   const qr=link&&opt.qr!==false?'<div class="qrb">'+qrSvg(link,opt.print?104:120)+'<div><b>Scan to view this report'+(photos.length?' with '+photos.length+' image'+(photos.length>1?'s':''):'')+'</b><br>Keep this code private. It opens only this report.</div></div>':'';
+  const has=v=>v!==undefined&&v!==null&&v!=='';
+  const colBody=()=>{
+    const bb=has(c.bbps_total)?'Boston Bowel Preparation Scale '+e(c.bbps_total)+'/9 (right '+e(c.bbps_r)+', transverse '+e(c.bbps_t)+', left '+e(c.bbps_l)+')':'';
+    return '<h4>Bowel preparation</h4><p>'+([c.prep_agent?e(c.prep_agent):'',bb].filter(Boolean).join(' · ')||'Not recorded')+'</p>'+
+     '<h4>Extent of examination</h4><p>'+e(c.extent||'Not recorded')+(c.extent_note?' · '+e(c.extent_note):'')+(c.landmarks?' · Landmarks seen: '+e(c.landmarks):'')+(has(c.withdrawal)?' · Withdrawal time '+e(c.withdrawal)+' min':'')+'</p>'+
+     (c.pr?'<h4>Per-rectal examination</h4><p>'+e(c.pr)+'</p>':'')+
+     COLSEG.map(g=>c[g[0]]?'<h4>'+g[1]+'</h4><p>'+e(c[g[0]])+'</p>':'').join('')+
+     (c.polyps&&c.polyps!=='None'?'<h4>Polyps</h4><p>'+e(c.polyps)+(c.polyp_detail?' · '+e(c.polyp_detail):'')+'</p>':'<h4>Polyps</h4><p>None seen</p>');
+  };
   return '<div class="rep">'+
    '<div class="rh"><div class="i1">INDIRA GANDHI MEDICAL COLLEGE &amp; RESEARCH INSTITUTE</div><div class="i2">(A Government of Puducherry Institution)</div><div class="i4">Vazhudhavur Road, Kathirkamam, Puducherry – 605 009</div><div class="i3">DEPARTMENT OF GENERAL SURGERY</div></div>'+
-   '<div class="rt">OESOPHAGOGASTRODUODENOSCOPY (EGD) REPORT</div>'+
+   '<div class="rt">'+(col?'COLONOSCOPY REPORT':'OESOPHAGOGASTRODUODENOSCOPY (EGD) REPORT')+'</div>'+
    '<table class="pt">'+row('Report no',e(r.report_no),'Date',e(egdDate(r.entry_date))+(r.entry_time?' · '+e(String(r.entry_time).slice(0,5)):''))+
      row('Patient',e(r.patient_name),'Age / Sex',e(r.age)+' / '+e(r.sex))+row('IP/OP no',e(r.ip_number),'Unit',r.unit?'Unit '+e(r.unit):'')+
-     row('Indication',e(r.indication),'Referred by',e(r.referred_by))+row('Endoscope',e(r.endoscope),'Sedation',e(r.sedation))+'</table>'+
-   REGIONS.map(g=>'<h4>'+g[1]+'</h4><p>'+e(r[g[0]]||'Not recorded')+'</p>').join('')+
+     row('Indication',e(r.indication),'Referred by',e(r.referred_by))+row(col?'Colonoscope':'Endoscope',e(r.endoscope),'Sedation',e(r.sedation))+'</table>'+
+   (col?colBody():REGIONS.map(g=>'<h4>'+g[1]+'</h4><p>'+e(r[g[0]]||'Not recorded')+'</p>').join(''))+
    '<h4>Biopsy</h4><p>'+e(r.biopsy||'No')+(r.biopsy_sites?' · '+e(r.biopsy_sites):'')+'</p>'+
-   (r.rut&&r.rut!=='Not done'?'<h4>Rapid urease test (H. pylori)</h4><p>'+e(r.rut)+'</p>':'')+
+   (!col&&r.rut&&r.rut!=='Not done'?'<h4>Rapid urease test (H. pylori)</h4><p>'+e(r.rut)+'</p>':'')+
    (r.therapeutic?'<h4>Therapeutic procedure</h4><p>'+e(r.therapeutic)+'</p>':'')+
    '<h4>Complications</h4><p>'+e(r.complications||'None')+'</p>'+
    '<div class="imp"><h4 style="margin-top:0">Impression</h4><p>'+e(r.impression)+'</p>'+(r.recommendations?'<h4>Recommendations</h4><p>'+e(r.recommendations)+'</p>':'')+'</div>'+
@@ -2633,7 +2652,8 @@ function egdReportHtml(r,photoSrc,opt){
 
 const NORMAL={"oesophagus": "Normal mucosa throughout. No varices, stricture or growth.", "gej": "Z-line regular. No hiatus hernia.", "stomach": "Fundus, body, incisura and antrum normal on forward and retroflexed views. No ulcer or growth.", "duodenum": "Bulb (D1) and second part (D2) normal."};
 const FIND={"oesophagus": ["Normal mucosa throughout. No varices, stricture or growth.", "Reflux oesophagitis, LA grade A.", "Reflux oesophagitis, LA grade B.", "Reflux oesophagitis, LA grade C.", "Reflux oesophagitis, LA grade D.", "Small (grade I) oesophageal varices.", "Medium (grade II) oesophageal varices.", "Large (grade III) oesophageal varices.", "Red wale signs present on varices.", "Salmon-coloured mucosa above GE junction, suspicious of Barrett's oesophagus.", "White plaques suggestive of oesophageal candidiasis.", "Smooth benign-looking stricture.", "Ulceroproliferative growth.", "Dilated oesophagus with food residue, suggestive of achalasia.", "Oesophageal web / ring.", "Foreign body seen.", "Mallory-Weiss tear at GE junction."], "gej": ["Z-line regular. No hiatus hernia.", "Irregular Z-line.", "Sliding hiatus hernia.", "Lax lower oesophageal sphincter.", "Gastro-oesophageal varices (GOV1).", "Gastro-oesophageal varices (GOV2).", "Growth at GE junction / cardia."], "stomach": ["Fundus, body, incisura and antrum normal on forward and retroflexed views. No ulcer or growth.", "Antral gastritis.", "Erosive gastritis.", "Pangastritis.", "Mild portal hypertensive gastropathy.", "Severe portal hypertensive gastropathy.", "Gastric ulcer on lesser curve.", "Antral ulcer.", "Isolated gastric varices (IGV1).", "Gastric polyp.", "Ulceroproliferative growth in stomach.", "Gastric outlet obstruction with food residue.", "Bile reflux into stomach.", "Bezoar / foreign body in stomach."], "duodenum": ["Bulb (D1) and second part (D2) normal.", "Duodenitis.", "Duodenal ulcer in bulb.", "Deformed / scarred duodenal bulb.", "Periampullary growth.", "Scalloping of duodenal folds.", "Duodenal polyp."]};
-function fillFind(F){document.querySelectorAll('.addf').forEach(sel=>{const k=sel.dataset.add;sel.length=1;(F[k]||[]).forEach(v=>sel.add(new Option(v,v)));});}
+Object.assign(NORMAL,{"c_pr": "Normal per-rectal examination.", "c_ti": "Terminal ileum intubated; normal mucosa.", "c_caecum": "Normal. Appendiceal orifice and ileocaecal valve seen.", "c_ascending": "Normal mucosa and vascular pattern.", "c_transverse": "Normal mucosa and vascular pattern.", "c_descending": "Normal mucosa and vascular pattern.", "c_sigmoid": "Normal mucosa. No diverticula.", "c_rectum": "Normal mucosa on forward and retroflexed views.", "c_anal": "Normal. No haemorrhoids or fissure."});Object.assign(FIND,{"c_pr": ["Normal per-rectal examination.", "Haemorrhoids felt.", "Anal fissure.", "Growth felt on per-rectal examination.", "Blood-stained finger stall.", "Lax anal sphincter."], "c_ti": ["Terminal ileum intubated; normal mucosa.", "Terminal ileum not intubated.", "Ileal ulcers.", "Aphthous ulcers in terminal ileum.", "Nodular lymphoid hyperplasia.", "Narrowed terminal ileum.", "Ileocaecal valve deformed / patulous."], "c_caecum": ["Normal. Appendiceal orifice and ileocaecal valve seen.", "Ulcer in caecum.", "Deformed caecum with ulceration.", "Ulceroproliferative growth in caecum.", "Polyp in caecum.", "Angiodysplasia.", "Worms seen.", "Not reached."], "c_ascending": ["Normal mucosa and vascular pattern.", "Polyp.", "Ulceroproliferative growth.", "Ulcers.", "Colitis with loss of vascular pattern.", "Diverticula.", "Angiodysplasia.", "Stricture.", "Not reached."], "c_transverse": ["Normal mucosa and vascular pattern.", "Polyp.", "Ulceroproliferative growth.", "Ulcers.", "Colitis with loss of vascular pattern.", "Diverticula.", "Angiodysplasia.", "Stricture.", "Not reached."], "c_descending": ["Normal mucosa and vascular pattern.", "Polyp.", "Ulceroproliferative growth.", "Ulcers.", "Colitis with loss of vascular pattern.", "Diverticula.", "Angiodysplasia.", "Stricture.", "Not reached."], "c_sigmoid": ["Normal mucosa. No diverticula.", "Diverticulosis.", "Polyp.", "Ulceroproliferative growth.", "Colitis.", "Stricture.", "Twisted / volvulus segment.", "Not reached."], "c_rectum": ["Normal mucosa on forward and retroflexed views.", "Proctitis.", "Continuous inflammation from the rectum upward.", "Polyp.", "Ulceroproliferative growth.", "Solitary rectal ulcer.", "Radiation proctitis.", "Internal haemorrhoids on retroflexion."], "c_anal": ["Normal. No haemorrhoids or fissure.", "Internal haemorrhoids.", "External haemorrhoids.", "Anal fissure.", "Anal growth.", "Fistula opening seen."]});
+function fillFind(F){document.querySelectorAll('.addf').forEach(sel=>{const k=sel.dataset.add;const L=(F[k]&&F[k].length)?F[k]:(FIND[k]||[]);sel.length=1;L.forEach(v=>sel.add(new Option(v,v)));});}
 fillFind(FIND);
 if(API)fetch(API+'?action=egdLists').then(r=>r.json()).then(j=>{if(j.ok&&j.lists&&Object.keys(j.lists).length)fillFind(j.lists);}).catch(()=>{});
 document.querySelectorAll('.addf').forEach(sel=>sel.addEventListener('change',()=>{const k=sel.dataset.add,v=sel.value;if(!v)return;const ta=$(k),cur=ta.value.trim();
@@ -2663,12 +2683,28 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ckPanel').hidde
 liveList('faculty',$('faculty'),["Dr. Simon Dasiah", "Dr. Ashley Solomon C.", "Dr. Basavanandswami", "Dr. Mima Maychet Sangma", "Dr. Ganesan", "Dr. Ray", "Dr. Sri Vengadesh", "Dr. Kapil Baliga", "Dr. Selvakumaran", "Dr. Jawahar", "Dr. Vijay Ganapathy", "Dr. Indrajit", "Dr. Ramchandar", "Dr. Viswanathan", "Dr. Govardhanan", "Dr. Keerthi A.R.", "Dr. Elanchezhiyan (SR)", "Dr. Pradeep Raj (SR)", "Dr. Mohammed Adam (SR)"]);
 liveList('postgraduate',$('pg'),["Dr. Vijay Raj", "Dr. Kanimozhi", "Dr. Lokesh", "Dr. Juliya Rose", "Dr. Mohammed Ameen Anjum", "Dr. Sai Prasanna Jandhyala", "Dr. Sai Narendiran", "Dr. Gayathri", "Dr. Swathika", "Dr. Neha Jaju", "Dr. Sundara Mugilan", "Dr. Harshitha"]);
 try{const f=localStorage.getItem('igmcri-egd-faculty');if(f)setTimeout(()=>{$('faculty').value=f;},60);}catch(e){}
-function abnormal(){return REGIONS.some(g=>{const v=$(g[0]).value.trim();return v&&v!==NORMAL[g[0]];})||radio('biopsy')==='Yes'||radio('rut')==='Positive'||!!$('thera').value.trim();}
+const CSEG=COLSEG.map(g=>'c_'+g[0]);
+function isColMode(){return radio('proc')==='Colonoscopy';}
+function goLabel(){return isColMode()?'Save colonoscopy report':'Save EGD report';}
+function bbps(){const v=['r','t','l'].map(k=>$('c_bb'+k).value);return {r:v[0],t:v[1],l:v[2],total:v.every(x=>x!=='')?v.reduce((a,x)=>a+ +x,0):''};}
+function colAbnormal(){const nz=id=>{const v=$(id).value.trim();return v&&v!==NORMAL[id];};return CSEG.some(nz)||nz('c_pr')||(radio('c_polyps')&&radio('c_polyps')!=='None')||radio('biopsy')==='Yes'||!!$('thera').value.trim();}
+function setMode(){const col=isColMode();$('egdFind').hidden=col;$('colFind').hidden=!col;$('rutWrap').classList.toggle('hide',col);
+  const sc=$('scope');if(col&&(!sc.value||sc.value==='Video gastroscope'))sc.value='Video colonoscope';if(!col&&(!sc.value||sc.value==='Video colonoscope'))sc.value='Video gastroscope';
+  $('scopeLbl').textContent=col?'Colonoscope':'Endoscope';
+  $('indication').placeholder=col?'e.g. Bleeding per rectum, altered bowel habit, anaemia':'e.g. Dyspepsia, upper GI bleed, dysphagia';
+  $('thera').placeholder=col?'e.g. Cold snare polypectomy, APC':'e.g. Band ligation ×3';$('go').textContent=goLabel();try{localStorage.setItem('igmcri-scopy-proc',col?'Colonoscopy':'EGD');}catch(e){}updChip();}
+function abnormal(){if(isColMode())return colAbnormal();return REGIONS.some(g=>{const v=$(g[0]).value.trim();return v&&v!==NORMAL[g[0]];})||radio('biopsy')==='Yes'||radio('rut')==='Positive'||!!$('thera').value.trim();}
 function updChip(){const a=abnormal();const c=$('abChip');c.className='chip '+(a?'ab':'ok');c.textContent=a?'Abnormal findings':'Normal study';}
 document.querySelectorAll('[data-normal]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.normal;$(k).value=NORMAL[k];$(k).classList.remove('bad');updChip();}));
-$('allNormal').addEventListener('click',()=>{REGIONS.forEach(g=>{$(g[0]).value=NORMAL[g[0]];$(g[0]).classList.remove('bad');});if(!$('impression').value.trim())$('impression').value='Normal upper GI endoscopy.';updChip();});
+$('allNormal').addEventListener('click',()=>{if(isColMode()){['c_pr'].concat(CSEG).forEach(k=>{$(k).value=NORMAL[k];$(k).classList.remove('bad');});const p=document.querySelector('input[name=c_polyps][value=None]');p.checked=true;$('c_polWrap').classList.add('hide');if(!$('impression').value.trim())$('impression').value='Normal colonoscopy.';updChip();return;}REGIONS.forEach(g=>{$(g[0]).value=NORMAL[g[0]];$(g[0]).classList.remove('bad');});if(!$('impression').value.trim())$('impression').value='Normal upper GI endoscopy.';updChip();});
 document.querySelectorAll('textarea,input[name=biopsy],input[name=rut],#thera').forEach(x=>x.addEventListener('input',updChip));
 document.querySelectorAll('input[name=biopsy],input[name=rut]').forEach(x=>x.addEventListener('change',updChip));
+document.querySelectorAll('input[name=proc]').forEach(x=>x.addEventListener('change',setMode));
+document.querySelectorAll('input[name=c_polyps]').forEach(x=>x.addEventListener('change',()=>{const y=radio('c_polyps')&&radio('c_polyps')!=='None';$('c_polWrap').classList.toggle('hide',!y);if(y)$('c_polDet').focus();updChip();}));
+document.querySelectorAll('input[name=c_extent]').forEach(x=>x.addEventListener('change',()=>{const y=radio('c_extent')==='Incomplete';$('c_extWrap').classList.toggle('hide',!y);if(y)$('c_extNote').focus();}));
+['r','t','l'].forEach(k=>$('c_bb'+k).addEventListener('change',()=>{const b=bbps();$('c_bbTot').textContent=(b.total===''?'–':b.total)+'/9';}));
+try{if(localStorage.getItem('igmcri-scopy-proc')==='Colonoscopy')document.querySelector('input[name=proc][value=Colonoscopy]').checked=true;}catch(e){}
+setMode();
 document.querySelectorAll('input[name=biopsy]').forEach(r=>r.addEventListener('change',()=>{const y=radio('biopsy')==='Yes';$('sitesWrap').classList.toggle('hide',!y);if(y)$('sites').focus();}));
 document.querySelectorAll('input[name=comp]').forEach(r=>r.addEventListener('change',()=>{const y=radio('comp')==='Yes';$('compWrap').classList.toggle('hide',!y);if(y)$('compText').focus();}));
 /* photos: resized on the phone to keep uploads small */
@@ -2689,9 +2725,18 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();clearBad();const m
   r.unit=$('unit').value;if(!r.unit)miss.push('unit');
   r.indication=$('indication').value.trim();if(!r.indication)miss.push('indication');
   r.referred_by=$('referred').value.trim()||null;r.endoscope=$('scope').value.trim()||null;r.sedation=radio('sedation')||null;
-  REGIONS.forEach(g=>{r[g[0]]=$(g[0]).value.trim();if(!r[g[0]])miss.push(g[0]);});
+  const col=isColMode();r.procedure=col?'Colonoscopy':'EGD';
+  if(!col)REGIONS.forEach(g=>{r[g[0]]=$(g[0]).value.trim();if(!r[g[0]])miss.push(g[0]);});
+  else{const b=bbps(),c={prep_agent:$('c_prep').value.trim(),bbps_r:b.r,bbps_t:b.t,bbps_l:b.l,bbps_total:b.total,extent:radio('c_extent'),extent_note:$('c_extNote').value.trim(),
+      landmarks:[...document.querySelectorAll('input[name=c_land]:checked')].map(x=>x.value).join(', '),withdrawal:$('c_wd').value,pr:$('c_pr').value.trim(),polyps:radio('c_polyps'),polyp_detail:$('c_polDet').value.trim()};
+    COLSEG.forEach(g=>{c[g[0]]=$('c_'+g[0]).value.trim();});
+    ['r','t','l'].forEach(k=>{if(b[k]==='')miss.push('c_bb'+k);});
+    if(!c.extent)miss.push('c_extent');else if(c.extent!=='Incomplete')c.extent_note='';else if(!c.extent_note)miss.push('c_extNote');
+    if(!COLSEG.some(g=>c[g[0]]))miss.push('c_rectum');
+    if(!c.polyps)miss.push('c_polyps');else if(c.polyps==='None')c.polyp_detail='';else if(!c.polyp_detail)miss.push('c_polDet');
+    r.colon=c;}
   const b=radio('biopsy');if(!b)miss.push('biopsy');r.biopsy=b||null;r.biopsy_sites=b==='Yes'?$('sites').value.trim():null;if(b==='Yes'&&!r.biopsy_sites)miss.push('sites');
-  r.rut=radio('rut')||'Not done';r.therapeutic=$('thera').value.trim()||null;
+  r.rut=col?'Not done':(radio('rut')||'Not done');r.therapeutic=$('thera').value.trim()||null;
   const c=radio('comp');if(!c)miss.push('comp');r.complications=c==='Yes'?$('compText').value.trim():(c?'None':null);if(c==='Yes'&&!r.complications)miss.push('compText');
   r.impression=$('impression').value.trim();if(!r.impression)miss.push('impression');
   r.recommendations=$('reco').value.trim()||null;
@@ -2709,17 +2754,17 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();clearBad();const m
     if(!j.ok){show('err','The report was not saved: '+j.error+'. Please check the details and press Save again.');return;}
     try{localStorage.setItem('igmcri-egd-faculty',r.endoscopist);}catch(x){}
     r.report_no=j.report_no;r.share_key=j.key;r.client_ref=j.ref||r.client_ref;LAST=r;
-    doneScreen(true,r,'EGD report saved',j.report_no+' · '+r.patient_name+' · '+r.endoscopist);
+    doneScreen(true,r,(col?'Colonoscopy':'EGD')+' report saved',j.report_no+' · '+r.patient_name+' · '+r.endoscopist);
     $('doneRef').innerHTML=esc(j.report_no)+(j.key?'<div style="margin:12px auto 0;width:150px">'+qrSvg(egdLink(r),150)+'</div><div style="font-size:12px;color:var(--ink-2);margin-top:4px">Scan to open this report with its images</div>':'');
   }catch(err){show('err','The report could not be sent (no connection). Nothing was saved; your entries are still on screen. Press Save again when online.');}
-  finally{btn.disabled=false;btn.textContent='Save EGD report';}
+  finally{btn.disabled=false;btn.textContent=goLabel();}
 });
 /* after saving: print or start a new report */
 const pb=document.createElement('button');pb.type='button';pb.className='btn ghost';pb.id='printLast';pb.textContent='Print this report';
 $('again').before(pb);
 pb.addEventListener('click',()=>{if(!LAST)return;$('printArea').innerHTML=egdReportHtml(LAST,null,{print:true});setTimeout(()=>window.print(),150);});
 $('again').textContent='Start a new report';
-$('again').addEventListener('click',()=>{$('f').reset();document.querySelectorAll('#ckPanel input').forEach(x=>{if(x.type==='checkbox'||x.type==='radio')x.checked=false;else x.value='';});document.querySelectorAll('#ckPanel select').forEach(x=>x.selectedIndex=0);ckState();PH=[];renderPh();['sitesWrap','compWrap'].forEach(id=>$(id).classList.add('hide'));updChip();LAST=null;});
+$('again').addEventListener('click',()=>{$('f').reset();document.querySelectorAll('#ckPanel input').forEach(x=>{if(x.type==='checkbox'||x.type==='radio')x.checked=false;else x.value='';});document.querySelectorAll('#ckPanel select').forEach(x=>x.selectedIndex=0);ckState();PH=[];renderPh();['sitesWrap','compWrap','c_extWrap','c_polWrap'].forEach(id=>$(id).classList.add('hide'));$('c_bbTot').textContent='–/9';try{if(localStorage.getItem('igmcri-scopy-proc')==='Colonoscopy')document.querySelector('input[name=proc][value=Colonoscopy]').checked=true;}catch(e){}setMode();LAST=null;});
 
 </script>
 <script id="formver">(function(){try{var m=document.querySelector('meta[name="igmcri-build"]');if(!m||!window.fetch)return;var base=/\/app\//.test(location.pathname)?'':'app/';
